@@ -1,0 +1,7 @@
+{
+  "name": "@flux/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PostgreSQL models and Sequelize migrations. Test isolation with two synthetic tenants."
+}

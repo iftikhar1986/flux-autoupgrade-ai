@@ -1,0 +1,7 @@
+{
+  "name": "@flux/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js and Express API. Check session, tenant, branch, permissions and subscription before protected operations."
+}

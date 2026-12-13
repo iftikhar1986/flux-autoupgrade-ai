@@ -1,0 +1,19 @@
+name: flux-autoupgrade-local
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: flux_local
+      POSTGRES_DB: flux_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local password in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - flux_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U flux_local -d flux_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  flux_data:

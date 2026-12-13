@@ -1,0 +1,7 @@
+{
+  "name": "@flux/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared request and response types derived from the reviewed API specification."
+}

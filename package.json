@@ -1,0 +1,14 @@
+{
+  "name": "flux-autoupgrade-ai",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "test": "node --test tests/unit/workspace.test.mjs"
+  }
+}
