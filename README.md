@@ -3,9 +3,9 @@
 A private platform for dealerships to evaluate trade-ins, compare upgrade costs and route offers for approval.
 
 **Sprint 0 · Development setup**  
-The repository currently contains workspace definitions, a smoke test and a local PostgreSQL configuration. The portal, API, worker and AI features are planned. There is no running application yet.
+[PR #1](https://github.com/iftikhar1986/flux-autoupgrade-ai/pull/1) provides workspace definitions, a smoke test and a local PostgreSQL configuration. The portal, API, worker and AI features are planned. There is no running application yet.
 
-[First task](https://github.com/iftikhar1986/flux-autoupgrade-ai/issues/2) · [Sprint plan](docs/sprint-0.md) · [All issues](https://github.com/iftikhar1986/flux-autoupgrade-ai/issues)
+[First task](https://github.com/iftikhar1986/flux-autoupgrade-ai/issues/2) · [Sprint plan](https://github.com/iftikhar1986/flux-autoupgrade-ai/blob/1b701f00ad03743479c56d7f2d67371b2f7aedb7/docs/sprint-0.md) · [All issues](https://github.com/iftikhar1986/flux-autoupgrade-ai/issues)
 
 ## First checkout
 
@@ -53,12 +53,12 @@ Run `docker compose down` when finished. The database volume persists. If port 5
 
 | Directory | Planned responsibility |
 | --- | --- |
-| [apps/web](apps/web) | React, TypeScript, shadcn/ui and Tailwind CSS portal with English and Arabic layouts |
-| [apps/api](apps/api) | Node.js and Express endpoints with tenant, branch and role checks |
-| [apps/worker](apps/worker) | Background jobs for workflows, billing and notifications |
-| [packages/database](packages/database) | PostgreSQL models and migrations using Sequelize |
-| [packages/contracts](packages/contracts) | Shared API request and response types |
-| [tests/unit](tests/unit) | Workspace checks and future unit tests |
+| `apps/web` | React, TypeScript, shadcn/ui and Tailwind CSS portal with English and Arabic layouts |
+| `apps/api` | Node.js and Express endpoints with tenant, branch and role checks |
+| `apps/worker` | Background jobs for workflows, billing and notifications |
+| `packages/database` | PostgreSQL models and migrations using Sequelize |
+| `packages/contracts` | Shared API request and response types |
+| `tests/unit` | Workspace checks and future unit tests |
 
 ## First assignment · FLUX-001
 
