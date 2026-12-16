@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI12-01,Entry,UI11 staff reference,Investigate a staff membership or terminate active sessions.,Not run,,,
+UI12-02,Controls,"Select a staff reference and tenant. Show membership status, last activity and masked session references. Choose target sessions and enter a reason.",Distinguish membership from active sessions. Require confirmation and re-fetch after revocation.,Not run,,,
+UI12-03,Normal path,Revoke sessions on a valid fixture,List affected devices in the confirmation. On acknowledgement refresh active counts and preserve the audit reference.,Not run,,,
+UI12-04,Failure,Reproduce the documented exception,Confirm the user and scope. A revoked session must fail its next protected action.,Not run,,,
+UI12-05,Regression,Run the scenario in the screen brief,The selected session loses access on its next request while unrelated sessions retain their original access.,Not run,,,
+UI12-06,Boundary,Use a second fixture with conflicting or incomplete data,Keep a second tab open during revocation. Its next protected request must fail.,Not run,,,
+UI12-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI12-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI12-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI12-10,getUsersIdSessions,GET /users/{id}/sessions,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI12-11,postUsersIdRevocations,POST /users/{id}/revocations,Mock 201 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI12-12,NF05 quality,"MFA for staff, encryption at rest and in transit, restricted access.","Check sign-in enforcement, storage settings, cross-branch denials and revoked access to saved links.",Not run,,,

@@ -1,0 +1,119 @@
+Screen,Route,Method,API,Operation,Status,Input fields
+UI01,/staff-sign-in,GET,/api/v1/sessions/current,getSessionsCurrent,Training,
+UI01,/staff-sign-in,DELETE,/api/v1/sessions/current,deleteSessionsCurrent,Training,
+UI01,/staff-sign-in,POST,/api/v1/auth/callback,postAuthCallback,Disabled,"code, state"
+UI02,/select-workspace,GET,/api/v1/sessions/workspaces,getSessionsWorkspaces,Training,
+UI02,/select-workspace,POST,/api/v1/sessions/scope,postSessionsScope,Training,"membershipId, branchId, brandId"
+UI03,/platform-health,GET,/api/v1/operations/health,getOperationsHealth,Training,
+UI04,/worker-diagnostics,GET,/api/v1/operations/jobs,getOperationsJobs,Training,
+UI04,/worker-diagnostics,GET,/api/v1/jobs/{id},getJobsId,Training,
+UI05,/dealership-directory,GET,/api/v1/tenants,getTenants,Training,
+UI06,/tenant-profile,GET,/api/v1/tenants/{id},getTenantsId,Training,
+UI06,/tenant-profile,POST,/api/v1/tenants/{id}/change-requests,postTenantsIdChangeRequests,Independent review,"status, reason"
+UI07,/subscription-and-usage,GET,/api/v1/subscriptions/current,getSubscriptionsCurrent,Training,
+UI07,/subscription-and-usage,POST,/api/v1/subscriptions/renewal-requests,postSubscriptionsRenewalRequests,Worker,planId
+UI08,/billing-reconciliation,GET,/api/v1/billing/reconciliations,getBillingReconciliations,Training,
+UI08,/billing-reconciliation,POST,/api/v1/billing/reconciliations/{id}/reviews,postBillingReconciliationsIdReviews,Training,"reason, disposition"
+UI08,/billing-reconciliation,POST,/api/v1/billing/events,postBillingEvents,Disabled,"eventRef, providerRef, eventType"
+UI09,/branch-directory,GET,/api/v1/branches,getBranches,Training,
+UI09,/branch-directory,POST,/api/v1/branches,postBranches,Training,"name, timeZone"
+UI10,/brand-scope,GET,/api/v1/branches/{id}/brands,getBranchesIdBrands,Training,
+UI10,/brand-scope,POST,/api/v1/branches/{id}/assignments,postBranchesIdAssignments,Independent review,"brandId, membershipId, effectiveAt"
+UI11,/staff-directory,GET,/api/v1/users,getUsers,Training,
+UI11,/staff-directory,POST,/api/v1/users/invitations,postUsersInvitations,Independent review,"identityRef, roleId, branchId"
+UI12,/membership-and-sessions,GET,/api/v1/users/{id}/sessions,getUsersIdSessions,Training,
+UI12,/membership-and-sessions,POST,/api/v1/users/{id}/revocations,postUsersIdRevocations,Training,"sessionIds, reason"
+UI13,/role-permissions,GET,/api/v1/roles/{id},getRolesId,Training,
+UI13,/role-permissions,POST,/api/v1/roles/{id}/changes,postRolesIdChanges,Independent review,"actions, reason"
+UI14,/scope-and-authority,GET,/api/v1/memberships/{id}/scope,getMembershipsIdScope,Training,
+UI14,/scope-and-authority,POST,/api/v1/memberships/{id}/grants,postMembershipsIdGrants,Independent review,"branchId, brandId, ceiling, expiresAt, reason"
+UI15,/branch-overview,GET,/api/v1/reports/overview,getReportsOverview,Training,
+UI16,/conversion-review,GET,/api/v1/reports/conversion,getReportsConversion,Training,
+UI17,/customer-search,GET,/api/v1/customers,getCustomers,Training,
+UI18,/customer-profile,POST,/api/v1/customers,postCustomers,Training,"displayName, contact"
+UI18,/customer-profile,GET,/api/v1/customers/{id},getCustomersId,Training,
+UI18,/customer-profile,POST,/api/v1/customers/{id}/consents,postCustomersIdConsents,Training,"purpose, channel, granted, evidenceRef, effectiveAt"
+UI19,/vehicle-registry,GET,/api/v1/vehicles,getVehicles,Training,
+UI19,/vehicle-registry,POST,/api/v1/ownerships,postOwnerships,Training,"customerId, vehicleId, proofId"
+UI20,/vehicle-details,POST,/api/v1/vehicles,postVehicles,Training,"vehicleKey, make, model, modelYear, trim"
+UI20,/vehicle-details,GET,/api/v1/vehicles/{id},getVehiclesId,Training,
+UI21,/campaign-directory,GET,/api/v1/campaigns,getCampaigns,Training,
+UI22,/campaign-editor,POST,/api/v1/campaigns,postCampaigns,Independent review,"code, branchId, brandId, models, trims, fromYear, throughYear, startsOn, endsOn, policyId"
+UI22,/campaign-editor,GET,/api/v1/campaigns/{id},getCampaignsId,Training,
+UI22,/campaign-editor,POST,/api/v1/campaigns/{id}/publish,postCampaignsIdPublish,Training,reviewId
+UI23,/case-queue,GET,/api/v1/cases,getCases,Training,
+UI23,/case-queue,POST,/api/v1/drafts,postDrafts,Training,"campaignId, vehicleId, customerId"
+UI23,/case-queue,PATCH,/api/v1/drafts/{id},patchDraftsId,Training,"mileageKm, serviceHistory, accidentHistory"
+UI23,/case-queue,GET,/api/v1/drafts/{id},getDraftsId,Training,
+UI24,/trade-in-application,POST,/api/v1/cases,postCases,Training,"customerId, vehicleKey, campaignId, mileageKm, serviceHistory, accidentHistory"
+UI24,/trade-in-application,GET,/api/v1/cases/{id},getCasesId,Training,
+UI24,/trade-in-application,POST,/api/v1/cases/{id}/cancel,postCasesIdCancel,Training,reason
+UI25,/guided-inspection,GET,/api/v1/cases/{id}/inspections,getCasesIdInspections,Training,
+UI25,/guided-inspection,POST,/api/v1/cases/{id}/findings,postCasesIdFindings,Training,"inspectionId, itemCode, score, evidenceIds"
+UI25,/guided-inspection,POST,/api/v1/inspections,postInspections,Training,"caseId, checklistVersion"
+UI26,/inspection-sign-off,GET,/api/v1/inspections/{id},getInspectionsId,Training,
+UI26,/inspection-sign-off,POST,/api/v1/cases/{id}/sign,postCasesIdSign,Training,"inspectionId, checklistVersion, evidenceIds, waiverIds"
+UI26,/inspection-sign-off,POST,/api/v1/inspections/{id}/reviews,postInspectionsIdReviews,Training,"resolution, reason"
+UI27,/suggested-findings,GET,/api/v1/inspections/{id}/suggestions,getInspectionsIdSuggestions,Training,
+UI27,/suggested-findings,POST,/api/v1/inspections/{id}/analysis,postInspectionsIdAnalysis,Disabled,fileIds
+UI28,/finding-decision,GET,/api/v1/suggestions/{id},getSuggestionsId,Training,
+UI28,/finding-decision,POST,/api/v1/suggestions/{id}/decisions,postSuggestionsIdDecisions,Training,"decision, reason"
+UI29,/market-reference,GET,/api/v1/market-references,getMarketReferences,Training,
+UI29,/market-reference,POST,/api/v1/market-references,postMarketReferences,Training,"vehicleId, source, trim, amount, asOf, rightsRef"
+UI30,/valuation-worksheet,GET,/api/v1/valuations/{id},getValuationsId,Training,
+UI30,/valuation-worksheet,POST,/api/v1/cases/{id}/valuations,postCasesIdValuations,Training,"inspectionId, referenceId, policyId"
+UI31,/approval-inbox,GET,/api/v1/approvals,getApprovals,Training,
+UI31,/approval-inbox,POST,/api/v1/valuations/{id}/submit,postValuationsIdSubmit,Training,caseId
+UI32,/credit-decision,GET,/api/v1/approvals/{id},getApprovalsId,Training,
+UI32,/credit-decision,POST,/api/v1/approvals/{id}/decisions,postApprovalsIdDecisions,Training,"decision, approvedCredit, reason"
+UI32,/credit-decision,POST,/api/v1/valuations/{id}/decisions,postValuationsIdDecisions,Training,"decision, approvedCredit, reason"
+UI33,/available-stock,GET,/api/v1/stock,getStock,Training,
+UI34,/stock-reservation,GET,/api/v1/reservations/{id},getReservationsId,Training,
+UI34,/stock-reservation,POST,/api/v1/reservations,postReservations,Training,"stockId, caseId"
+UI35,/replacement-shortlist,GET,/api/v1/cases/{id}/shortlist,getCasesIdShortlist,Training,
+UI36,/option-comparison,GET,/api/v1/cases/{id}/comparison,getCasesIdComparison,Training,
+UI37,/settlement-review,GET,/api/v1/cases/{id}/finance-review,getCasesIdFinanceReview,Training,
+UI37,/settlement-review,POST,/api/v1/cases/{id}/finance-reviews,postCasesIdFinanceReviews,Training,"settlementRef, verifiedAmount, outcome, reason"
+UI38,/installment-calculator,GET,/api/v1/offers/{id}/schedule,getOffersIdSchedule,Training,
+UI38,/installment-calculator,POST,/api/v1/offers/{id}/schedules,postOffersIdSchedules,Training,"deposit, charges, months, termsRef"
+UI39,/customer-offer,GET,/api/v1/offers/{id},getOffersId,Training,
+UI39,/customer-offer,POST,/api/v1/offers,postOffers,Training,"caseId, approvalId, stockId, reservationId, financeReviewId, termsRef, fees, expiresAt"
+UI40,/offer-response,GET,/api/v1/offers/{id}/responses,getOffersIdResponses,Training,
+UI40,/offer-response,POST,/api/v1/offers/{id}/responses,postOffersIdResponses,Training,"handoffId, outcome, eventAt, reason"
+UI41,/handover-checklist,GET,/api/v1/cases/{id}/delivery,getCasesIdDelivery,Training,
+UI41,/handover-checklist,POST,/api/v1/cases/{id}/finalize,postCasesIdFinalize,Disabled,"responseId, transferRef, clearanceRef, proofId, deliveredAt"
+UI42,/resale-outcome,GET,/api/v1/deliveries/{id}/resale,getDeliveriesIdResale,Training,
+UI42,/resale-outcome,POST,/api/v1/deliveries/{id}/resales,postDeliveriesIdResales,Training,"proceeds, repairs, holding, selling"
+UI43,/case-timeline,GET,/api/v1/cases/{id}/timeline,getCasesIdTimeline,Training,
+UI44,/exception-recovery,GET,/api/v1/workflows/{id},getWorkflowsId,Training,
+UI44,/exception-recovery,POST,/api/v1/workflows/{id}/recovery,postWorkflowsIdRecovery,Worker,"step, reason"
+UI45,/document-centre,GET,/api/v1/offers/{id}/artifacts,getOffersIdArtifacts,Training,
+UI45,/document-centre,POST,/api/v1/files,postFiles,Training,"purpose, file"
+UI45,/document-centre,GET,/api/v1/files/{id}/content,getFilesIdContent,Training,
+UI46,/post-and-hand-over,GET,/api/v1/postings/{id},getPostingsId,Training,
+UI46,/post-and-hand-over,POST,/api/v1/offers/{id}/handoff,postOffersIdHandoff,Training,"postingId, channel, confirmed, simulated"
+UI46,/post-and-hand-over,POST,/api/v1/offers/{id}/postings,postOffersIdPostings,Training,pairDigest
+UI47,/my-inbox,GET,/api/v1/notifications,getNotifications,Training,
+UI47,/my-inbox,POST,/api/v1/notifications/{id}/read,postNotificationsIdRead,Training,read
+UI48,/incident-review,GET,/api/v1/alerts,getAlerts,Training,
+UI48,/incident-review,POST,/api/v1/alerts/{id}/acknowledgements,postAlertsIdAcknowledgements,Training,note
+UI49,/performance-report,GET,/api/v1/reports/performance,getReportsPerformance,Training,
+UI49,/performance-report,POST,/api/v1/reports/exports,postReportsExports,Worker,"report, branchId, from, through"
+UI50,/export-history,GET,/api/v1/reports/exports,getReportsExports,Training,
+UI50,/export-history,POST,/api/v1/reports/exports/{id}/download-grants,postReportsExportsIdDownloadGrants,Training,cutoffRef
+UI51,/audit-history,GET,/api/v1/audit-events,getAuditEvents,Training,
+UI52,/retention-review,GET,/api/v1/retention/holds,getRetentionHolds,Training,
+UI52,/retention-review,POST,/api/v1/retention/holds,postRetentionHolds,Training,"customerId, purpose, reason"
+UI53,/policy-versions,GET,/api/v1/policies,getPolicies,Training,
+UI53,/policy-versions,POST,/api/v1/policies/{id}/publish,postPoliciesIdPublish,Training,"reviewId, effectiveAt"
+UI54,/templates-and-settings,GET,/api/v1/templates,getTemplates,Training,
+UI54,/templates-and-settings,POST,/api/v1/templates,postTemplates,Training,"purpose, language, body, effectiveAt"
+UI55,/controlled-imports,GET,/api/v1/imports,getImports,Training,
+UI55,/controlled-imports,POST,/api/v1/imports,postImports,Independent review,"fileId, source, mappingVersion"
+UI56,/reconciliation-results,GET,/api/v1/imports/{id},getImportsId,Training,
+UI56,/reconciliation-results,POST,/api/v1/imports/{id}/apply,postImportsIdApply,Training,reviewId
+UI53,/policy-versions,GET,/api/v1/reviews,listReviews,Training,
+UI53,/policy-versions,POST,/api/v1/reviews/{id}/decisions,decideReview,Training,"decision, reason"
+UI53,/policy-versions,POST,/api/v1/policies/{id}/versions,requestPolicyVersion,Independent review,"margin, deductionPerPoint, effectiveAt"
+UI11,/staff-directory,POST,/api/v1/users/{id}/disable-requests,disableUserRequest,Independent review,reason
+UI52,/retention-review,GET,/api/v1/customers/{id}/retention,retentionAssessment,Training,

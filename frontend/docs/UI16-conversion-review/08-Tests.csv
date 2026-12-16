@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI16-01,Entry,UI15 permitted cohort,Explain conversion and elapsed time for a comparable cohort.,Not run,,,
+UI16-02,Controls,"Choose eligibility window and branch. Show eligible cases, finalized exchanges, missing timestamps and the definition of first written offer.",Use finalized exchanges divided by unique eligible cases. Render no eligible cases as unavailable.,Not run,,,
+UI16-03,Normal path,Review cohort on a valid fixture,Expand exclusions and compare periods of equal definition. Open UI49 for an authorized report.,Not run,,,
+UI16-04,Failure,Reproduce the documented exception,Exclude rehearsals and count each case once. Flag missing first-offer timestamps.,Not run,,,
+UI16-05,Regression,Run the scenario in the screen brief,A declined case remains in its eligible denominator. Missing quote times are counted separately and excluded from the median.,Not run,,,
+UI16-06,Boundary,Use a second fixture with conflicting or incomplete data,"With no eligible cases, show an empty denominator message rather than a misleading percentage.",Not run,,,
+UI16-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI16-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI16-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI16-10,getReportsConversion,GET /reports/conversion,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI16-11,FR21 linked workflow,Report one accepted case with two quote revisions and no delivery.,"One quoted case, one acceptance and zero finalizations.",Not run,,,
+UI16-12,FR21 linked workflow,Filter to an empty cohort.,Show zero counts and unavailable rates without division errors.,Not run,,,

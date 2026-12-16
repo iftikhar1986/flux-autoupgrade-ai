@@ -1,0 +1,125 @@
+{
+  "screen": {
+    "id": "UI15",
+    "path": "/branch-overview",
+    "component": "BranchOverviewPage",
+    "file": "src/features/management/BranchOverviewPage.tsx",
+    "components": [
+      "KpiGrid",
+      "VolumeChart",
+      "CasesTable"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getReportsOverview"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Read",
+      "I": "Read",
+      "H": "—",
+      "M": "Act",
+      "F": "Read",
+      "V": "—",
+      "O": "Read",
+      "A": "—",
+      "U": "Read",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Use one cutoff across cards and charts. If the case list cannot reproduce the cutoff, label it current activity. Never present sample totals as live."
+  },
+  "designExamples": {
+    "Eligible cases": "40",
+    "Written offers": "24",
+    "Accepted": "9",
+    "Delivered": "7"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/reports/overview",
+      "operationId": "getReportsOverview",
+      "screen": "UI15",
+      "owner": "S40",
+      "controller": "src/modules/reporting/controllers/getReportsOverview.ts",
+      "roles": "S, I, M, F, O, U",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getReportsOverviewView",
+      "status": "200",
+      "parameters": [
+        "from",
+        "through",
+        "campaignId",
+        "ownerId"
+      ],
+      "services": [
+        "S40",
+        "S38"
+      ],
+      "tables": [
+        "cases",
+        "offers",
+        "deliveries",
+        "report_cutoffs"
+      ],
+      "requirements": [
+        "FR21",
+        "NF02"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

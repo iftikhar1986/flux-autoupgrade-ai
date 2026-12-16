@@ -1,0 +1,1 @@
+export default { async rewrites(){if(process.env.CARUP_ENV) return [];return [{source:"/api/v1/:path*",destination:"http://127.0.0.1:4000/api/v1/:path*"}]}, devIndicators: false, experimental: { cpus: 2 } };

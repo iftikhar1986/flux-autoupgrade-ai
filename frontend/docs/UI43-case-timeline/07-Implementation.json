@@ -1,0 +1,123 @@
+{
+  "screen": {
+    "id": "UI43",
+    "path": "/case-timeline",
+    "component": "CaseTimelinePage",
+    "file": "src/features/workflow/CaseTimelinePage.tsx",
+    "components": [
+      "EventTimeline",
+      "StepLink"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getCasesIdTimeline"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Act",
+      "I": "Read",
+      "H": "—",
+      "M": "Act",
+      "F": "Read",
+      "V": "—",
+      "O": "Act",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Group technical attempts beneath business events only where confirmed by data. Hide unavailable links and avoid rendering private payloads."
+  },
+  "designExamples": {
+    "Intake": "Complete",
+    "Inspection": "Signed",
+    "Valuation": "Approved",
+    "Document pair": "Waiting"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/cases/{id}/timeline",
+      "operationId": "getCasesIdTimeline",
+      "screen": "UI43",
+      "owner": "S17",
+      "controller": "src/modules/workflow/controllers/getCasesIdTimeline.ts",
+      "roles": "S, I, M, F, O",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getCasesIdTimelineViewPage",
+      "status": "200",
+      "parameters": [
+        "id",
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S17",
+        "S23"
+      ],
+      "tables": [
+        "sagas",
+        "saga_steps",
+        "case_events"
+      ],
+      "requirements": [
+        "FR15",
+        "FR16"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

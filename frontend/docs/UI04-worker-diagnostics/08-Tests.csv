@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI04-01,Entry,UI03 job reference,Determine whether a failed job can be safely retried.,Not run,,,
+UI04-02,Controls,"Search by safe correlation reference. Expand attempts in order with operation, status, timestamp and acknowledgement. Hide request bodies.","Separate attempt count, next retry and confirmed business outcome. Offer read-only inspection.",Not run,,,
+UI04-03,Normal path,Open job history on a valid fixture,Inspect the last confirmed checkpoint. For uncertain deliveries send a reconciliation task to operations. No direct replay from diagnostics.,Not run,,,
+UI04-04,Failure,Reproduce the documented exception,"If an external result is unknown, reconcile before requesting a replay.",Not run,,,
+UI04-05,Regression,Run the scenario in the screen brief,A repeated delivery with one acknowledgement appears as one business operation with separate attempts.,Not run,,,
+UI04-06,Boundary,Use a second fixture with conflicting or incomplete data,Two attempts for one job must appear under one job identity. No manual replay action.,Not run,,,
+UI04-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI04-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI04-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI04-10,getOperationsJobs,GET /operations/jobs,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI04-11,getJobsId,GET /jobs/{id},Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI04-12,NF08 quality,Correlate events without leaking personal data.,"Trace one failed request through logs using a correlation ID. Check that secrets, raw identity documents and photo contents are absent.",Not run,,,

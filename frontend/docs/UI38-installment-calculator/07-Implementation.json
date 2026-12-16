@@ -1,0 +1,156 @@
+{
+  "screen": {
+    "id": "UI38",
+    "path": "/installment-calculator",
+    "component": "InstallmentPlanPage",
+    "file": "src/features/finance/InstallmentPlanPage.tsx",
+    "components": [
+      "TermsForm",
+      "ScheduleTable"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getOffersIdSchedule",
+      "postOffersIdSchedules"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Read",
+      "I": "—",
+      "H": "—",
+      "M": "—",
+      "F": "Act",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Resolve the actual offer revision first. Keep unknown charges distinct from zero. Present the returned final payment and reconciliation difference."
+  },
+  "designExamples": {
+    "Cash balance": "48,900",
+    "Deposit": "13,400",
+    "Principal": "35,500",
+    "23 payments": "1,479.17 each",
+    "Final payment": "1,479.09",
+    "Term": "24 months"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/offers/{id}/schedule",
+      "operationId": "getOffersIdSchedule",
+      "screen": "UI38",
+      "owner": "S29",
+      "controller": "src/modules/pricing/controllers/getOffersIdSchedule.ts",
+      "roles": "S, F",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getOffersIdScheduleView",
+      "status": "200",
+      "parameters": [
+        "id"
+      ],
+      "services": [
+        "S27",
+        "S29"
+      ],
+      "tables": [
+        "finance_plans",
+        "installments",
+        "offers",
+        "calculation_traces"
+      ],
+      "requirements": [
+        "FR13"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/offers/{id}/schedules",
+      "operationId": "postOffersIdSchedules",
+      "screen": "UI38",
+      "owner": "S29",
+      "controller": "src/modules/pricing/controllers/postOffersIdSchedules.ts",
+      "roles": "F",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postOffersIdSchedulesInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S27",
+        "S29"
+      ],
+      "tables": [
+        "finance_plans",
+        "installments",
+        "offers",
+        "calculation_traces"
+      ],
+      "requirements": [
+        "FR13"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "screen": {
+    "id": "UI29",
+    "path": "/market-reference",
+    "component": "ReferenceSearchPage",
+    "file": "src/features/valuation/ReferenceSearchPage.tsx",
+    "components": [
+      "ComparableTable",
+      "SourceForm"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getMarketReferences",
+      "postMarketReferences"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "—",
+      "I": "Act",
+      "H": "—",
+      "M": "Read",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Show source date and usage permission. Require an approved reference before calculation. Never invent a fallback market value."
+  },
+  "designExamples": {
+    "Comparable": "2022 Kodiaq",
+    "Trim": "Demo",
+    "Source": "Licensed sample",
+    "Reference date": "12 Dec 2026",
+    "Amount": "QAR 65,000",
+    "Use permitted": "Verified"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/market-references",
+      "operationId": "getMarketReferences",
+      "screen": "UI29",
+      "owner": "S28",
+      "controller": "src/modules/pricing/controllers/getMarketReferences.ts",
+      "roles": "I, M",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getMarketReferencesViewPage",
+      "status": "200",
+      "parameters": [
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S28"
+      ],
+      "tables": [
+        "market_refs",
+        "vehicles",
+        "valuations"
+      ],
+      "requirements": [
+        "FR08"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/market-references",
+      "operationId": "postMarketReferences",
+      "screen": "UI29",
+      "owner": "S28",
+      "controller": "src/modules/pricing/controllers/postMarketReferences.ts",
+      "roles": "I",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postMarketReferencesInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "X-CSRF-Token",
+        "Idempotency-Key"
+      ],
+      "services": [
+        "S28"
+      ],
+      "tables": [
+        "market_refs",
+        "vehicles",
+        "valuations"
+      ],
+      "requirements": [
+        "FR08"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

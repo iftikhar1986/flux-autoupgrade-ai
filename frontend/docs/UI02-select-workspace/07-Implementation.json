@@ -1,0 +1,162 @@
+{
+  "screen": {
+    "id": "UI02",
+    "path": "/select-workspace",
+    "component": "WorkspacePickerPage",
+    "file": "src/features/authentication/WorkspacePickerPage.tsx",
+    "components": [
+      "WorkspaceTree",
+      "ScopeSummary"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getSessionsWorkspaces",
+      "postSessionsScope"
+    ],
+    "blocked": [
+      "postSessionsScope"
+    ],
+    "access": {
+      "S": "Self",
+      "I": "Self",
+      "H": "Self",
+      "M": "Self",
+      "F": "Self",
+      "V": "Self",
+      "O": "Self",
+      "A": "Self",
+      "U": "Self",
+      "D": "Self",
+      "B": "Self",
+      "L": "Self",
+      "X": "Self"
+    },
+    "note": "Reset dependent selections on parent change. Discard previous workspace results before mounting the destination. Keep activation disabled pending G01."
+  },
+  "designExamples": {
+    "Organization": "Q Auto",
+    "Branch": "Doha",
+    "Brand": "Škoda",
+    "Role": "Sales consultant"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/sessions/workspaces",
+      "operationId": "getSessionsWorkspaces",
+      "screen": "UI02",
+      "owner": "S05",
+      "controller": "src/modules/access/controllers/getSessionsWorkspaces.ts",
+      "roles": "Self",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getSessionsWorkspacesViewPage",
+      "status": "200",
+      "parameters": [
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S03",
+        "S05",
+        "S08",
+        "S11"
+      ],
+      "tables": [
+        "tenants",
+        "branches",
+        "memberships",
+        "brand_access",
+        "sessions"
+      ],
+      "requirements": [
+        "FR07"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/sessions/scope",
+      "operationId": "postSessionsScope",
+      "screen": "UI02",
+      "owner": "S05",
+      "controller": "src/modules/access/controllers/postSessionsScope.ts",
+      "roles": "Self",
+      "stage": "Pilot",
+      "gate": "BLOCK",
+      "input": "postSessionsScopeInput",
+      "output": "Receipt",
+      "status": "200",
+      "parameters": [
+        "X-CSRF-Token",
+        "Idempotency-Key"
+      ],
+      "services": [
+        "S03",
+        "S05",
+        "S08",
+        "S11"
+      ],
+      "tables": [
+        "tenants",
+        "branches",
+        "memberships",
+        "brand_access",
+        "sessions"
+      ],
+      "requirements": [
+        "FR07"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

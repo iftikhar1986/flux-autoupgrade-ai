@@ -1,0 +1,10 @@
+﻿Operation,Gate,Source,Name,Required,Type,Constraints or example,Developer mapping,Verified
+Screen,Design,Display example,Monitored jobs,See schema,UI,24,,
+Screen,Design,Display example,Delayed jobs,See schema,UI,2,,
+Screen,Design,Display example,Open incidents,See schema,UI,1,,
+Screen,Design,Display example,Last restore,See schema,UI,3 h 12 min,,
+getOperationsHealth,REVIEW,output,id,Yes,string,"{""format"": ""uuid""}",,
+getOperationsHealth,REVIEW,output,revision,Yes,integer,"{""minimum"": 1}",,
+getOperationsHealth,REVIEW,output,delayed,Yes,integer,"{""minimum"": 0}",,
+getOperationsHealth,REVIEW,output,openAlerts,Yes,integer,"{""minimum"": 0}",,
+getOperationsHealth,REVIEW,output,checkedAt,Yes,string,"{""format"": ""date-time""}",,

@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI47-01,Entry,Authenticated staff inbox,Return to assigned work without exposing message content.,Not run,,,
+UI47-02,Controls,"Filter personal tasks by unread state, urgency and due time. Show a safe summary and the task owner. Avoid customer details in alerts.",Use per-user read state and verify permission again before opening a linked record.,Not run,,,
+UI47-03,Normal path,Open task on a valid fixture,Open the authorized destination after a fresh check. Marking a message read does not complete the business task.,Not run,,,
+UI47-04,Failure,Reproduce the documented exception,Show authorized tasks only. External email and customer dispatch stay disabled during rehearsal.,Not run,,,
+UI47-05,Regression,Run the scenario in the screen brief,"If assignment changes after notification, the old recipient cannot open the protected record.",Not run,,,
+UI47-06,Boundary,Use a second fixture with conflicting or incomplete data,Mark an item read twice. Count decreases once. A revoked target stays inaccessible.,Not run,,,
+UI47-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI47-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI47-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI47-10,getNotifications,GET /notifications,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI47-11,postNotificationsIdRead,POST /notifications/{id}/read,Mock 201 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI47-12,NF08 quality,Correlate events without leaking personal data.,"Trace one failed request through logs using a correlation ID. Check that secrets, raw identity documents and photo contents are absent.",Not run,,,

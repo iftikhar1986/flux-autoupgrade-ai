@@ -1,0 +1,160 @@
+{
+  "screen": {
+    "id": "UI53",
+    "path": "/policy-versions",
+    "component": "PolicyVersionsPage",
+    "file": "src/features/configuration/PolicyVersionsPage.tsx",
+    "components": [
+      "PolicyDiff",
+      "PublishDialog"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getPolicies",
+      "postPoliciesIdPublish"
+    ],
+    "blocked": [
+      "postPoliciesIdPublish"
+    ],
+    "access": {
+      "S": "—",
+      "I": "—",
+      "H": "—",
+      "M": "Read",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "Act",
+      "U": "Read",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Display the effective version without changing historical calculations. Block publishing until independent approval and evidence are supported."
+  },
+  "designExamples": {
+    "Pricing rules": "Version 04",
+    "Approval matrix": "Review due",
+    "Checklist": "Version 03",
+    "Offer validity": "Draft"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/policies",
+      "operationId": "getPolicies",
+      "screen": "UI53",
+      "owner": "S41",
+      "controller": "src/modules/governance/controllers/getPolicies.ts",
+      "roles": "M, A, U",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getPoliciesViewPage",
+      "status": "200",
+      "parameters": [
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S41",
+        "S09",
+        "S38"
+      ],
+      "tables": [
+        "policies",
+        "plans",
+        "entitlements"
+      ],
+      "requirements": [
+        "FR01",
+        "FR10"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/policies/{id}/publish",
+      "operationId": "postPoliciesIdPublish",
+      "screen": "UI53",
+      "owner": "S41",
+      "controller": "src/modules/governance/controllers/postPoliciesIdPublish.ts",
+      "roles": "A",
+      "stage": "Pilot",
+      "gate": "BLOCK",
+      "input": "postPoliciesIdPublishInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S41",
+        "S09",
+        "S38"
+      ],
+      "tables": [
+        "policies",
+        "plans",
+        "entitlements"
+      ],
+      "requirements": [
+        "FR01",
+        "FR10"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

@@ -1,0 +1,338 @@
+[
+  [
+    "Start in the preferred language before entering the dealership identity flow.",
+    "Select organization and language. Authentication method comes from the organization. Complete the verification challenge through the identity provider.",
+    "Cancel returns to the start. Continue only after verification. On success load the workspace selector UI02.",
+    "An expired challenge followed by a valid one produces a single current session and no private values in the URL."
+  ],
+  [
+    "Choose the scope for this session after sign-in or a workspace change.",
+    "Choose tenant, then branch and brand. Limit each list to active grants. Display the role as derived from membership.",
+    "Clear dependent selections whenever a parent changes. Confirm unsaved work before switching and load the permitted home.",
+    "Switching from sales to a different branch removes prior search results, counts, recent records and preview links."
+  ],
+  [
+    "Find a service interruption without opening dealership records.",
+    "Filter by service, time and severity. Show the latest sample, delayed jobs, unresolved incidents and last verified recovery exercise.",
+    "Select a count to open the matching incidents in UI48 or inspect a failed worker in UI04. Preserve the time window on return.",
+    "Disconnect monitoring. The last result becomes visibly stale and a missing count never appears as a healthy zero."
+  ],
+  [
+    "Determine whether a failed job can be safely retried.",
+    "Search by safe correlation reference. Expand attempts in order with operation, status, timestamp and acknowledgement. Hide request bodies.",
+    "Inspect the last confirmed checkpoint. For uncertain deliveries send a reconciliation task to operations. No direct replay from diagnostics.",
+    "A repeated delivery with one acknowledgement appears as one business operation with separate attempts."
+  ],
+  [
+    "Locate a dealership for platform support.",
+    "Filter by tenant code, display name and lifecycle status. Return only operational metadata and permitted aggregate branch counts.",
+    "Choose the row to inspect UI06. Keep archived records read only. Return restores the original filter and page.",
+    "Opening an archived entry never grants a branch session or access to its trade-ins."
+  ],
+  [
+    "Review the operational impact of changing dealership access.",
+    "Keep tenant code fixed. Collect proposed status, effective time and reason. Show affected subscriptions, branches and pending work.",
+    "Compare old and proposed status. Require a separate decision before suspension. A tenant administrator sees only the permitted summary.",
+    "A cancelled or unapproved suspension preserves the active status. A confirmed suspension retains authorized billing recovery."
+  ],
+  [
+    "Explain plan access before requesting a renewal.",
+    "Select the active subscription period. Display plan, usage unit, posted usage, open holds, entitlement and renewal date from one cutoff.",
+    "Expand usage to separate reserved from consumed units. Review renewal impact before confirmation. Route a contested charge to UI08.",
+    "When a hold becomes consumption the same unit is counted once. A failed renewal displays its actual state."
+  ],
+  [
+    "Reconcile a billing discrepancy without initiating a second collection.",
+    "Select account, period, currency and invoice. Compare billed lines, receipt, refund, credit notes and linked ledger entries separately.",
+    "Open a mismatch, inspect provider evidence and assign review. The billing operator records disposition. The tenant sees only its own statement.",
+    "A duplicate receipt leaves net cash unchanged. A pending refund remains separate from confirmed refunds."
+  ],
+  [
+    "Maintain the branch list before assigning staff and campaigns.",
+    "Filter by operating status. Edit display name, local time zone and status. Show assigned staff, brands and open cases before deactivation.",
+    "Review dependencies. Reassign outstanding work, obtain confirmation and refresh active branch choices in UI02.",
+    "With an open assignment, disabling the branch fails without changing its existing membership."
+  ],
+  [
+    "Restrict dealership inventory and users to authorized brands.",
+    "Select branch first, then one of its permitted brands. Set grant recipient and effective window. Show campaigns dependent on the grant.",
+    "Preview gained and removed access. Save the assignment and recheck the affected workspace on its next request.",
+    "Removing a brand invalidates an existing deep link and removes its vehicles from search results."
+  ],
+  [
+    "Invite a verified staff identity to the correct organization.",
+    "Look up the provider identity and select membership scope. Check issuer and subject before invitation. Show pending and active states separately.",
+    "Preview the scoped invitation, confirm once and open UI12. Keep delivery simulated in rehearsal.",
+    "Two people sharing an email remain distinct. A repeat request for the same membership returns its pending status."
+  ],
+  [
+    "Investigate a staff membership or terminate active sessions.",
+    "Select a staff reference and tenant. Show membership status, last activity and masked session references. Choose target sessions and enter a reason.",
+    "List affected devices in the confirmation. On acknowledgement refresh active counts and preserve the audit reference.",
+    "The selected session loses access on its next request while unrelated sessions retain their original access."
+  ],
+  [
+    "Propose a role change without widening record scope.",
+    "Select a role, compare current and proposed actions by module and flag conflicts between pricing, approval and administration.",
+    "Review additions and removals, provide rationale and send for independent review. Continue to UI14 for resource limits.",
+    "A pending proposal changes no current permission. Rejection retains the earlier role and its audit history."
+  ],
+  [
+    "Define where a role applies and how much credit it can authorize.",
+    "Choose member, branch, brand, assigned resource, QAR ceiling, start and expiry. Distinguish an unset limit from an explicit zero.",
+    "Show overlapping grants and submit for independent review. Require a valid approved limit at the instant of a credit decision.",
+    "At the approved ceiling a qualified reviewer may act. Above it or after expiry, route to another eligible reviewer."
+  ],
+  [
+    "Identify blocked work and recent outcomes for the active branch.",
+    "Choose period, campaign and permitted owner. Show the cutoff, counts of distinct cases and active filters above the charts.",
+    "Open a stage to view its filtered queue in UI23. Users restricted to their own work receive scoped totals.",
+    "A case with three offer versions counts once. The card total matches the filtered list at the same cutoff."
+  ],
+  [
+    "Explain conversion and elapsed time for a comparable cohort.",
+    "Choose eligibility window and branch. Show eligible cases, finalized exchanges, missing timestamps and the definition of first written offer.",
+    "Expand exclusions and compare periods of equal definition. Open UI49 for an authorized report.",
+    "A declined case remains in its eligible denominator. Missing quote times are counted separately and excluded from the median."
+  ],
+  [
+    "Find an existing customer before registration.",
+    "Search by permitted reference or normalized contact. Use masked result rows with ownership context and avoid a full customer directory by default.",
+    "Select a matching row to open UI18. If none is available, begin registration with authorized input only.",
+    "A shared contact returns distinct permitted candidates. No cross-branch hint appears if another record is inaccessible."
+  ],
+  [
+    "Record identity, contact preferences and ownership independently.",
+    "Require a display name. Validate contact by channel. Record purpose, effective time, supporting evidence and explicit preference for each channel.",
+    "Save the profile, review suspected duplicates and link a vehicle through UI19. Do not infer marketing consent from a sale.",
+    "Withdrawing promotion leaves the operational case intact and prevents the next affected marketing dispatch."
+  ],
+  [
+    "Resolve the vehicle before creating or changing an ownership link.",
+    "Normalize the vehicle identifier. Show masked key, make, model, year, trim and authorized ownership period. Require supporting proof for a changed link.",
+    "Open UI20 to verify the candidate. If a different active owner is recorded, request review before changing the link.",
+    "A repeated normalized key finds the existing vehicle and creates no duplicate ownership period."
+  ],
+  [
+    "Verify vehicle specification and the current case disclosures.",
+    "Require make, model, year, trim and whole kilometres. Record service and accident history separately. Keep mileage and disclosures on the case.",
+    "Sales maintains the link. The inspector verifies assigned vehicle evidence. If the model changes, clear incompatible trim and recheck eligibility.",
+    "Saving zero kilometres preserves zero. An unknown accident history remains visible for review and never becomes a negative answer."
+  ],
+  [
+    "Find the exact campaign version used by the branch.",
+    "Filter by branch, brand, effective dates and state. Display version, policy reference and checklist beside each campaign.",
+    "Inspect a published version read only. Start a new draft in UI22 for changes. Keep existing case links intact.",
+    "Two versions with the same campaign code display distinct validity and policy references."
+  ],
+  [
+    "Test campaign eligibility before publishing a revision.",
+    "Set dates, permitted branches, brands, models, trims, year range, bonus, caps and discount compatibility. Require an approved policy.",
+    "Preview matching and excluded examples with reasons. Publish only after the required review. Preserve the earlier version.",
+    "A 2021 to 2025 example accepts both endpoints and excludes 2020 and 2026. Reversed dates prevent preview."
+  ],
+  [
+    "Pick up assigned work or resume a draft.",
+    "Filter by stage, age, campaign and owner. Distinguish a draft from a submitted case. Show the next required role on each row.",
+    "Sales may start UI24. Others open only their assigned stage. Resume the latest confirmed draft after interruption.",
+    "An inspector can open an assigned inspection but cannot create a new application from the queue or its route."
+  ],
+  [
+    "Open one active application for an eligible vehicle and campaign.",
+    "Require a verified customer and vehicle, ownership, campaign, mileage and disclosures. Derive branch and owner from current scope.",
+    "Save draft or submit. Recheck eligibility and active duplicates. On confirmation display the case reference and assign inspection in UI25.",
+    "Submit the same vehicle twice concurrently. Exactly one case enters inspection and the second user receives a safe recovery option."
+  ],
+  [
+    "Collect the required evidence before signing.",
+    "Use the active checklist. Bind each image to the case, item, view and capture time. Show queued, scanning, confirmed and retake states.",
+    "Allow camera or file picker. Replace one image at a time. Send permitted omissions to a supervisor and continue to UI26.",
+    "Deny camera permission and upload from files. A failed right-side view leaves every confirmed view intact."
+  ],
+  [
+    "Resolve inconsistent evidence before the inspector signs.",
+    "Compare both versions of each conflict. Require reviewer decision, reason and any supporting evidence. Show unmet mandatory items first.",
+    "Supervisor resolves exceptions independently. The inspector reviews the resulting checklist and signs the current snapshot.",
+    "A new image added during review invalidates the outdated sign action. Reopen the current checklist before signing."
+  ],
+  [
+    "Inspect an optional machine suggestion alongside its evidence.",
+    "Select a view to see the original image, proposed location, model version and confidence if available. Keep unreviewed suggestions distinct.",
+    "Open UI28 for a human decision or continue manually in UI25. Never require a successful inference to complete manual capture.",
+    "Timeout keeps the original image and adds no confirmed finding or monetary adjustment."
+  ],
+  [
+    "Decide whether a suggestion belongs in the inspection.",
+    "Select accept, correct, reject or defer. Capture the corrected item and reason when appropriate. Show the original proposal read only.",
+    "Link accepted evidence to an existing finding where possible. Send unresolved conflicts to UI26 and preserve the earlier suggestion.",
+    "Rejecting a suggested dent leaves the financial worksheet unchanged and records the reviewer and reason."
+  ],
+  [
+    "Select a permitted comparable for the inspected vehicle.",
+    "Require source, permission, comparable trim, reference date and positive QAR amount. Show the freshness limit from the active policy.",
+    "Compare vehicle and reference side by side. Pass the approved source and date to UI30. Replace stale evidence before proceeding.",
+    "A correct model with a different trim cannot be used without a documented permitted match."
+  ],
+  [
+    "Explain and submit the calculated trade credit.",
+    "Display base, basis, rule, rate, signed impact and finding link per line. Show the proposed total as a computed value.",
+    "Expand a deduction to view evidence. Recalculate after corrections and submit the current snapshot to UI31 for review.",
+    "Two images showing one dent create one deduction. The displayed adjustments reconcile to the proposed amount."
+  ],
+  [
+    "Route a valuation to an independent reviewer.",
+    "Filter pending tasks by age, branch, credit range and delegation expiry. Show the proposer, required authority and blocked reason.",
+    "A manager opens UI32 after a fresh eligibility check. An inspector can monitor their own submission only.",
+    "If the assigned manager loses authority while the queue is open, the task remains pending for reassignment."
+  ],
+  [
+    "Decide on a proposed credit with a traceable explanation.",
+    "Show original valuation, override delta, resulting credit, delegation ceiling and evidence. Require a reason for changes, return or rejection.",
+    "Confirm the exact amount and revision. Approve to authorize credit, return to UI30 for correction or reject with recorded reason.",
+    "A manager who proposed the value cannot approve it using a second role. A second decision on a closed task fails."
+  ],
+  [
+    "Find a replacement unit that is still available.",
+    "Filter by branch, model, trim, year, availability and price range. Show stock code, verified price and last confirmation time.",
+    "Sales adds a candidate to UI35. Inventory checks availability and opens UI34 to reserve the selected unit.",
+    "An unavailable unit may show its changed status but cannot be selected as active stock."
+  ],
+  [
+    "Place a time-limited hold against a specific case.",
+    "Verify the unit, case, branch, current price and server expiry. Make the remaining hold time visible with an absolute end time.",
+    "Inventory confirms one hold. Return its reference to the case. Refresh status after reconnect and release invalidated holds through workflow.",
+    "Two simultaneous requests for the last unit produce one confirmed hold. The losing case retains its shortlist."
+  ],
+  [
+    "Build a shortlist from confirmed stock and campaign rules.",
+    "Set budget, model, trim and availability filters. Explain why each candidate qualifies and show price freshness.",
+    "Select candidates, remove an option or clear filters. Open UI36 with the selected units and common case reference.",
+    "A unit withdrawn while shortlisted is visibly unavailable and excluded from the active comparison."
+  ],
+  [
+    "Choose a replacement using comparable amounts.",
+    "Align unit price, approved credit, eligible bonus, compatible discount and estimated cash difference. Label unverified values explicitly.",
+    "Select one candidate, obtain or refresh its UI34 hold, then check settlement in UI37. Retain other candidates for return.",
+    "A changed incentive invalidates the old difference and requires review before a new offer is prepared."
+  ],
+  [
+    "Confirm outstanding debt separately from the vehicle valuation.",
+    "Record verified payoff, supporting reference, validity and review status. Show credit less settlement with a separate shortfall line.",
+    "Finance records the resolution or keeps the case on hold. Sales sees only authorized totals and next action.",
+    "A payoff of 65,000 against 59,800 shows a 5,200 shortfall once. No amount is silently transferred to financing."
+  ],
+  [
+    "Build an illustrative repayment schedule from verified terms.",
+    "Require a nonnegative deposit within the payable amount, charges, duration in whole months and approved calculation terms.",
+    "Recompute principal and total due, show every due amount and reconcile the final payment. Changing terms invalidates the earlier schedule.",
+    "With zero charges and a 35,500 principal over 24 months, the final payment is 1,479.09 after 23 payments of 1,479.17."
+  ],
+  [
+    "Prepare equivalent English and Arabic customer copies.",
+    "Show replacement price, incentives, credit, fees, payoff, expiry and terms from one revision. Confirm the hold and finance clearance.",
+    "Compare both previews in UI45. Regenerate mismatches from the same approved version. Post and confirm handoff separately in UI46.",
+    "Changing only the expiry in one copy prevents issue. Neither preview reveals internal costs or decision notes."
+  ],
+  [
+    "Record a response to the active issued revision.",
+    "Require the confirmed handoff, revision, outcome, actor and time. Capture a reason for cancellation and evidence of acceptance.",
+    "Accept to open UI41, decline to close this offer or request revised terms through UI39. Keep the previous revision visible in history.",
+    "An attempted acceptance of an earlier revision leaves the current offer unchanged and records the failed attempt."
+  ],
+  [
+    "Close the exchange after evidence is complete.",
+    "Check live acceptance, stock status, transfer reference, applicable settlement clearance, proof and handover time against one case.",
+    "Operations reviews the completion summary and confirms once. Show the final reference and lock the record against ordinary edits.",
+    "A double click produces one delivery. A proof file from another case cannot complete the checklist."
+  ],
+  [
+    "Measure realized margin after resale.",
+    "Collect verified sale proceeds, acquisition, repair, holding and selling costs. Distinguish a confirmed zero from a missing cost.",
+    "Save pending costs for review. Calculate proceeds less all confirmed costs after resale and link the result to UI49.",
+    "A sold vehicle with unknown repair costs remains pending. A documented zero repair cost allows completion."
+  ],
+  [
+    "Locate the last confirmed step of an exchange.",
+    "Show ordered events with step, owner, attempt time, result, safe reference and current revision. Separate business events from retries.",
+    "Open the last successful record or the outstanding task. Route recoverable failures to UI44. Keep completed events immutable.",
+    "A second worker attempt appears under the original step without creating a new business milestone."
+  ],
+  [
+    "Recover a stalled case without repeating completed operations.",
+    "Identify the failed step, prior acknowledgements, current stock status and permitted recovery. Require an operator reason.",
+    "Check the external outcome, then request a replacement hold or resume the confirmed step. Route reversals to separate review.",
+    "An uncertain handoff cannot trigger another dispatch. A replacement reservation invalidates the old offer terms."
+  ],
+  [
+    "Inspect evidence and offer documents by revision.",
+    "Filter by type, language, version and scan state. Pair Arabic and English by posting reference. Mark superseded copies clearly.",
+    "Preview approved files only. Recheck access when opening or downloading and request a new authorized link if needed.",
+    "A file whose access expires while the list is open cannot be downloaded from the stale link."
+  ],
+  [
+    "Record posting separately from customer handoff.",
+    "Verify approved revision, document pair, channel, actor, time and rehearsal flag. Display the posting reference after confirmation.",
+    "Confirm posting once. Record delivery evidence separately. Rehearsal records stay visibly simulated and cannot support live acceptance.",
+    "A generated document without confirmed handoff never changes the case to Offer sent. Repeat posting returns the original reference."
+  ],
+  [
+    "Return to assigned work without exposing message content.",
+    "Filter personal tasks by unread state, urgency and due time. Show a safe summary and the task owner. Avoid customer details in alerts.",
+    "Open the authorized destination after a fresh check. Marking a message read does not complete the business task.",
+    "If assignment changes after notification, the old recipient cannot open the protected record."
+  ],
+  [
+    "Coordinate response to an operational incident.",
+    "Filter by severity, owner, service and state. Show first occurrence, latest occurrence and linked attempts without sensitive payloads.",
+    "Acknowledge, assign investigation, record corrective evidence and resolve only after verification. Reopen on recurrence when policy permits.",
+    "An acknowledged job failure remains in unresolved counts until the correction is confirmed."
+  ],
+  [
+    "Review performance before exporting a scoped report.",
+    "Choose period, branch, campaign, owner and measure. Show cutoff, unique counts, exclusions and denominator for each rate.",
+    "Preview the authorized rows and field list. With a separate export grant, queue a snapshot and open UI50.",
+    "A revised offer does not duplicate the underlying eligible case. A zero denominator displays unavailable."
+  ],
+  [
+    "Find a completed export and check its validity.",
+    "Filter by requester, report type, period and state. Display generation cutoff, expiry, file status and allowed scope.",
+    "Open status for pending work. Download only after a fresh authorization check or request regeneration with current filters.",
+    "A manager transferred to a new branch cannot retrieve a prior branch export through its old link."
+  ],
+  [
+    "Trace a decision without revealing protected data.",
+    "Search by case, operation, actor or date. Display safe before and after values, reason, time and correlation reference.",
+    "Inspect related events in order. Request a linked correction through the owning process. Do not offer inline editing.",
+    "A viewer sees a masked contact change and the actor but cannot recover original contact data or raw requests."
+  ],
+  [
+    "Evaluate a retention request and current communication rights.",
+    "Select subject, purpose, channel, effective date, applicable rule and hold reason. Distinguish a withdrawal from disposal eligibility.",
+    "Record withdrawal immediately for affected communication. Check holds separately and send authorized disposal for controlled processing.",
+    "A held record is retained while queued promotion is suppressed. Both decisions remain independently traceable."
+  ],
+  [
+    "Compare the policy in force with a proposed revision.",
+    "Choose policy family, scope and effective date. Show field differences, affected campaigns and dependent approvals.",
+    "Save a draft and request independent review. Activate prospectively and preserve prior rules for historical records.",
+    "Reopening an old quotation after activation shows the original calculation and rule version."
+  ],
+  [
+    "Review translated templates with realistic sample values.",
+    "Choose purpose, locale, channel and effective window. Validate approved placeholders and compare both rendered variants.",
+    "Preview with synthetic data, resolve untranslated or missing fields and submit the pair for approval. Do not send during preview.",
+    "A missing amount placeholder in Arabic blocks publication while preserving the English draft."
+  ],
+  [
+    "Validate an approved source file before any import.",
+    "Select source, mapping version, encoding and file. Require source record ID and revision. Show a masked sample and missing headers.",
+    "Run validation only. Keep business data unchanged and open batch results in UI56. Replace invalid files with a new tracked attempt.",
+    "An unsupported header produces a field-level correction message and zero applied rows."
+  ],
+  [
+    "Reconcile each source row and authorize safe application.",
+    "Compare input, accepted, duplicate, rejected and quarantined counts. Show source revision, reason and next action for each exception.",
+    "Resolve conflicts, revalidate corrected rows and apply eligible results once after review. Retain the original batch evidence.",
+    "Reprocessing the same batch creates no duplicate business record. Unbalanced counts block application."
+  ]
+]

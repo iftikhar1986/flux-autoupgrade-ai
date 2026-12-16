@@ -1,0 +1,606 @@
+[
+  {
+    "module": "Authentication",
+    "ar": "تسجيل دخول الموظفين",
+    "block": "If verification expires, start a new challenge. Never display a session token.",
+    "services": ["S01", "S02", "S03"],
+    "tables": ["users", "sessions", "identity_events"],
+    "req": ["NF05"],
+    "btn": "Continue to sign-in"
+  },
+  {
+    "module": "Authentication",
+    "ar": "اختيار مساحة العمل",
+    "block": "No active membership. Request access without listing restricted branches.",
+    "services": ["S03", "S05", "S08", "S11"],
+    "tables": [
+      "tenants",
+      "branches",
+      "memberships",
+      "brand_access",
+      "sessions"
+    ],
+    "req": ["FR07"],
+    "btn": "Open workspace"
+  },
+  {
+    "module": "Platform overview",
+    "ar": "حالة المنصة",
+    "block": "If monitoring is offline, show the last verified time. Hide all customer data.",
+    "services": ["S35", "S43", "S44"],
+    "tables": ["alerts", "alert_events", "job_runs", "recovery_checks"],
+    "req": ["NF03", "NF04"],
+    "btn": "Review incidents"
+  },
+  {
+    "module": "Platform overview",
+    "ar": "تشخيص المهام",
+    "block": "If an external result is unknown, reconcile before requesting a replay.",
+    "services": ["S39", "S43", "S44"],
+    "tables": [
+      "outbox",
+      "inbox",
+      "message_envelopes",
+      "job_attempts",
+      "job_runs"
+    ],
+    "req": ["NF08"],
+    "btn": "Open job history"
+  },
+  {
+    "module": "Tenant management",
+    "ar": "دليل الوكلاء",
+    "block": "No dealership record access follows from directory access.",
+    "services": ["S05"],
+    "tables": ["tenants", "branches"],
+    "req": ["FR07"],
+    "btn": "Review tenant"
+  },
+  {
+    "module": "Tenant management",
+    "ar": "ملف الوكيل",
+    "block": "Require a reason and independent review before suspension. Keep billing recovery available.",
+    "services": ["S05", "S09", "S11"],
+    "tables": ["tenants", "entitlements", "subscriptions"],
+    "req": ["FR07"],
+    "btn": "Review changes"
+  },
+  {
+    "module": "Subscription and billing",
+    "ar": "الاشتراك والاستخدام",
+    "block": "If usage cannot be confirmed, hold metered work. Keep permitted recovery actions visible.",
+    "services": ["S09", "S10", "S11", "S12"],
+    "tables": [
+      "plans",
+      "subscriptions",
+      "subscription_events",
+      "entitlements",
+      "quota_buckets",
+      "usage_holds",
+      "usage_events",
+      "billing_accounts"
+    ],
+    "req": ["NF05"],
+    "btn": "Review renewal"
+  },
+  {
+    "module": "Subscription and billing",
+    "ar": "مطابقة الفواتير",
+    "block": "Unknown collection outcome. Check verified receipts before retrying. Tenant billing sees only its own summary.",
+    "services": ["S13", "S14", "S15", "S16", "S20"],
+    "tables": [
+      "billing_runs",
+      "billing_checkpoints",
+      "invoices",
+      "invoice_lines",
+      "payment_attempts",
+      "provider_events",
+      "collections",
+      "credit_notes",
+      "refunds",
+      "reconciliation_items",
+      "journals",
+      "journal_lines",
+      "ledger_sources"
+    ],
+    "req": ["FR18"],
+    "btn": "Review discrepancy"
+  },
+  {
+    "module": "Branches and brands",
+    "ar": "دليل الفروع",
+    "block": "Resolve open case assignments before disabling a branch.",
+    "services": ["S05"],
+    "tables": ["branches", "tenants", "memberships"],
+    "req": ["FR07"],
+    "btn": "Edit branch"
+  },
+  {
+    "module": "Branches and brands",
+    "ar": "نطاق العلامة التجارية",
+    "block": "A grant outside the branch brand list is invalid. Review the workspace first.",
+    "services": ["S05", "S08"],
+    "tables": ["brands", "branch_brands", "brand_access", "campaign_brands"],
+    "req": ["FR07"],
+    "btn": "Save assignment"
+  },
+  {
+    "module": "Staff",
+    "ar": "دليل الموظفين",
+    "block": "Do not merge staff identities by email. Verify issuer and subject.",
+    "services": ["S04", "S05"],
+    "tables": ["users", "memberships", "identity_events"],
+    "req": ["FR07"],
+    "btn": "Invite staff"
+  },
+  {
+    "module": "Staff",
+    "ar": "العضوية والجلسات",
+    "block": "Confirm the user and scope. A revoked session must fail its next protected action.",
+    "services": ["S03", "S04", "S06"],
+    "tables": ["users", "memberships", "sessions", "identity_events"],
+    "req": ["NF05"],
+    "btn": "Revoke sessions"
+  },
+  {
+    "module": "Permissions",
+    "ar": "صلاحيات الأدوار",
+    "block": "Prevent self-elevation. Show the difference between current and proposed access.",
+    "services": ["S06", "S07"],
+    "tables": ["roles", "role_permissions", "role_grants"],
+    "req": ["FR07"],
+    "btn": "Request approval"
+  },
+  {
+    "module": "Permissions",
+    "ar": "النطاق وحدود التفويض",
+    "block": "No pricing authority until an independent approver confirms the limit and validity.",
+    "services": ["S06", "S08", "S18"],
+    "tables": [
+      "scope_grants",
+      "authority_limits",
+      "brand_access",
+      "memberships",
+      "policies"
+    ],
+    "req": ["FR07", "FR10"],
+    "btn": "Submit grant"
+  },
+  {
+    "module": "Management",
+    "ar": "نظرة عامة على الفرع",
+    "block": "No eligible cases means conversion is unavailable. Display the selected period.",
+    "services": ["S40", "S38"],
+    "tables": ["cases", "offers", "deliveries", "report_cutoffs"],
+    "req": ["FR21", "NF02"],
+    "btn": "Open case queue"
+  },
+  {
+    "module": "Management",
+    "ar": "مراجعة التحويل",
+    "block": "Exclude rehearsals and count each case once. Flag missing first-offer timestamps.",
+    "services": ["S40"],
+    "tables": [
+      "cases",
+      "case_events",
+      "offers",
+      "responses",
+      "deliveries",
+      "report_exports"
+    ],
+    "req": ["FR21"],
+    "btn": "Review cohort"
+  },
+  {
+    "module": "Customers",
+    "ar": "البحث عن عميل",
+    "block": "No authorized match. Offer registration without exposing another branch’s records.",
+    "services": ["S21", "S22"],
+    "tables": ["customers", "ownerships", "vehicles"],
+    "req": ["FR02"],
+    "btn": "Open customer"
+  },
+  {
+    "module": "Customers",
+    "ar": "ملف العميل",
+    "block": "A shared number is not proof of identity. Send potential duplicates for reviewed resolution.",
+    "services": ["S21", "S36"],
+    "tables": [
+      "customers",
+      "customer_merges",
+      "consents",
+      "channel_preferences",
+      "ownerships"
+    ],
+    "req": ["FR19"],
+    "btn": "Save profile"
+  },
+  {
+    "module": "Vehicles",
+    "ar": "سجل المركبات",
+    "block": "If an active match exists, review ownership before creating another link.",
+    "services": ["S22"],
+    "tables": ["vehicles", "ownerships"],
+    "req": ["FR02", "FR03"],
+    "btn": "Link vehicle"
+  },
+  {
+    "module": "Vehicles",
+    "ar": "بيانات المركبة",
+    "block": "Mileage must be a whole number of km. Flag unknown history for review.",
+    "services": ["S22", "S23"],
+    "tables": ["vehicles", "ownerships", "cases"],
+    "req": ["FR03"],
+    "btn": "Save vehicle"
+  },
+  {
+    "module": "Campaigns",
+    "ar": "دليل الحملات",
+    "block": "Do not publish until dates, limits and branch eligibility are confirmed.",
+    "services": ["S23", "S41"],
+    "tables": ["campaigns", "campaign_brands", "policies"],
+    "req": ["FR01"],
+    "btn": "Open campaign"
+  },
+  {
+    "module": "Campaigns",
+    "ar": "إعداد الحملة",
+    "block": "Reject reversed dates. Test both boundary years and show reasons for exclusion.",
+    "services": ["S23", "S41"],
+    "tables": ["campaigns", "policies", "campaign_brands", "branch_brands"],
+    "req": ["FR01"],
+    "btn": "Preview eligibility"
+  },
+  {
+    "module": "Trade-in cases",
+    "ar": "قائمة طلبات الاستبدال",
+    "block": "Recover an existing draft after interruption. Never repeat a submitted action blindly.",
+    "services": ["S19", "S23"],
+    "tables": ["cases", "drafts", "case_events", "request_keys"],
+    "req": ["FR02", "NF01", "NF07"],
+    "btn": "New application"
+  },
+  {
+    "module": "Trade-in cases",
+    "ar": "طلب استبدال المركبة",
+    "block": "Duplicate active application. Open the permitted case or request assistance.",
+    "services": ["S19", "S23"],
+    "tables": [
+      "cases",
+      "drafts",
+      "customers",
+      "vehicles",
+      "campaigns",
+      "case_events",
+      "request_keys"
+    ],
+    "req": ["FR01", "FR02", "FR03"],
+    "btn": "Submit for inspection"
+  },
+  {
+    "module": "Inspection",
+    "ar": "الفحص الموجّه",
+    "block": "Right side is unclear. Retake it or request an authorized waiver. Preserve the other images.",
+    "services": ["S25", "S30"],
+    "tables": ["inspections", "findings", "finding_files", "files", "policies"],
+    "req": ["FR04", "NF07"],
+    "btn": "Capture next view"
+  },
+  {
+    "module": "Inspection",
+    "ar": "اعتماد الفحص",
+    "block": "Block signing until the supervisor records the resolution. The inspector signs the final revision.",
+    "services": ["S25"],
+    "tables": [
+      "inspections",
+      "findings",
+      "inspection_reviews",
+      "finding_files"
+    ],
+    "req": ["FR04", "FR06"],
+    "btn": "Review conflict"
+  },
+  {
+    "module": "AI review",
+    "ar": "ملاحظات الفحص الآلي",
+    "block": "If analysis times out, continue manually. Do not issue an automatic deduction.",
+    "services": ["S26"],
+    "tables": ["ai_reviews", "files", "inspections"],
+    "req": ["FR05"],
+    "btn": "Review suggestion"
+  },
+  {
+    "module": "AI review",
+    "ar": "قرار المراجعة",
+    "block": "Reject or defer with reason. Late suggestions cannot change a signed inspection.",
+    "services": ["S25", "S26"],
+    "tables": [
+      "ai_reviews",
+      "analysis_decisions",
+      "findings",
+      "inspection_reviews"
+    ],
+    "req": ["FR05", "FR06"],
+    "btn": "Record decision"
+  },
+  {
+    "module": "Valuation",
+    "ar": "مرجع سعر السوق",
+    "block": "Missing rights, stale price or mismatched trim places the valuation on hold.",
+    "services": ["S28"],
+    "tables": ["market_refs", "vehicles", "valuations"],
+    "req": ["FR08"],
+    "btn": "Check reference"
+  },
+  {
+    "module": "Valuation",
+    "ar": "ورقة التقييم",
+    "block": "This finding already has a deduction. Link the second image to the original finding.",
+    "services": ["S27", "S28"],
+    "tables": [
+      "valuations",
+      "adjustments",
+      "calculation_traces",
+      "findings",
+      "market_refs"
+    ],
+    "req": ["FR09", "NF02"],
+    "btn": "Submit valuation"
+  },
+  {
+    "module": "Approvals",
+    "ar": "صندوق الموافقات",
+    "block": "A missing delegate or expired limit leaves the request on hold.",
+    "services": ["S18"],
+    "tables": ["approval_tasks", "authority_limits", "approvals"],
+    "req": ["FR10"],
+    "btn": "Review request"
+  },
+  {
+    "module": "Approvals",
+    "ar": "قرار اعتماد القيمة",
+    "block": "You proposed this amount. Assign another authorized reviewer. No self-approval.",
+    "services": ["S18", "S37"],
+    "tables": [
+      "approvals",
+      "approval_tasks",
+      "authority_limits",
+      "valuations",
+      "audit_events"
+    ],
+    "req": ["FR10", "FR15"],
+    "btn": "Review approval"
+  },
+  {
+    "module": "Inventory",
+    "ar": "المخزون المتاح",
+    "block": "Last verification has expired. Refresh with the inventory owner.",
+    "services": ["S24"],
+    "tables": ["stock", "vehicles"],
+    "req": ["FR11"],
+    "btn": "Select replacement"
+  },
+  {
+    "module": "Inventory",
+    "ar": "حجز المركبة",
+    "block": "Another user reserved this unit. Return to stock without losing the case.",
+    "services": ["S24"],
+    "tables": ["reservations", "stock", "cases"],
+    "req": ["FR11"],
+    "btn": "Confirm reservation"
+  },
+  {
+    "module": "Upgrade matching",
+    "ar": "خيارات الترقية",
+    "block": "Use verified stock and filters only. Predictive recommendations are deferred.",
+    "services": ["S24", "S28", "S29"],
+    "tables": ["stock", "vehicles", "campaigns", "valuations"],
+    "req": ["FR11"],
+    "btn": "Compare options"
+  },
+  {
+    "module": "Upgrade matching",
+    "ar": "مقارنة الخيارات",
+    "block": "Expired discounts or changed stock require a fresh check before the offer.",
+    "services": ["S27", "S29"],
+    "tables": ["stock", "offers", "valuations"],
+    "req": ["FR11", "FR12"],
+    "btn": "Use selected option"
+  },
+  {
+    "module": "Finance",
+    "ar": "مراجعة المديونية",
+    "block": "Negative equity requires finance review. Do not add it to a loan automatically.",
+    "services": ["S29"],
+    "tables": ["finance_reviews", "approvals", "offers"],
+    "req": ["FR12"],
+    "btn": "Review shortfall"
+  },
+  {
+    "module": "Finance",
+    "ar": "حاسبة الأقساط",
+    "block": "Example uses explicit zero charges. Unknown fees or terms disable the plan.",
+    "services": ["S27", "S29"],
+    "tables": ["finance_plans", "installments", "offers", "calculation_traces"],
+    "req": ["FR13"],
+    "btn": "Verify schedule"
+  },
+  {
+    "module": "Quotations",
+    "ar": "عرض الاستبدال",
+    "block": "Hold both PDFs if the figures, expiry or text do not match. Hide all internal margin fields.",
+    "services": ["S29", "S31"],
+    "tables": ["offers", "postings", "artifacts", "reservations"],
+    "req": ["FR14", "FR15"],
+    "btn": "Preview both copies"
+  },
+  {
+    "module": "Quotations",
+    "ar": "رد العميل",
+    "block": "Reject expired or superseded offers. Acceptance opens handover and never counts as delivery.",
+    "services": ["S31", "S32"],
+    "tables": ["handoffs", "responses", "offers", "case_events"],
+    "req": ["FR16"],
+    "btn": "Record response"
+  },
+  {
+    "module": "Delivery",
+    "ar": "قائمة التسليم",
+    "block": "Missing proof or simulated handoff blocks completion. Retry must not double count.",
+    "services": ["S32", "S24", "S30"],
+    "tables": ["deliveries", "responses", "files", "reservations"],
+    "req": ["FR17"],
+    "btn": "Review finalization"
+  },
+  {
+    "module": "Delivery",
+    "ar": "نتيجة إعادة البيع",
+    "block": "Keep unsold stock and unknown costs pending. Do not assume a zero expense.",
+    "services": ["S40"],
+    "tables": ["resales", "deliveries"],
+    "req": ["FR22"],
+    "btn": "Record outcome"
+  },
+  {
+    "module": "Workflow",
+    "ar": "المسار الزمني للطلب",
+    "block": "Show the blocking reason and owner. A timeout does not authorize the next step.",
+    "services": ["S17", "S23"],
+    "tables": ["sagas", "saga_steps", "case_events"],
+    "req": ["FR15", "FR16"],
+    "btn": "Open current step"
+  },
+  {
+    "module": "Workflow",
+    "ar": "معالجة الاستثناءات",
+    "block": "After acceptance, route cancellation for reversal review. Never delete a completed exchange.",
+    "services": ["S17", "S39"],
+    "tables": ["sagas", "saga_steps", "reservations", "document_events"],
+    "req": ["NF07"],
+    "btn": "Request new hold"
+  },
+  {
+    "module": "Documents",
+    "ar": "مركز المستندات",
+    "block": "Expired access or a failed file scan blocks download. Recheck scope each time.",
+    "services": ["S20", "S30", "S31"],
+    "tables": ["files", "postings", "artifacts", "document_events"],
+    "req": ["FR14"],
+    "btn": "Preview pair"
+  },
+  {
+    "module": "Documents",
+    "ar": "ترحيل العرض وتسليمه",
+    "block": "Posting creates a reference. Only a separately confirmed handoff changes the sent status.",
+    "services": ["S20", "S31"],
+    "tables": ["postings", "artifacts", "handoffs", "document_events"],
+    "req": ["FR14", "FR15"],
+    "btn": "Log simulated handoff"
+  },
+  {
+    "module": "Notifications",
+    "ar": "صندوق الإشعارات",
+    "block": "Show authorized tasks only. External email and customer dispatch stay disabled during rehearsal.",
+    "services": ["S33", "S34"],
+    "tables": [
+      "notifications",
+      "mail_attempts",
+      "customer_messages",
+      "message_attempts"
+    ],
+    "req": ["NF08"],
+    "btn": "Open task"
+  },
+  {
+    "module": "Notifications",
+    "ar": "مراجعة التنبيهات",
+    "block": "Acknowledging does not resolve the problem. Require verified correction before closure.",
+    "services": ["S35", "S43"],
+    "tables": ["alerts", "alert_events"],
+    "req": ["NF03", "NF08"],
+    "btn": "Acknowledge alert"
+  },
+  {
+    "module": "Reporting",
+    "ar": "تقرير الأداء",
+    "block": "Recheck filters and access before download. Do not include unassigned branches.",
+    "services": ["S40"],
+    "tables": ["report_exports", "report_cutoffs", "cases", "deliveries"],
+    "req": ["FR21", "NF02"],
+    "btn": "Review export"
+  },
+  {
+    "module": "Reporting",
+    "ar": "سجل التصدير",
+    "block": "Revalidate scope at download. If access changed, withhold the file and regenerate.",
+    "services": ["S40", "S30"],
+    "tables": ["report_exports", "report_cutoffs", "files"],
+    "req": ["FR21"],
+    "btn": "Download permitted file"
+  },
+  {
+    "module": "Audit and privacy",
+    "ar": "سجل التدقيق",
+    "block": "Redact personal data, secrets and payloads. Audit history has no edit action.",
+    "services": ["S37", "S01"],
+    "tables": ["audit_events", "identity_events", "request_keys"],
+    "req": ["FR18", "NF08"],
+    "btn": "Inspect change"
+  },
+  {
+    "module": "Audit and privacy",
+    "ar": "مراجعة الاحتفاظ بالبيانات",
+    "block": "Block disposal during a hold. Suppress queued promotional messages on withdrawal.",
+    "services": ["S36", "S37"],
+    "tables": [
+      "consents",
+      "retention_holds",
+      "disposal_events",
+      "channel_preferences"
+    ],
+    "req": ["FR19"],
+    "btn": "Review hold"
+  },
+  {
+    "module": "Configuration",
+    "ar": "إصدارات السياسات",
+    "block": "Never change a historical quote when a policy is updated.",
+    "services": ["S41", "S09", "S38"],
+    "tables": ["policies", "plans", "entitlements"],
+    "req": ["FR01", "FR10"],
+    "btn": "Compare revisions"
+  },
+  {
+    "module": "Configuration",
+    "ar": "القوالب والإعدادات",
+    "block": "Block release if a required placeholder or approved Arabic term is missing.",
+    "services": ["S41", "S33"],
+    "tables": ["message_templates", "policies"],
+    "req": ["FR14", "NF06"],
+    "btn": "Preview translation"
+  },
+  {
+    "module": "Integration management",
+    "ar": "استيراد الملفات",
+    "block": "Reject missing headers before applying changes. No live CRM write is enabled.",
+    "services": ["S42"],
+    "tables": ["import_batches", "import_rows", "source_revisions"],
+    "req": ["FR20"],
+    "btn": "Validate file"
+  },
+  {
+    "module": "Integration management",
+    "ar": "نتائج المطابقة",
+    "block": "Quarantine conflicting revisions. Reconcile all rows before posting accepted records.",
+    "services": ["S42", "S44"],
+    "tables": [
+      "import_batches",
+      "import_rows",
+      "source_revisions",
+      "job_runs",
+      "recovery_checks"
+    ],
+    "req": ["FR20", "NF04"],
+    "btn": "Review rejected rows"
+  }
+]

@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+.env*
+*.tsbuildinfo
+screenshots/
+test-results/
+playwright-report/
+.DS_Store

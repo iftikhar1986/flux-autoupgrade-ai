@@ -1,0 +1,505 @@
+{
+  "version": 2,
+  "items": [
+    {
+      "code": "Front bumper",
+      "category": "Exterior body",
+      "options": [
+        "Excellent",
+        "Minor damage",
+        "Major damage"
+      ]
+    },
+    {
+      "code": "Rear bumper",
+      "category": "Exterior body",
+      "options": [
+        "Excellent",
+        "Minor damage",
+        "Major damage"
+      ]
+    },
+    {
+      "code": "Bonnet",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Dented"
+      ]
+    },
+    {
+      "code": "Roof",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Front-left door",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Dented"
+      ]
+    },
+    {
+      "code": "Front-right door",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Dented"
+      ]
+    },
+    {
+      "code": "Rear-left door",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Dented"
+      ]
+    },
+    {
+      "code": "Rear-right door",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Dented"
+      ]
+    },
+    {
+      "code": "Left fender",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Right fender",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Boot / trunk",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repainted",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Chassis",
+      "category": "Exterior body",
+      "options": [
+        "Original",
+        "Repaired",
+        "Structural damage"
+      ]
+    },
+    {
+      "code": "Rust",
+      "category": "Exterior body",
+      "options": [
+        "None",
+        "Minor",
+        "Severe"
+      ]
+    },
+    {
+      "code": "Overall paint",
+      "category": "Paint",
+      "options": [
+        "Original",
+        "Partially repainted",
+        "Fully repainted"
+      ]
+    },
+    {
+      "code": "Paint scratches",
+      "category": "Paint",
+      "options": [
+        "None",
+        "Minor",
+        "Moderate",
+        "Severe"
+      ]
+    },
+    {
+      "code": "Paint fading",
+      "category": "Paint",
+      "options": [
+        "None",
+        "Minor",
+        "Severe"
+      ]
+    },
+    {
+      "code": "Color mismatch",
+      "category": "Paint",
+      "options": [
+        "None",
+        "Minor",
+        "Significant"
+      ]
+    },
+    {
+      "code": "Paint quality",
+      "category": "Paint",
+      "options": [
+        "Excellent",
+        "Average",
+        "Poor"
+      ]
+    },
+    {
+      "code": "Driver seat",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Worn",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Passenger seat",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Worn",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Rear seats",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Worn",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Dashboard",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Scratched",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Steering wheel",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Worn",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Roof upholstery",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Stained",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Floor carpets",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Average",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Door trims",
+      "category": "Interior",
+      "options": [
+        "Excellent",
+        "Worn",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Air conditioning",
+      "category": "Interior",
+      "options": [
+        "Working",
+        "Weak",
+        "Not working"
+      ]
+    },
+    {
+      "code": "Infotainment",
+      "category": "Interior",
+      "options": [
+        "Working",
+        "Partially working",
+        "Not working"
+      ]
+    },
+    {
+      "code": "Engine starting",
+      "category": "Engine",
+      "options": [
+        "Normal",
+        "Difficult",
+        "Not starting"
+      ]
+    },
+    {
+      "code": "Engine noise",
+      "category": "Engine",
+      "options": [
+        "Normal",
+        "Minor",
+        "Abnormal"
+      ]
+    },
+    {
+      "code": "Engine smoke",
+      "category": "Engine",
+      "options": [
+        "None",
+        "Minor",
+        "Excessive"
+      ]
+    },
+    {
+      "code": "Oil leakage",
+      "category": "Engine",
+      "options": [
+        "None",
+        "Minor",
+        "Major"
+      ]
+    },
+    {
+      "code": "Coolant leakage",
+      "category": "Engine",
+      "options": [
+        "None",
+        "Minor",
+        "Major"
+      ]
+    },
+    {
+      "code": "Engine performance",
+      "category": "Engine",
+      "options": [
+        "Excellent",
+        "Average",
+        "Poor"
+      ]
+    },
+    {
+      "code": "Cooling system",
+      "category": "Engine",
+      "options": [
+        "Working",
+        "Weak",
+        "Faulty"
+      ]
+    },
+    {
+      "code": "Battery",
+      "category": "Engine",
+      "options": [
+        "Good",
+        "Average",
+        "Weak"
+      ]
+    },
+    {
+      "code": "Exhaust system",
+      "category": "Engine",
+      "options": [
+        "Good",
+        "Damaged",
+        "Faulty"
+      ]
+    },
+    {
+      "code": "Gear shifting",
+      "category": "Transmission",
+      "options": [
+        "Smooth",
+        "Slight delay",
+        "Faulty"
+      ]
+    },
+    {
+      "code": "Transmission noise",
+      "category": "Transmission",
+      "options": [
+        "None",
+        "Minor",
+        "Major"
+      ]
+    },
+    {
+      "code": "Clutch condition",
+      "category": "Transmission",
+      "options": [
+        "Good",
+        "Worn",
+        "Faulty"
+      ]
+    },
+    {
+      "code": "Transmission leakage",
+      "category": "Transmission",
+      "options": [
+        "None",
+        "Minor",
+        "Major"
+      ]
+    },
+    {
+      "code": "Front-left tyre",
+      "category": "Tyres",
+      "options": [
+        "Good",
+        "Average",
+        "Replace"
+      ]
+    },
+    {
+      "code": "Front-right tyre",
+      "category": "Tyres",
+      "options": [
+        "Good",
+        "Average",
+        "Replace"
+      ]
+    },
+    {
+      "code": "Rear-left tyre",
+      "category": "Tyres",
+      "options": [
+        "Good",
+        "Average",
+        "Replace"
+      ]
+    },
+    {
+      "code": "Rear-right tyre",
+      "category": "Tyres",
+      "options": [
+        "Good",
+        "Average",
+        "Replace"
+      ]
+    },
+    {
+      "code": "Spare tyre",
+      "category": "Tyres",
+      "options": [
+        "Good",
+        "Average",
+        "Missing"
+      ]
+    },
+    {
+      "code": "Alloy wheels",
+      "category": "Tyres",
+      "options": [
+        "Good",
+        "Scratched",
+        "Damaged"
+      ]
+    },
+    {
+      "code": "Headlights and tail lights",
+      "category": "Electrical Systems"
+    },
+    {
+      "code": "Indicators and hazard lights",
+      "category": "Electrical Systems"
+    },
+    {
+      "code": "Power windows and central locking",
+      "category": "Electrical Systems"
+    },
+    {
+      "code": "Dashboard warning indicators",
+      "category": "Electrical Systems"
+    },
+    {
+      "code": "Sensors, cameras and parking assistance",
+      "category": "Electrical Systems"
+    },
+    {
+      "code": "Electrical wiring and accessories",
+      "category": "Electrical Systems"
+    },
+    {
+      "code": "Front and rear suspension",
+      "category": "Suspension & Steering"
+    },
+    {
+      "code": "Shock absorbers",
+      "category": "Suspension & Steering"
+    },
+    {
+      "code": "Steering response and noise",
+      "category": "Suspension & Steering"
+    },
+    {
+      "code": "Wheel alignment",
+      "category": "Suspension & Steering"
+    },
+    {
+      "code": "Braking system and brake wear",
+      "category": "Suspension & Steering"
+    },
+    {
+      "code": "Front and rear windshields",
+      "category": "Glass & Lighting"
+    },
+    {
+      "code": "Side windows",
+      "category": "Glass & Lighting"
+    },
+    {
+      "code": "Mirrors and mirror indicators",
+      "category": "Glass & Lighting"
+    },
+    {
+      "code": "Registration documents and ownership verification",
+      "category": "Documents & History"
+    },
+    {
+      "code": "Chassis/VIN and engine-number verification",
+      "category": "Documents & History"
+    },
+    {
+      "code": "Tax, insurance and registration status",
+      "category": "Documents & History"
+    },
+    {
+      "code": "Service history and available maintenance records",
+      "category": "Documents & History"
+    },
+    {
+      "code": "Accident history and outstanding finance/lien checks where lawful and available",
+      "category": "Documents & History"
+    }
+  ]
+}

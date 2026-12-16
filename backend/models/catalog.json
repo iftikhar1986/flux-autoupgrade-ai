@@ -1,0 +1,4576 @@
+{
+ "tenants": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "slug": [
+   "s",
+   false,
+   ""
+  ],
+  "name": [
+   "s",
+   false,
+   ""
+  ],
+  "enabled": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "branches": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "code": [
+   "s",
+   false,
+   ""
+  ],
+  "name": [
+   "s",
+   false,
+   ""
+  ],
+  "timezone": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "users": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "issuer": [
+   "s",
+   false,
+   ""
+  ],
+  "subject": [
+   "s",
+   false,
+   ""
+  ],
+  "display_name": [
+   "s",
+   false,
+   ""
+  ],
+  "enabled": [
+   "b",
+   false,
+   ""
+  ],
+  "auth_version": [
+   "i",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "sessions": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "user_id": [
+   "u",
+   false,
+   "users"
+  ],
+  "token_hash": [
+   "s",
+   false,
+   ""
+  ],
+  "expires_at": [
+   "t",
+   false,
+   ""
+  ],
+  "revoked_at": [
+   "t",
+   true,
+   ""
+  ],
+  "auth_version": [
+   "i",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "roles": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "code": [
+   "s",
+   false,
+   ""
+  ],
+  "description": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "role_permissions": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "role_id": [
+   "u",
+   false,
+   "roles"
+  ],
+  "action": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "memberships": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "user_id": [
+   "u",
+   false,
+   "users"
+  ],
+  "enabled": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "role_grants": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "membership_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "role_id": [
+   "u",
+   false,
+   "roles"
+  ],
+  "grantor_id": [
+   "u",
+   false,
+   "users"
+  ],
+  "starts_at": [
+   "t",
+   false,
+   ""
+  ],
+  "ends_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "scope_grants": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "membership_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "resource_type": [
+   "s",
+   false,
+   ""
+  ],
+  "resource_id": [
+   "u",
+   false,
+   ""
+  ],
+  "action": [
+   "s",
+   false,
+   ""
+  ],
+  "expires_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "policies": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "effective_at": [
+   "t",
+   false,
+   ""
+  ],
+  "rules": [
+   "j",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "plans": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "code": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "monthly_fee": [
+   "m",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "features": [
+   "j",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "subscriptions": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "plan_id": [
+   "u",
+   false,
+   "plans"
+  ],
+  "starts_at": [
+   "t",
+   false,
+   ""
+  ],
+  "ends_at": [
+   "t",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "entitlements": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "subscription_id": [
+   "u",
+   true,
+   "subscriptions"
+  ],
+  "feature": [
+   "s",
+   false,
+   ""
+  ],
+  "valid_from": [
+   "t",
+   false,
+   ""
+  ],
+  "valid_until": [
+   "t",
+   false,
+   ""
+  ],
+  "allowance": [
+   "i",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "usage_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "entitlement_id": [
+   "u",
+   false,
+   "entitlements"
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "units": [
+   "i",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "event_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "customers": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "external_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "display_name": [
+   "s",
+   false,
+   ""
+  ],
+  "contact_ciphertext": [
+   "s",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "vehicles": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "vehicle_key": [
+   "s",
+   false,
+   ""
+  ],
+  "make": [
+   "s",
+   false,
+   ""
+  ],
+  "model": [
+   "s",
+   false,
+   ""
+  ],
+  "model_year": [
+   "i",
+   false,
+   ""
+  ],
+  "trim_code": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "ownerships": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "vehicle_id": [
+   "u",
+   false,
+   "vehicles"
+  ],
+  "customer_id": [
+   "u",
+   false,
+   "customers"
+  ],
+  "started_on": [
+   "d",
+   false,
+   ""
+  ],
+  "ended_on": [
+   "d",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "campaigns": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "code": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "starts_on": [
+   "d",
+   false,
+   ""
+  ],
+  "ends_on": [
+   "d",
+   false,
+   ""
+  ],
+  "eligibility": [
+   "j",
+   false,
+   ""
+  ],
+  "policy_id": [
+   "u",
+   false,
+   "policies"
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "cases": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "campaign_id": [
+   "u",
+   false,
+   "campaigns"
+  ],
+  "vehicle_id": [
+   "u",
+   false,
+   "vehicles"
+  ],
+  "customer_id": [
+   "u",
+   false,
+   "customers"
+  ],
+  "owner_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "mileage_km": [
+   "i",
+   false,
+   ""
+  ],
+  "history": [
+   "j",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "closed_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "stock": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "stock_code": [
+   "s",
+   false,
+   ""
+  ],
+  "vehicle_id": [
+   "u",
+   false,
+   "vehicles"
+  ],
+  "price": [
+   "m",
+   false,
+   ""
+  ],
+  "verified_at": [
+   "t",
+   false,
+   ""
+  ],
+  "available": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "reservations": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "stock_id": [
+   "u",
+   false,
+   "stock"
+  ],
+  "case_id": [
+   "u",
+   false,
+   "cases"
+  ],
+  "expires_at": [
+   "t",
+   false,
+   ""
+  ],
+  "released_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "drafts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "case_id": [
+   "u",
+   false,
+   "cases"
+  ],
+  "owner_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "payload": [
+   "j",
+   false,
+   ""
+  ],
+  "expires_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "files": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "object_key": [
+   "s",
+   false,
+   ""
+  ],
+  "storage_version": [
+   "s",
+   false,
+   ""
+  ],
+  "checksum": [
+   "s",
+   false,
+   ""
+  ],
+  "scan_state": [
+   "s",
+   false,
+   ""
+  ],
+  "hold": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "inspections": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "case_id": [
+   "u",
+   false,
+   "cases"
+  ],
+  "inspector_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "policy_id": [
+   "u",
+   false,
+   "policies"
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "score": [
+   "n",
+   true,
+   ""
+  ],
+  "signed_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "findings": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "inspection_id": [
+   "u",
+   false,
+   "inspections"
+  ],
+  "finding_key": [
+   "s",
+   false,
+   ""
+  ],
+  "item_code": [
+   "s",
+   false,
+   ""
+  ],
+  "score": [
+   "n",
+   true,
+   ""
+  ],
+  "weight": [
+   "n",
+   false,
+   ""
+  ],
+  "disposition": [
+   "s",
+   false,
+   ""
+  ],
+  "resolution_reason": [
+   "s",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "finding_files": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "finding_id": [
+   "u",
+   false,
+   "findings"
+  ],
+  "file_id": [
+   "u",
+   false,
+   "files"
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "ai_reviews": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "inspection_id": [
+   "u",
+   false,
+   "inspections"
+  ],
+  "file_id": [
+   "u",
+   false,
+   "files"
+  ],
+  "model_version": [
+   "s",
+   false,
+   ""
+  ],
+  "job_key": [
+   "s",
+   false,
+   ""
+  ],
+  "result": [
+   "j",
+   true,
+   ""
+  ],
+  "disposition": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "market_refs": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "vehicle_id": [
+   "u",
+   false,
+   "vehicles"
+  ],
+  "source": [
+   "s",
+   false,
+   ""
+  ],
+  "as_of": [
+   "d",
+   false,
+   ""
+  ],
+  "trim_code": [
+   "s",
+   false,
+   ""
+  ],
+  "amount": [
+   "m",
+   false,
+   ""
+  ],
+  "permitted": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "valuations": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "inspection_id": [
+   "u",
+   false,
+   "inspections"
+  ],
+  "market_ref_id": [
+   "u",
+   false,
+   "market_refs"
+  ],
+  "evaluator_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "formula_version": [
+   "s",
+   false,
+   ""
+  ],
+  "input_digest": [
+   "s",
+   false,
+   ""
+  ],
+  "suggested": [
+   "m",
+   false,
+   ""
+  ],
+  "proposed": [
+   "m",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "adjustments": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "valuation_id": [
+   "u",
+   false,
+   "valuations"
+  ],
+  "finding_id": [
+   "u",
+   true,
+   "findings"
+  ],
+  "basis_key": [
+   "s",
+   false,
+   ""
+  ],
+  "rule_code": [
+   "s",
+   false,
+   ""
+  ],
+  "base_amount": [
+   "m",
+   true,
+   ""
+  ],
+  "rate": [
+   "n",
+   true,
+   ""
+  ],
+  "impact": [
+   "q",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "approvals": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "valuation_id": [
+   "u",
+   false,
+   "valuations"
+  ],
+  "reviewer_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "decision": [
+   "s",
+   false,
+   ""
+  ],
+  "approved_credit": [
+   "m",
+   true,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "decided_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "offers": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "case_id": [
+   "u",
+   false,
+   "cases"
+  ],
+  "approval_id": [
+   "u",
+   false,
+   "approvals"
+  ],
+  "reservation_id": [
+   "u",
+   false,
+   "reservations"
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "price": [
+   "m",
+   false,
+   ""
+  ],
+  "bonus": [
+   "m",
+   false,
+   ""
+  ],
+  "discount": [
+   "m",
+   false,
+   ""
+  ],
+  "settlement": [
+   "m",
+   false,
+   ""
+  ],
+  "fees": [
+   "m",
+   false,
+   ""
+  ],
+  "credit": [
+   "m",
+   false,
+   ""
+  ],
+  "balance": [
+   "q",
+   false,
+   ""
+  ],
+  "terms": [
+   "j",
+   false,
+   ""
+  ],
+  "expires_at": [
+   "t",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "finance_plans": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "offer_id": [
+   "u",
+   false,
+   "offers"
+  ],
+  "deposit": [
+   "m",
+   false,
+   ""
+  ],
+  "charges": [
+   "m",
+   false,
+   ""
+  ],
+  "months": [
+   "i",
+   false,
+   ""
+  ],
+  "total_due": [
+   "m",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "installments": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "finance_plan_id": [
+   "u",
+   false,
+   "finance_plans"
+  ],
+  "sequence_no": [
+   "i",
+   false,
+   ""
+  ],
+  "amount": [
+   "m",
+   false,
+   ""
+  ],
+  "due_on": [
+   "d",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "postings": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "offer_id": [
+   "u",
+   false,
+   "offers"
+  ],
+  "document_no": [
+   "s",
+   false,
+   ""
+  ],
+  "snapshot": [
+   "j",
+   false,
+   ""
+  ],
+  "digest": [
+   "s",
+   false,
+   ""
+  ],
+  "posted_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "artifacts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "posting_id": [
+   "u",
+   false,
+   "postings"
+  ],
+  "file_id": [
+   "u",
+   false,
+   "files"
+  ],
+  "locale": [
+   "s",
+   false,
+   ""
+  ],
+  "terms_digest": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "handoffs": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "posting_id": [
+   "u",
+   false,
+   "postings"
+  ],
+  "actor_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "handed_at": [
+   "t",
+   false,
+   ""
+  ],
+  "channel": [
+   "s",
+   false,
+   ""
+  ],
+  "simulated": [
+   "b",
+   false,
+   ""
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "responses": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "handoff_id": [
+   "u",
+   false,
+   "handoffs"
+  ],
+  "outcome": [
+   "s",
+   false,
+   ""
+  ],
+  "event_at": [
+   "t",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "deliveries": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "response_id": [
+   "u",
+   false,
+   "responses"
+  ],
+  "case_id": [
+   "u",
+   false,
+   "cases"
+  ],
+  "transfer_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "clearance_ref": [
+   "s",
+   true,
+   ""
+  ],
+  "proof_id": [
+   "u",
+   false,
+   "files"
+  ],
+  "delivered_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "resales": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "delivery_id": [
+   "u",
+   false,
+   "deliveries"
+  ],
+  "proceeds": [
+   "m",
+   false,
+   ""
+  ],
+  "acquisition": [
+   "m",
+   false,
+   ""
+  ],
+  "repairs": [
+   "m",
+   false,
+   ""
+  ],
+  "holding": [
+   "m",
+   false,
+   ""
+  ],
+  "selling": [
+   "m",
+   false,
+   ""
+  ],
+  "sold_on": [
+   "d",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "sagas": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "case_id": [
+   "u",
+   false,
+   "cases"
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "deadline": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "saga_steps": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "saga_id": [
+   "u",
+   false,
+   "sagas"
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "step": [
+   "s",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "result": [
+   "j",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "consents": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "customer_id": [
+   "u",
+   false,
+   "customers"
+  ],
+  "purpose": [
+   "s",
+   false,
+   ""
+  ],
+  "channel": [
+   "s",
+   false,
+   ""
+  ],
+  "granted": [
+   "b",
+   false,
+   ""
+  ],
+  "evidence_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "effective_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "retention_holds": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "resource_type": [
+   "s",
+   false,
+   ""
+  ],
+  "resource_id": [
+   "u",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "released_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "notifications": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "recipient_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "event_key": [
+   "s",
+   false,
+   ""
+  ],
+  "channel": [
+   "s",
+   false,
+   ""
+  ],
+  "template_version": [
+   "s",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "mail_attempts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "notification_id": [
+   "u",
+   false,
+   "notifications"
+  ],
+  "attempt_no": [
+   "i",
+   false,
+   ""
+  ],
+  "provider_ref": [
+   "s",
+   true,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "alerts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "incident_key": [
+   "s",
+   false,
+   ""
+  ],
+  "severity": [
+   "s",
+   false,
+   ""
+  ],
+  "owner_id": [
+   "u",
+   true,
+   "memberships"
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "acknowledged_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "billing_accounts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "account_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "billing_runs": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "subscription_id": [
+   "u",
+   false,
+   "subscriptions"
+  ],
+  "period_start": [
+   "d",
+   false,
+   ""
+  ],
+  "period_end": [
+   "d",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "lease_until": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "invoices": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "billing_run_id": [
+   "u",
+   false,
+   "billing_runs"
+  ],
+  "account_id": [
+   "u",
+   false,
+   "billing_accounts"
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "invoice_no": [
+   "s",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "total": [
+   "m",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "posted_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "invoice_lines": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "invoice_id": [
+   "u",
+   false,
+   "invoices"
+  ],
+  "line_no": [
+   "i",
+   false,
+   ""
+  ],
+  "description": [
+   "s",
+   false,
+   ""
+  ],
+  "amount": [
+   "q",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "payment_attempts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "invoice_id": [
+   "u",
+   false,
+   "invoices"
+  ],
+  "provider": [
+   "s",
+   false,
+   ""
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "amount": [
+   "m",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "provider_ref": [
+   "s",
+   true,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "provider_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "provider": [
+   "s",
+   false,
+   ""
+  ],
+  "event_key": [
+   "s",
+   false,
+   ""
+  ],
+  "payment_id": [
+   "u",
+   true,
+   "payment_attempts"
+  ],
+  "digest": [
+   "s",
+   false,
+   ""
+  ],
+  "received_at": [
+   "t",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "journals": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "invoice_id": [
+   "u",
+   false,
+   "invoices"
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "posted_at": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "journal_lines": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "journal_id": [
+   "u",
+   false,
+   "journals"
+  ],
+  "line_no": [
+   "i",
+   false,
+   ""
+  ],
+  "account_code": [
+   "s",
+   false,
+   ""
+  ],
+  "delta": [
+   "q",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "audit_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "actor_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "branch_ref": [
+   "u",
+   true,
+   ""
+  ],
+  "action": [
+   "s",
+   false,
+   ""
+  ],
+  "resource_type": [
+   "s",
+   false,
+   ""
+  ],
+  "resource_id": [
+   "u",
+   false,
+   ""
+  ],
+  "correlation_id": [
+   "u",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "change_set": [
+   "j",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "outbox": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "event_type": [
+   "s",
+   false,
+   ""
+  ],
+  "entity_id": [
+   "u",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "payload": [
+   "j",
+   false,
+   ""
+  ],
+  "available_at": [
+   "t",
+   false,
+   ""
+  ],
+  "lease_until": [
+   "t",
+   true,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "attempts": [
+   "i",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "inbox": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "consumer": [
+   "s",
+   false,
+   ""
+  ],
+  "event_id": [
+   "u",
+   false,
+   ""
+  ],
+  "processed_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "job_runs": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "task": [
+   "s",
+   false,
+   ""
+  ],
+  "window_start": [
+   "t",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "lease_until": [
+   "t",
+   true,
+   ""
+  ],
+  "checkpoint": [
+   "j",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "import_batches": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "source": [
+   "s",
+   false,
+   ""
+  ],
+  "batch_key": [
+   "s",
+   false,
+   ""
+  ],
+  "digest": [
+   "s",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "import_rows": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "batch_id": [
+   "u",
+   false,
+   "import_batches"
+  ],
+  "row_no": [
+   "i",
+   false,
+   ""
+  ],
+  "source_key": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "disposition": [
+   "s",
+   false,
+   ""
+  ],
+  "error_code": [
+   "s",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "report_exports": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "requested_by": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "file_id": [
+   "u",
+   true,
+   "files"
+  ],
+  "filters": [
+   "j",
+   false,
+   ""
+  ],
+  "as_of": [
+   "t",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "brands": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "code": [
+   "s",
+   false,
+   ""
+  ],
+  "display_name": [
+   "s",
+   false,
+   ""
+  ],
+  "enabled": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "branch_brands": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "brand_id": [
+   "u",
+   false,
+   "brands"
+  ],
+  "enabled": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "brand_access": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "membership_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "branch_brand_id": [
+   "u",
+   false,
+   "branch_brands"
+  ],
+  "granted_by": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "valid_from": [
+   "t",
+   false,
+   ""
+  ],
+  "valid_to": [
+   "t",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "campaign_brands": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "campaign_id": [
+   "u",
+   false,
+   "campaigns"
+  ],
+  "branch_brand_id": [
+   "u",
+   false,
+   "branch_brands"
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "authority_limits": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "membership_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "policy_id": [
+   "u",
+   false,
+   "policies"
+  ],
+  "max_credit": [
+   "m",
+   false,
+   ""
+  ],
+  "min_margin": [
+   "q",
+   false,
+   ""
+  ],
+  "starts_at": [
+   "t",
+   false,
+   ""
+  ],
+  "ends_at": [
+   "t",
+   false,
+   ""
+  ],
+  "grantor_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "approval_tasks": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "valuation_id": [
+   "u",
+   false,
+   "valuations"
+  ],
+  "authority_id": [
+   "u",
+   false,
+   "authority_limits"
+  ],
+  "delegated_by": [
+   "u",
+   true,
+   "memberships"
+  ],
+  "due_at": [
+   "t",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "decision_id": [
+   "u",
+   true,
+   "approvals"
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "identity_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "user_id": [
+   "u",
+   false,
+   "users"
+  ],
+  "session_id": [
+   "u",
+   true,
+   "sessions"
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "actor_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "occurred_at": [
+   "t",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "customer_merges": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "source_id": [
+   "u",
+   false,
+   "customers"
+  ],
+  "survivor_id": [
+   "u",
+   false,
+   "customers"
+  ],
+  "reviewer_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "case_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "case_id": [
+   "u",
+   false,
+   "cases"
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "actor_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "from_state": [
+   "s",
+   true,
+   ""
+  ],
+  "to_state": [
+   "s",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "inspection_reviews": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "finding_id": [
+   "u",
+   false,
+   "findings"
+  ],
+  "reviewer_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "prior_snapshot": [
+   "j",
+   false,
+   ""
+  ],
+  "reviewed_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "analysis_decisions": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "review_id": [
+   "u",
+   false,
+   "ai_reviews"
+  ],
+  "finding_id": [
+   "u",
+   true,
+   "findings"
+  ],
+  "inspector_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "confidence": [
+   "n",
+   true,
+   ""
+  ],
+  "decision": [
+   "s",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "calculation_traces": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "valuation_id": [
+   "u",
+   false,
+   "valuations"
+  ],
+  "offer_id": [
+   "u",
+   true,
+   "offers"
+  ],
+  "policy_id": [
+   "u",
+   false,
+   "policies"
+  ],
+  "formula_version": [
+   "s",
+   false,
+   ""
+  ],
+  "input_digest": [
+   "s",
+   false,
+   ""
+  ],
+  "inputs": [
+   "j",
+   false,
+   ""
+  ],
+  "results": [
+   "j",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "finance_reviews": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "offer_id": [
+   "u",
+   false,
+   "offers"
+  ],
+  "officer_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "settlement_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "verified_amount": [
+   "m",
+   false,
+   ""
+  ],
+  "outcome": [
+   "s",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "checked_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "document_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "posting_id": [
+   "u",
+   false,
+   "postings"
+  ],
+  "actor_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "supersedes_id": [
+   "u",
+   true,
+   "postings"
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "subscription_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "subscription_id": [
+   "u",
+   false,
+   "subscriptions"
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "prior_state": [
+   "s",
+   false,
+   ""
+  ],
+  "next_state": [
+   "s",
+   false,
+   ""
+  ],
+  "effective_at": [
+   "t",
+   false,
+   ""
+  ],
+  "plan_id": [
+   "u",
+   false,
+   "plans"
+  ],
+  "period_start": [
+   "d",
+   false,
+   ""
+  ],
+  "period_end": [
+   "d",
+   false,
+   ""
+  ],
+  "source_key": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "quota_buckets": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "entitlement_id": [
+   "u",
+   false,
+   "entitlements"
+  ],
+  "period_start": [
+   "d",
+   false,
+   ""
+  ],
+  "period_end": [
+   "d",
+   false,
+   ""
+  ],
+  "capacity": [
+   "i",
+   false,
+   ""
+  ],
+  "reserved": [
+   "i",
+   false,
+   ""
+  ],
+  "consumed": [
+   "i",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "usage_holds": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "bucket_id": [
+   "u",
+   false,
+   "quota_buckets"
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "units": [
+   "i",
+   false,
+   ""
+  ],
+  "expires_at": [
+   "t",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "billing_checkpoints": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "run_id": [
+   "u",
+   false,
+   "billing_runs"
+  ],
+  "step": [
+   "s",
+   false,
+   ""
+  ],
+  "attempt_no": [
+   "i",
+   false,
+   ""
+  ],
+  "lease_token": [
+   "u",
+   false,
+   ""
+  ],
+  "lease_until": [
+   "t",
+   false,
+   ""
+  ],
+  "status": [
+   "s",
+   false,
+   ""
+  ],
+  "provider_key": [
+   "s",
+   true,
+   ""
+  ],
+  "result": [
+   "j",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "collections": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "attempt_id": [
+   "u",
+   false,
+   "payment_attempts"
+  ],
+  "event_id": [
+   "u",
+   false,
+   "provider_events"
+  ],
+  "amount": [
+   "m",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "settled_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "credit_notes": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "invoice_id": [
+   "u",
+   false,
+   "invoices"
+  ],
+  "document_no": [
+   "s",
+   false,
+   ""
+  ],
+  "amount": [
+   "m",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "actor_id": [
+   "u",
+   false,
+   "users"
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "refunds": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "collection_id": [
+   "u",
+   false,
+   "collections"
+  ],
+  "credit_id": [
+   "u",
+   false,
+   "credit_notes"
+  ],
+  "amount": [
+   "m",
+   false,
+   ""
+  ],
+  "currency": [
+   "s",
+   false,
+   ""
+  ],
+  "operation_key": [
+   "s",
+   false,
+   ""
+  ],
+  "provider_ref": [
+   "s",
+   true,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "reconciliation_items": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "invoice_id": [
+   "u",
+   false,
+   "invoices"
+  ],
+  "payment_id": [
+   "u",
+   true,
+   "payment_attempts"
+  ],
+  "event_id": [
+   "u",
+   true,
+   "provider_events"
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "reviewer_id": [
+   "u",
+   true,
+   "users"
+  ],
+  "resolution": [
+   "s",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "ledger_sources": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "journal_id": [
+   "u",
+   false,
+   "journals"
+  ],
+  "collection_id": [
+   "u",
+   true,
+   "collections"
+  ],
+  "credit_id": [
+   "u",
+   true,
+   "credit_notes"
+  ],
+  "refund_id": [
+   "u",
+   true,
+   "refunds"
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "channel_preferences": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "customer_id": [
+   "u",
+   false,
+   "customers"
+  ],
+  "channel": [
+   "s",
+   false,
+   ""
+  ],
+  "purpose": [
+   "s",
+   false,
+   ""
+  ],
+  "locale": [
+   "s",
+   false,
+   ""
+  ],
+  "enabled": [
+   "b",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "message_templates": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "code": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "locale": [
+   "s",
+   false,
+   ""
+  ],
+  "body_text": [
+   "s",
+   false,
+   ""
+  ],
+  "purpose": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "customer_messages": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "customer_id": [
+   "u",
+   false,
+   "customers"
+  ],
+  "template_id": [
+   "u",
+   false,
+   "message_templates"
+  ],
+  "event_key": [
+   "s",
+   false,
+   ""
+  ],
+  "channel": [
+   "s",
+   false,
+   ""
+  ],
+  "purpose": [
+   "s",
+   false,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "message_attempts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "message_id": [
+   "u",
+   false,
+   "customer_messages"
+  ],
+  "attempt_no": [
+   "i",
+   false,
+   ""
+  ],
+  "provider_ref": [
+   "s",
+   true,
+   ""
+  ],
+  "status": [
+   "s",
+   false,
+   ""
+  ],
+  "occurred_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "alert_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "alert_id": [
+   "u",
+   false,
+   "alerts"
+  ],
+  "actor_id": [
+   "u",
+   true,
+   "memberships"
+  ],
+  "kind": [
+   "s",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "occurred_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "disposal_events": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "resource_type": [
+   "s",
+   false,
+   ""
+  ],
+  "resource_id": [
+   "u",
+   false,
+   ""
+  ],
+  "policy_id": [
+   "u",
+   false,
+   "policies"
+  ],
+  "actor_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "action": [
+   "s",
+   false,
+   ""
+  ],
+  "reason": [
+   "s",
+   false,
+   ""
+  ],
+  "action_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "request_keys": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "actor_id": [
+   "u",
+   false,
+   "memberships"
+  ],
+  "operation": [
+   "s",
+   false,
+   ""
+  ],
+  "request_key": [
+   "s",
+   false,
+   ""
+  ],
+  "input_digest": [
+   "s",
+   false,
+   ""
+  ],
+  "result_ref": [
+   "u",
+   true,
+   ""
+  ],
+  "state": [
+   "s",
+   false,
+   ""
+  ],
+  "expires_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "message_envelopes": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "outbox_id": [
+   "u",
+   false,
+   "outbox"
+  ],
+  "branch_id_hint": [
+   "u",
+   true,
+   "branches"
+  ],
+  "producer": [
+   "s",
+   false,
+   ""
+  ],
+  "schema_version": [
+   "i",
+   false,
+   ""
+  ],
+  "correlation_id": [
+   "u",
+   false,
+   ""
+  ],
+  "causation_id": [
+   "u",
+   true,
+   ""
+  ],
+  "actor_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "purpose": [
+   "s",
+   false,
+   ""
+  ],
+  "occurred_at": [
+   "t",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "job_attempts": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "outbox_id": [
+   "u",
+   false,
+   "outbox"
+  ],
+  "attempt_no": [
+   "i",
+   false,
+   ""
+  ],
+  "lease_token": [
+   "u",
+   false,
+   ""
+  ],
+  "started_at": [
+   "t",
+   false,
+   ""
+  ],
+  "lease_until": [
+   "t",
+   false,
+   ""
+  ],
+  "status": [
+   "s",
+   false,
+   ""
+  ],
+  "error_code": [
+   "s",
+   true,
+   ""
+  ],
+  "replay_reason": [
+   "s",
+   true,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "source_revisions": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "batch_id": [
+   "u",
+   false,
+   "import_batches"
+  ],
+  "source": [
+   "s",
+   false,
+   ""
+  ],
+  "source_key": [
+   "s",
+   false,
+   ""
+  ],
+  "revision": [
+   "i",
+   false,
+   ""
+  ],
+  "payload_digest": [
+   "s",
+   false,
+   ""
+  ],
+  "target_type": [
+   "s",
+   false,
+   ""
+  ],
+  "target_id": [
+   "u",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "report_cutoffs": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "branch_id": [
+   "u",
+   false,
+   "branches"
+  ],
+  "export_id": [
+   "u",
+   false,
+   "report_exports"
+  ],
+  "projection_version": [
+   "s",
+   false,
+   ""
+  ],
+  "filters_digest": [
+   "s",
+   false,
+   ""
+  ],
+  "data_through": [
+   "t",
+   false,
+   ""
+  ],
+  "row_count": [
+   "i",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ },
+ "recovery_checks": {
+  "id": [
+   "u",
+   false,
+   ""
+  ],
+  "tenant_id": [
+   "u",
+   false,
+   "tenants"
+  ],
+  "job_id": [
+   "u",
+   false,
+   "job_runs"
+  ],
+  "backup_ref": [
+   "s",
+   false,
+   ""
+  ],
+  "object_manifest": [
+   "s",
+   false,
+   ""
+  ],
+  "restored_to": [
+   "t",
+   false,
+   ""
+  ],
+  "elapsed_seconds": [
+   "i",
+   false,
+   ""
+  ],
+  "result": [
+   "s",
+   false,
+   ""
+  ],
+  "notes": [
+   "s",
+   false,
+   ""
+  ],
+  "created_at": [
+   "t",
+   false,
+   ""
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI21-01,Entry,Branch and brand scope,Find the exact campaign version used by the branch.,Not run,,,
+UI21-02,Controls,"Filter by branch, brand, effective dates and state. Display version, policy reference and checklist beside each campaign.",Show dates and version state. Open published versions without silently converting them to drafts.,Not run,,,
+UI21-03,Normal path,Open campaign on a valid fixture,Inspect a published version read only. Start a new draft in UI22 for changes. Keep existing case links intact.,Not run,,,
+UI21-04,Failure,Reproduce the documented exception,"Do not publish until dates, limits and branch eligibility are confirmed.",Not run,,,
+UI21-05,Regression,Run the scenario in the screen brief,Two versions with the same campaign code display distinct validity and policy references.,Not run,,,
+UI21-06,Boundary,Use a second fixture with conflicting or incomplete data,Filter to expired campaigns. No expired version is selectable for a new eligible vehicle.,Not run,,,
+UI21-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI21-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI21-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI21-10,getCampaigns,GET /campaigns,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI21-11,FR01 linked workflow,Submit matching 2021 and 2025 vehicles during the window.,Both proceed to inspection under the recorded version.,Not run,,,
+UI21-12,FR01 linked workflow,"Submit 2020 and 2026 vehicles, then a valid year outside the window.",Block each submission and display the failed condition.,Not run,,,
