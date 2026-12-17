@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI44-01,Entry,UI43 failed workflow reference,Recover a stalled case without repeating completed operations.,Not run,,,
+UI44-02,Controls,"Identify the failed step, prior acknowledgements, current stock status and permitted recovery. Require an operator reason.",Offer only approved recovery actions. An unknown external outcome requires reconciliation first.,Not run,,,
+UI44-03,Normal path,Request new hold on a valid fixture,"Check the external outcome, then request a replacement hold or resume the confirmed step. Route reversals to separate review.",Not run,,,
+UI44-04,Failure,Reproduce the documented exception,"After acceptance, route cancellation for reversal review. Never delete a completed exchange.",Not run,,,
+UI44-05,Regression,Run the scenario in the screen brief,An uncertain handoff cannot trigger another dispatch. A replacement reservation invalidates the old offer terms.,Not run,,,
+UI44-06,Boundary,Use a second fixture with conflicting or incomplete data,"When acknowledgement is lost, show the unresolved result and prevent duplicate external delivery.",Not run,,,
+UI44-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI44-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI44-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI44-10,getWorkflowsId,GET /workflows/{id},Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI44-11,postWorkflowsIdRecovery,POST /workflows/{id}/recovery,Mock 202 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI44-12,NF07 quality,Preserve drafts during validation failures. Expose recoverable errors.,"Simulate failed upload and repeated submit. Retain confirmed fields, show retry status and avoid duplicate actions.",Not run,,,

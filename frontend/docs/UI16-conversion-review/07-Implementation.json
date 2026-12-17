@@ -1,0 +1,124 @@
+{
+  "screen": {
+    "id": "UI16",
+    "path": "/conversion-review",
+    "component": "ConversionReportPage",
+    "file": "src/features/management/ConversionReportPage.tsx",
+    "components": [
+      "CohortFilters",
+      "MetricBreakdown"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getReportsConversion"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "—",
+      "I": "—",
+      "H": "—",
+      "M": "Act",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "Read",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Represent a zero denominator as unavailable. Include missing times alongside the median. Keep filters compatible with the report contract."
+  },
+  "designExamples": {
+    "Eligible cases": "40",
+    "Delivered": "7",
+    "Conversion": "17.5%",
+    "Median quote time": "24 min"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/reports/conversion",
+      "operationId": "getReportsConversion",
+      "screen": "UI16",
+      "owner": "S40",
+      "controller": "src/modules/reporting/controllers/getReportsConversion.ts",
+      "roles": "M, U",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getReportsConversionView",
+      "status": "200",
+      "parameters": [
+        "from",
+        "through",
+        "campaignId",
+        "ownerId"
+      ],
+      "services": [
+        "S40"
+      ],
+      "tables": [
+        "cases",
+        "case_events",
+        "offers",
+        "responses",
+        "deliveries",
+        "report_exports"
+      ],
+      "requirements": [
+        "FR21"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

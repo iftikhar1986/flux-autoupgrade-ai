@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI07-01,Entry,Tenant billing scope and paid feature approval,Explain plan access before requesting a renewal.,Not run,,,
+UI07-02,Controls,"Select the active subscription period. Display plan, usage unit, posted usage, open holds, entitlement and renewal date from one cutoff.",Keep used and reserved quantities separate. Renewal intent must not activate an entitlement.,Not run,,,
+UI07-03,Normal path,Review renewal on a valid fixture,Expand usage to separate reserved from consumed units. Review renewal impact before confirmation. Route a contested charge to UI08.,Not run,,,
+UI07-04,Failure,Reproduce the documented exception,"If usage cannot be confirmed, hold metered work. Keep permitted recovery actions visible.",Not run,,,
+UI07-05,Regression,Run the scenario in the screen brief,When a hold becomes consumption the same unit is counted once. A failed renewal displays its actual state.,Not run,,,
+UI07-06,Boundary,Use a second fixture with conflicting or incomplete data,Simulate a pending renewal and verify the active limits stay unchanged.,Not run,,,
+UI07-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI07-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI07-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI07-10,getSubscriptionsCurrent,GET /subscriptions/current,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI07-11,postSubscriptionsRenewalRequests,POST /subscriptions/renewal-requests,No live call or side effect. Show the approved fallback.,Not run,,,
+UI07-12,NF05 quality,"MFA for staff, encryption at rest and in transit, restricted access.","Check sign-in enforcement, storage settings, cross-branch denials and revoked access to saved links.",Not run,,,

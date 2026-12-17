@@ -1,0 +1,157 @@
+{
+  "screen": {
+    "id": "UI40",
+    "path": "/offer-response",
+    "component": "OfferResponsePage",
+    "file": "src/features/quotations/OfferResponsePage.tsx",
+    "components": [
+      "ResponseForm",
+      "VersionBanner"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getOffersIdResponses",
+      "postOffersIdResponses"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Act",
+      "I": "—",
+      "H": "—",
+      "M": "Read",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Require a real handoff and current version. For cancellation include a reason. Acceptance opens handover, not a completion event."
+  },
+  "designExamples": {
+    "Offer": "OFR-1042",
+    "Revision": "03",
+    "Handoff": "Confirmed",
+    "Response": "Awaiting customer"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/offers/{id}/responses",
+      "operationId": "getOffersIdResponses",
+      "screen": "UI40",
+      "owner": "S32",
+      "controller": "src/modules/trade/controllers/getOffersIdResponses.ts",
+      "roles": "S, M",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getOffersIdResponsesViewPage",
+      "status": "200",
+      "parameters": [
+        "id",
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S31",
+        "S32"
+      ],
+      "tables": [
+        "handoffs",
+        "responses",
+        "offers",
+        "case_events"
+      ],
+      "requirements": [
+        "FR16"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/offers/{id}/responses",
+      "operationId": "postOffersIdResponses",
+      "screen": "UI40",
+      "owner": "S32",
+      "controller": "src/modules/trade/controllers/postOffersIdResponses.ts",
+      "roles": "S",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postOffersIdResponsesInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S31",
+        "S32"
+      ],
+      "tables": [
+        "handoffs",
+        "responses",
+        "offers",
+        "case_events"
+      ],
+      "requirements": [
+        "FR16"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

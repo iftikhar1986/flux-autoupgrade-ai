@@ -1,0 +1,158 @@
+{
+  "screen": {
+    "id": "UI50",
+    "path": "/export-history",
+    "component": "ExportHistoryPage",
+    "file": "src/features/reporting/ExportHistoryPage.tsx",
+    "components": [
+      "ExportTable",
+      "DownloadAction"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getReportsExports",
+      "postReportsExportsIdDownloadGrants"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "—",
+      "I": "—",
+      "H": "—",
+      "M": "Act",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "Read",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Refresh current grant before download. Do not reveal private storage links. Reject expired or revoked access."
+  },
+  "designExamples": {
+    "Branch summary": "Ready",
+    "Conversion cohort": "Queued",
+    "Stock aging": "Expired",
+    "Prior extract": "Restricted"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/reports/exports",
+      "operationId": "getReportsExports",
+      "screen": "UI50",
+      "owner": "S40",
+      "controller": "src/modules/reporting/controllers/getReportsExports.ts",
+      "roles": "M, U",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getReportsExportsViewPage",
+      "status": "200",
+      "parameters": [
+        "cursor",
+        "limit",
+        "q",
+        "from",
+        "through",
+        "campaignId",
+        "ownerId"
+      ],
+      "services": [
+        "S40",
+        "S30"
+      ],
+      "tables": [
+        "report_exports",
+        "report_cutoffs",
+        "files"
+      ],
+      "requirements": [
+        "FR21"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/reports/exports/{id}/download-grants",
+      "operationId": "postReportsExportsIdDownloadGrants",
+      "screen": "UI50",
+      "owner": "S40",
+      "controller": "src/modules/reporting/controllers/postReportsExportsIdDownloadGrants.ts",
+      "roles": "M",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postReportsExportsIdDownloadGrantsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S40",
+        "S30"
+      ],
+      "tables": [
+        "report_exports",
+        "report_cutoffs",
+        "files"
+      ],
+      "requirements": [
+        "FR21"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

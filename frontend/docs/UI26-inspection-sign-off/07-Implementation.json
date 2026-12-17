@@ -1,0 +1,188 @@
+{
+  "screen": {
+    "id": "UI26",
+    "path": "/inspection-sign-off",
+    "component": "InspectionSignoffPage",
+    "file": "src/features/inspection/InspectionSignoffPage.tsx",
+    "components": [
+      "ChecklistSummary",
+      "ConflictPanel"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getInspectionsId",
+      "postCasesIdSign",
+      "postInspectionsIdReviews"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "—",
+      "I": "Act",
+      "H": "Act",
+      "M": "—",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Resolve the inspection ID separately from the case ID. Re-fetch after supervisor review. Sign only the current revision with complete evidence."
+  },
+  "designExamples": {
+    "Checklist": "Version 03",
+    "Required views": "6 of 6",
+    "Conflict": "Rear panel",
+    "Assigned reviewer": "Supervisor"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/inspections/{id}",
+      "operationId": "getInspectionsId",
+      "screen": "UI26",
+      "owner": "S25",
+      "controller": "src/modules/inspection/controllers/getInspectionsId.ts",
+      "roles": "I, H",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getInspectionsIdView",
+      "status": "200",
+      "parameters": [
+        "id"
+      ],
+      "services": [
+        "S25"
+      ],
+      "tables": [
+        "inspections",
+        "findings",
+        "inspection_reviews",
+        "finding_files"
+      ],
+      "requirements": [
+        "FR04",
+        "FR06"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/cases/{id}/sign",
+      "operationId": "postCasesIdSign",
+      "screen": "UI26",
+      "owner": "S25",
+      "controller": "src/modules/inspection/controllers/postCasesIdSign.ts",
+      "roles": "I",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postCasesIdSignInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S25"
+      ],
+      "tables": [
+        "inspections",
+        "findings",
+        "inspection_reviews",
+        "finding_files"
+      ],
+      "requirements": [
+        "FR04",
+        "FR06"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/inspections/{id}/reviews",
+      "operationId": "postInspectionsIdReviews",
+      "screen": "UI26",
+      "owner": "S25",
+      "controller": "src/modules/inspection/controllers/postInspectionsIdReviews.ts",
+      "roles": "H",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postInspectionsIdReviewsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S25"
+      ],
+      "tables": [
+        "inspections",
+        "findings",
+        "inspection_reviews",
+        "finding_files"
+      ],
+      "requirements": [
+        "FR04",
+        "FR06"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "screen": {
+    "id": "UI12",
+    "path": "/membership-and-sessions",
+    "component": "SessionReviewPage",
+    "file": "src/features/staff/SessionReviewPage.tsx",
+    "components": [
+      "SessionTable",
+      "RevokeDialog"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getUsersIdSessions",
+      "postUsersIdRevocations"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "—",
+      "I": "—",
+      "H": "—",
+      "M": "—",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "Act",
+      "U": "Read",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Submit selected opaque session IDs and a reason. If the current session is revoked, clear the entire private cache before redirect."
+  },
+  "designExamples": {
+    "Staff reference": "EMP-032",
+    "Membership": "Doha",
+    "Last sign-in": "09:15 AST",
+    "Sessions": "2 active"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/users/{id}/sessions",
+      "operationId": "getUsersIdSessions",
+      "screen": "UI12",
+      "owner": "S03",
+      "controller": "src/modules/access/controllers/getUsersIdSessions.ts",
+      "roles": "A, U",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getUsersIdSessionsViewPage",
+      "status": "200",
+      "parameters": [
+        "id",
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S03",
+        "S04",
+        "S06"
+      ],
+      "tables": [
+        "users",
+        "memberships",
+        "sessions",
+        "identity_events"
+      ],
+      "requirements": [
+        "NF05"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/users/{id}/revocations",
+      "operationId": "postUsersIdRevocations",
+      "screen": "UI12",
+      "owner": "S03",
+      "controller": "src/modules/access/controllers/postUsersIdRevocations.ts",
+      "roles": "A",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postUsersIdRevocationsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S03",
+        "S04",
+        "S06"
+      ],
+      "tables": [
+        "users",
+        "memberships",
+        "sessions",
+        "identity_events"
+      ],
+      "requirements": [
+        "NF05"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

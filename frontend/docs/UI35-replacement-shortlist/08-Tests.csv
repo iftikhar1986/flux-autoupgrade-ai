@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI35-01,Entry,UI33 eligible replacements,Build a shortlist from confirmed stock and campaign rules.,Not run,,,
+UI35-02,Controls,"Set budget, model, trim and availability filters. Explain why each candidate qualifies and show price freshness.",Use stable stock IDs and preserve user selection across sorting. Clear unavailable choices.,Not run,,,
+UI35-03,Normal path,Compare options on a valid fixture,"Select candidates, remove an option or clear filters. Open UI36 with the selected units and common case reference.",Not run,,,
+UI35-04,Failure,Reproduce the documented exception,Use verified stock and filters only. Predictive recommendations are deferred.,Not run,,,
+UI35-05,Regression,Run the scenario in the screen brief,A unit withdrawn while shortlisted is visibly unavailable and excluded from the active comparison.,Not run,,,
+UI35-06,Boundary,Use a second fixture with conflicting or incomplete data,Remove one selected item from the feed. Recalculate the comparison selection before continuing.,Not run,,,
+UI35-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI35-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI35-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI35-10,getCasesIdShortlist,GET /cases/{id}/shortlist,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI35-11,FR11 linked workflow,Select available stock and an allowed discount pair.,Show the approved price and both deductions.,Not run,,,
+UI35-12,FR11 linked workflow,Withdraw stock after selection or combine exclusive promotions.,Stop issue and require reselection or corrected discounts.,Not run,,,

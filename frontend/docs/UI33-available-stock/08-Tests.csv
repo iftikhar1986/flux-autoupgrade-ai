@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI33-01,Entry,Scoped stock feed and approved case,Find a replacement unit that is still available.,Not run,,,
+UI33-02,Controls,"Filter by branch, model, trim, year, availability and price range. Show stock code, verified price and last confirmation time.","Show stock timestamp, availability and eligibility. Recheck every selection on the server.",Not run,,,
+UI33-03,Normal path,Select replacement on a valid fixture,Sales adds a candidate to UI35. Inventory checks availability and opens UI34 to reserve the selected unit.,Not run,,,
+UI33-04,Failure,Reproduce the documented exception,Last verification has expired. Refresh with the inventory owner.,Not run,,,
+UI33-05,Regression,Run the scenario in the screen brief,An unavailable unit may show its changed status but cannot be selected as active stock.,Not run,,,
+UI33-06,Boundary,Use a second fixture with conflicting or incomplete data,An item sold after page load cannot proceed to reservation.,Not run,,,
+UI33-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI33-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI33-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI33-10,getStock,GET /stock,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI33-11,FR11 linked workflow,Select available stock and an allowed discount pair.,Show the approved price and both deductions.,Not run,,,
+UI33-12,FR11 linked workflow,Withdraw stock after selection or combine exclusive promotions.,Stop issue and require reselection or corrected discounts.,Not run,,,

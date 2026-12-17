@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI17-01,Entry,Authorized sales workspace,Find an existing customer before registration.,Not run,,,
+UI17-02,Controls,Search by permitted reference or normalized contact. Use masked result rows with ownership context and avoid a full customer directory by default.,Mask contacts in search rows. Require a deliberate match when two people share a telephone number.,Not run,,,
+UI17-03,Normal path,Open customer on a valid fixture,"Select a matching row to open UI18. If none is available, begin registration with authorized input only.",Not run,,,
+UI17-04,Failure,Reproduce the documented exception,No authorized match. Offer registration without exposing another branch’s records.,Not run,,,
+UI17-05,Regression,Run the scenario in the screen brief,A shared contact returns distinct permitted candidates. No cross-branch hint appears if another record is inaccessible.,Not run,,,
+UI17-06,Boundary,Use a second fixture with conflicting or incomplete data,A shared phone returns separate permitted candidates. Neither record is merged automatically.,Not run,,,
+UI17-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI17-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI17-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI17-10,getCustomers,GET /customers,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI17-11,FR02 linked workflow,Submit a new masked vehicle and customer reference.,"One case opens with owner, branch and campaign.",Not run,,,
+UI17-12,FR02 linked workflow,Two authorized users submit the same vehicle concurrently.,One active case remains. Direct the second user to review without exposing restricted data.,Not run,,,

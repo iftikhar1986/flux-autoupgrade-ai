@@ -1,0 +1,152 @@
+{
+  "screen": {
+    "id": "UI37",
+    "path": "/settlement-review",
+    "component": "SettlementReviewPage",
+    "file": "src/features/finance/SettlementReviewPage.tsx",
+    "components": [
+      "PayoffForm",
+      "ShortfallBanner"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getCasesIdFinanceReview",
+      "postCasesIdFinanceReviews"
+    ],
+    "blocked": [
+      "postCasesIdFinanceReviews"
+    ],
+    "access": {
+      "S": "Read",
+      "I": "—",
+      "H": "—",
+      "M": "—",
+      "F": "Act",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Display the shortfall once. Do not infer finance clearance from arithmetic. Block review submission until the draft offer relationship is resolved."
+  },
+  "designExamples": {
+    "Trade credit": "59,800",
+    "Settlement": "65,000",
+    "Shortfall": "5,200",
+    "Status": "Finance hold"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/cases/{id}/finance-review",
+      "operationId": "getCasesIdFinanceReview",
+      "screen": "UI37",
+      "owner": "S29",
+      "controller": "src/modules/pricing/controllers/getCasesIdFinanceReview.ts",
+      "roles": "S, F",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getCasesIdFinanceReviewView",
+      "status": "200",
+      "parameters": [
+        "id"
+      ],
+      "services": [
+        "S29"
+      ],
+      "tables": [
+        "finance_reviews",
+        "approvals",
+        "offers"
+      ],
+      "requirements": [
+        "FR12"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/cases/{id}/finance-reviews",
+      "operationId": "postCasesIdFinanceReviews",
+      "screen": "UI37",
+      "owner": "S29",
+      "controller": "src/modules/pricing/controllers/postCasesIdFinanceReviews.ts",
+      "roles": "F",
+      "stage": "Pilot",
+      "gate": "BLOCK",
+      "input": "postCasesIdFinanceReviewsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S29"
+      ],
+      "tables": [
+        "finance_reviews",
+        "approvals",
+        "offers"
+      ],
+      "requirements": [
+        "FR12"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

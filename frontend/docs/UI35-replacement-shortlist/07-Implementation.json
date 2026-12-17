@@ -1,0 +1,124 @@
+{
+  "screen": {
+    "id": "UI35",
+    "path": "/replacement-shortlist",
+    "component": "UpgradeShortlistPage",
+    "file": "src/features/upgrade-matching/UpgradeShortlistPage.tsx",
+    "components": [
+      "StockCards",
+      "FilterSheet"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getCasesIdShortlist"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Act",
+      "I": "—",
+      "H": "—",
+      "M": "Read",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Keep comparison IDs in scoped memory. Remove unavailable candidates. Do not persist an invented recommendation score."
+  },
+  "designExamples": {
+    "Kodiaq · 2026": "Available",
+    "Karoq · 2026": "On hold",
+    "Kushaq · 2026": "Available",
+    "Octavia · 2026": "Verify"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/cases/{id}/shortlist",
+      "operationId": "getCasesIdShortlist",
+      "screen": "UI35",
+      "owner": "S24",
+      "controller": "src/modules/trade/controllers/getCasesIdShortlist.ts",
+      "roles": "S, M",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getCasesIdShortlistViewPage",
+      "status": "200",
+      "parameters": [
+        "id",
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S24",
+        "S28",
+        "S29"
+      ],
+      "tables": [
+        "stock",
+        "vehicles",
+        "campaigns",
+        "valuations"
+      ],
+      "requirements": [
+        "FR11"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

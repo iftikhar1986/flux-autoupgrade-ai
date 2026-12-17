@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI03-01,Entry,Platform operator assignment,Find a service interruption without opening dealership records.,Not run,,,
+UI03-02,Controls,"Filter by service, time and severity. Show the latest sample, delayed jobs, unresolved incidents and last verified recovery exercise.",Show a timestamp for each metric. Unknown job health must not display as zero incidents.,Not run,,,
+UI03-03,Normal path,Review incidents on a valid fixture,Select a count to open the matching incidents in UI48 or inspect a failed worker in UI04. Preserve the time window on return.,Not run,,,
+UI03-04,Failure,Reproduce the documented exception,"If monitoring is offline, show the last verified time. Hide all customer data.",Not run,,,
+UI03-05,Regression,Run the scenario in the screen brief,Disconnect monitoring. The last result becomes visibly stale and a missing count never appears as a healthy zero.,Not run,,,
+UI03-06,Boundary,Use a second fixture with conflicting or incomplete data,Simulate a failed refresh. Retain the prior timestamp and show stale status with retry.,Not run,,,
+UI03-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI03-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI03-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI03-10,getOperationsHealth,GET /operations/health,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI03-11,NF03 quality,Target 99.9% monthly availability.,Calculate successful monitored minutes divided by total scheduled minutes. Agree maintenance exclusions in advance.,Not run,,,
+UI03-12,NF04 quality,Recovery point ≤ 1 hour and restoration ≤ 4 hours.,Restore isolated records and attachments using daily backup plus point-in-time recovery. Compare last committed event and elapsed recovery time.,Not run,,,

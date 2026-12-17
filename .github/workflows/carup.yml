@@ -1,0 +1,83 @@
+name: CarUp Ubuntu
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: carup-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          bash -n deploy/install.sh
+          bash -n deploy/activate.sh
+          sudo apt-get update -qq
+          sudo apt-get install -y nginx
+          for target in development production; do
+            bash deploy/render.sh "$target" | sed -E 's@/etc/letsencrypt/live/[^/]+/@/tmp/carup-ci/@g' | sudo tee "/etc/nginx/sites-enabled/carup-$target" >/dev/null
+          done
+          mkdir -p /tmp/carup-ci
+          openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=localhost -days 1 -keyout /tmp/carup-ci/privkey.pem -out /tmp/carup-ci/fullchain.pem
+          sudo nginx -t
+          npm ci --prefix backend
+          npm ci --prefix frontend
+          npm test --prefix backend
+          node deploy/check.mjs
+          CARUP_ENV=development npm run build --prefix frontend
+  release:
+    needs: verify
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop')
+    runs-on: ubuntu-24.04
+    environment:
+      name: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+      url: ${{ github.ref_name == 'main' && 'https://carup.fluxtechnologies.qa' || 'https://devcarup.fluxtechnologies.qa' }}
+    env:
+      CARUP_ENV: ${{ github.ref_name == 'main' && 'production' || 'development' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Reject training-only production releases
+        if: github.ref_name == 'main'
+        run: |
+          if [[ ! -s backend/production.js || ! -s backend/production-worker.js ]]; then
+            echo "::error::Production API and worker unavailable. Training build cannot go live."
+            exit 1
+          fi
+      - name: Build release
+        run: |
+          npm ci --prefix backend --omit=dev
+          npm ci --prefix frontend
+          npm run build --prefix frontend
+          git rev-parse HEAD > REVISION
+          tar --exclude=frontend/.next/cache -czf "$RUNNER_TEMP/carup.tgz" backend frontend REVISION
+      - name: Activate via SSH
+        env:
+          HOST: ${{ secrets.SSH_HOST }}
+          KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          KNOWN: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && -n "$KEY" && -n "$KNOWN" ]]
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/carup
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+          trap 'rm -f ~/.ssh/carup' EXIT
+          ssh -i ~/.ssh/carup -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "carup-$CARUP_ENV@$HOST" "bash /usr/local/lib/carup/activate.sh $CARUP_ENV" < "$RUNNER_TEMP/carup.tgz"

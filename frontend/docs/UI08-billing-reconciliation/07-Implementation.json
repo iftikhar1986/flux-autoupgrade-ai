@@ -1,0 +1,224 @@
+{
+  "screen": {
+    "id": "UI08",
+    "path": "/billing-reconciliation",
+    "component": "BillingReviewPage",
+    "file": "src/features/subscription-and-billing/BillingReviewPage.tsx",
+    "components": [
+      "ReceiptTable",
+      "ReconciliationPanel"
+    ],
+    "stage": "Paid",
+    "operations": [
+      "getBillingReconciliations",
+      "postBillingReconciliationsIdReviews",
+      "postBillingEvents"
+    ],
+    "blocked": [
+      "postBillingReconciliationsIdReviews",
+      "postBillingEvents"
+    ],
+    "access": {
+      "S": "—",
+      "I": "—",
+      "H": "—",
+      "M": "—",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "Read",
+      "L": "Act",
+      "X": "—"
+    },
+    "note": "Show permitted statement fields only. Never construct a payment callback in the browser. Ambiguous receipts remain unresolved."
+  },
+  "designExamples": {
+    "Invoice": "INV-001",
+    "Collected": "QAR 4,000",
+    "Refund": "QAR 500",
+    "Net cash": "QAR 3,500"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/billing/reconciliations",
+      "operationId": "getBillingReconciliations",
+      "screen": "UI08",
+      "owner": "S16",
+      "controller": "src/modules/billing/controllers/getBillingReconciliations.ts",
+      "roles": "B, L",
+      "stage": "Paid",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getBillingReconciliationsViewPage",
+      "status": "200",
+      "parameters": [
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S20"
+      ],
+      "tables": [
+        "billing_runs",
+        "billing_checkpoints",
+        "invoices",
+        "invoice_lines",
+        "payment_attempts",
+        "provider_events",
+        "collections",
+        "credit_notes",
+        "refunds",
+        "reconciliation_items",
+        "journals",
+        "journal_lines",
+        "ledger_sources"
+      ],
+      "requirements": [
+        "FR18"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/billing/reconciliations/{id}/reviews",
+      "operationId": "postBillingReconciliationsIdReviews",
+      "screen": "UI08",
+      "owner": "S16",
+      "controller": "src/modules/billing/controllers/postBillingReconciliationsIdReviews.ts",
+      "roles": "L",
+      "stage": "Paid",
+      "gate": "BLOCK",
+      "input": "postBillingReconciliationsIdReviewsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S20"
+      ],
+      "tables": [
+        "billing_runs",
+        "billing_checkpoints",
+        "invoices",
+        "invoice_lines",
+        "payment_attempts",
+        "provider_events",
+        "collections",
+        "credit_notes",
+        "refunds",
+        "reconciliation_items",
+        "journals",
+        "journal_lines",
+        "ledger_sources"
+      ],
+      "requirements": [
+        "FR18"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/billing/events",
+      "operationId": "postBillingEvents",
+      "screen": "UI08",
+      "owner": "S15",
+      "controller": "src/modules/billing/controllers/postBillingEvents.ts",
+      "roles": "Provider",
+      "stage": "Paid",
+      "gate": "BLOCK",
+      "input": "postBillingEventsInput",
+      "output": "Job",
+      "status": "202",
+      "parameters": [],
+      "services": [
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S20"
+      ],
+      "tables": [
+        "billing_runs",
+        "billing_checkpoints",
+        "invoices",
+        "invoice_lines",
+        "payment_attempts",
+        "provider_events",
+        "collections",
+        "credit_notes",
+        "refunds",
+        "reconciliation_items",
+        "journals",
+        "journal_lines",
+        "ledger_sources"
+      ],
+      "requirements": [
+        "FR18"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

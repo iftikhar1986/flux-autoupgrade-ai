@@ -1,0 +1,13 @@
+﻿Test ID,Area,Action,Expected,Result,Actual,Evidence,Reviewer
+UI05-01,Entry,Platform operator assignment,Locate a dealership for platform support.,Not run,,,
+UI05-02,Controls,"Filter by tenant code, display name and lifecycle status. Return only operational metadata and permitted aggregate branch counts.",Filter by tenant state and code. Do not turn a change request into an active tenant.,Not run,,,
+UI05-03,Normal path,Review tenant on a valid fixture,Choose the row to inspect UI06. Keep archived records read only. Return restores the original filter and page.,Not run,,,
+UI05-04,Failure,Reproduce the documented exception,No dealership record access follows from directory access.,Not run,,,
+UI05-05,Regression,Run the scenario in the screen brief,Opening an archived entry never grants a branch session or access to its trade-ins.,Not run,,,
+UI05-06,Boundary,Use a second fixture with conflicting or incomplete data,Search for an archived dealer and confirm the row opens in its permitted state only.,Not run,,,
+UI05-07,Access,Remove the required access and repeat via the service,No private result or side effect. Clear prior protected content.,Not run,,,
+UI05-08,Localization,"Check Arabic and English at 390, 768 and 1440 px","Logical focus, correct reading order and no clipped labels.",Not run,,,
+UI05-09,Recovery,Delay a response and retry after context changes,Stale result ignored. No repeated business effect.,Not run,,,
+UI05-10,getTenants,GET /tenants,Mock 200 and declared failure responses using 05-API.json. Verify permissions and redaction.,Not run,,,
+UI05-11,FR07 linked workflow,An authorized evaluator opens their assigned case.,Show permitted inspection fields only.,Not run,,,
+UI05-12,FR07 linked workflow,A second branch requests the same photo and export by direct reference.,Deny access without exposing record contents and log the denial.,Not run,,,

@@ -1,0 +1,27 @@
+{
+  "name": "flux-api",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node pricing.test.js && node test.js && node -e \"process.env.TEST_CANCEL=1;require('./test.js')\" && node security.test.js && node services.test.js && node -e \"process.env.FLUX_INSPECTION_TEMPLATE='srs';require('./test.js')\"",
+    "start": "node --env-file-if-exists=.env server.js --training",
+    "worker": "node --env-file-if-exists=.env worker.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@fontsource/noto-sans-arabic": "^5.3.1",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "csv-parse": "^7.0.3",
+    "decimal.js": "^10.6.0",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.8"
+  }
+}

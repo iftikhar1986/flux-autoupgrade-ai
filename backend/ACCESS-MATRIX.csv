@@ -1,0 +1,119 @@
+Screen,Method,Path,Permission,Access rule,Status,S,I,M,H,F,V,O,A,U,D,L,B,X
+UI01,GET,/sessions/current,getSessionsCurrent,Self,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI01,DELETE,/sessions/current,deleteSessionsCurrent,Self,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI01,POST,/auth/callback,postAuthCallback,OIDC callback,Disabled,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI02,GET,/sessions/workspaces,getSessionsWorkspaces,Self,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI02,POST,/sessions/scope,postSessionsScope,Self,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI03,GET,/operations/health,getOperationsHealth,X,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional
+UI04,GET,/operations/jobs,getOperationsJobs,X,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional
+UI04,GET,/jobs/{id},getJobsId,Requester or X,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI05,GET,/tenants,getTenants,X,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional
+UI06,GET,/tenants/{id},getTenantsId,"A, X",Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Conditional
+UI06,POST,/tenants/{id}/change-requests,postTenantsIdChangeRequests,X,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional
+UI07,GET,/subscriptions/current,getSubscriptionsCurrent,B,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied
+UI07,POST,/subscriptions/renewal-requests,postSubscriptionsRenewalRequests,B,Worker,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied
+UI08,GET,/billing/reconciliations,getBillingReconciliations,"B, L",Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied
+UI08,POST,/billing/reconciliations/{id}/reviews,postBillingReconciliationsIdReviews,L,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied
+UI08,POST,/billing/events,postBillingEvents,Provider,Disabled,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI09,GET,/branches,getBranches,"M, A",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI09,POST,/branches,postBranches,A,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI10,GET,/branches/{id}/brands,getBranchesIdBrands,"M, A",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI10,POST,/branches/{id}/assignments,postBranchesIdAssignments,A,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI11,GET,/users,getUsers,"A, U",Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied
+UI11,POST,/users/invitations,postUsersInvitations,A,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI12,GET,/users/{id}/sessions,getUsersIdSessions,"A, U",Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied
+UI12,POST,/users/{id}/revocations,postUsersIdRevocations,A,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI13,GET,/roles/{id},getRolesId,"A, U",Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied
+UI13,POST,/roles/{id}/changes,postRolesIdChanges,A,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI14,GET,/memberships/{id}/scope,getMembershipsIdScope,"M, A, U",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied
+UI14,POST,/memberships/{id}/grants,postMembershipsIdGrants,A,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI15,GET,/reports/overview,getReportsOverview,"S, I, M, F, O, U",Training,Conditional,Conditional,Conditional,Denied,Conditional,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied
+UI16,GET,/reports/conversion,getReportsConversion,"M, U",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied
+UI17,GET,/customers,getCustomers,"S, M",Training,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI18,POST,/customers,postCustomers,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI18,GET,/customers/{id},getCustomersId,"S, M",Training,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI18,POST,/customers/{id}/consents,postCustomersIdConsents,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI19,GET,/vehicles,getVehicles,"S, I, M",Training,Conditional,Conditional,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI19,POST,/ownerships,postOwnerships,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI20,POST,/vehicles,postVehicles,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI20,GET,/vehicles/{id},getVehiclesId,"S, I, M",Training,Conditional,Conditional,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI21,GET,/campaigns,getCampaigns,"S, M",Training,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI22,POST,/campaigns,postCampaigns,M,Independent review,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI22,GET,/campaigns/{id},getCampaignsId,"M, A",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI22,POST,/campaigns/{id}/publish,postCampaignsIdPublish,M,Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI23,GET,/cases,getCases,"S, I, M, F, O",Training,Conditional,Conditional,Conditional,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI23,POST,/drafts,postDrafts,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI23,PATCH,/drafts/{id},patchDraftsId,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI23,GET,/drafts/{id},getDraftsId,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI24,POST,/cases,postCases,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI24,GET,/cases/{id},getCasesId,"S, M",Training,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI24,POST,/cases/{id}/cancel,postCasesIdCancel,"S, M",Training,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI25,GET,/cases/{id}/inspections,getCasesIdInspections,"I, H",Training,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI25,POST,/cases/{id}/findings,postCasesIdFindings,I,Training,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI25,POST,/inspections,postInspections,I,Training,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI26,GET,/inspections/{id},getInspectionsId,"I, H",Training,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI26,POST,/cases/{id}/sign,postCasesIdSign,I,Training,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI26,POST,/inspections/{id}/reviews,postInspectionsIdReviews,H,Training,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI27,GET,/inspections/{id}/suggestions,getInspectionsIdSuggestions,"I, H",Training,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI27,POST,/inspections/{id}/analysis,postInspectionsIdAnalysis,"I, H",Disabled,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI28,GET,/suggestions/{id},getSuggestionsId,"I, H",Training,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI28,POST,/suggestions/{id}/decisions,postSuggestionsIdDecisions,"I, H",Training,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI29,GET,/market-references,getMarketReferences,"I, M",Training,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI29,POST,/market-references,postMarketReferences,I,Training,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI30,GET,/valuations/{id},getValuationsId,"I, M",Training,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI30,POST,/cases/{id}/valuations,postCasesIdValuations,I,Training,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI31,GET,/approvals,getApprovals,"I, M",Training,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI31,POST,/valuations/{id}/submit,postValuationsIdSubmit,M,Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI32,GET,/approvals/{id},getApprovalsId,M,Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI32,POST,/approvals/{id}/decisions,postApprovalsIdDecisions,M,Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI32,POST,/valuations/{id}/decisions,postValuationsIdDecisions,M,Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI33,GET,/stock,getStock,"S, M, V",Training,Conditional,Denied,Conditional,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI34,GET,/reservations/{id},getReservationsId,"S, V",Training,Conditional,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI34,POST,/reservations,postReservations,V,Training,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI35,GET,/cases/{id}/shortlist,getCasesIdShortlist,"S, M",Training,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI36,GET,/cases/{id}/comparison,getCasesIdComparison,"S, F",Training,Conditional,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI37,GET,/cases/{id}/finance-review,getCasesIdFinanceReview,"S, F",Training,Conditional,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI37,POST,/cases/{id}/finance-reviews,postCasesIdFinanceReviews,F,Training,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI38,GET,/offers/{id}/schedule,getOffersIdSchedule,"S, F",Training,Conditional,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI38,POST,/offers/{id}/schedules,postOffersIdSchedules,F,Training,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI39,GET,/offers/{id},getOffersId,"S, M, F",Training,Conditional,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI39,POST,/offers,postOffers,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI40,GET,/offers/{id}/responses,getOffersIdResponses,"S, M",Training,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI40,POST,/offers/{id}/responses,postOffersIdResponses,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI41,GET,/cases/{id}/delivery,getCasesIdDelivery,"M, V, O",Training,Denied,Denied,Conditional,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI41,POST,/cases/{id}/finalize,postCasesIdFinalize,O,Disabled,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI42,GET,/deliveries/{id}/resale,getDeliveriesIdResale,"M, F, O",Training,Denied,Denied,Conditional,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI42,POST,/deliveries/{id}/resales,postDeliveriesIdResales,M,Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI43,GET,/cases/{id}/timeline,getCasesIdTimeline,"S, I, M, F, O",Training,Conditional,Conditional,Conditional,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI44,GET,/workflows/{id},getWorkflowsId,"M, O",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI44,POST,/workflows/{id}/recovery,postWorkflowsIdRecovery,O,Worker,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI45,GET,/offers/{id}/artifacts,getOffersIdArtifacts,"S, M, F, O",Training,Conditional,Denied,Conditional,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI45,POST,/files,postFiles,"S, O, I",Training,Conditional,Conditional,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI45,GET,/files/{id}/content,getFilesIdContent,Scoped owner,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI46,GET,/postings/{id},getPostingsId,"S, O",Training,Conditional,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI46,POST,/offers/{id}/handoff,postOffersIdHandoff,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI46,POST,/offers/{id}/postings,postOffersIdPostings,S,Training,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI47,GET,/notifications,getNotifications,Self,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI47,POST,/notifications/{id}/read,postNotificationsIdRead,Self,Training,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional,Conditional
+UI48,GET,/alerts,getAlerts,"M, O, X",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Conditional
+UI48,POST,/alerts/{id}/acknowledgements,postAlertsIdAcknowledgements,"M, O, X",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Conditional
+UI49,GET,/reports/performance,getReportsPerformance,"M, U",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied
+UI49,POST,/reports/exports,postReportsExports,M,Worker,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI50,GET,/reports/exports,getReportsExports,"M, U",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied
+UI50,POST,/reports/exports/{id}/download-grants,postReportsExportsIdDownloadGrants,M,Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied
+UI51,GET,/audit-events,getAuditEvents,"M, U",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied
+UI52,GET,/retention/holds,getRetentionHolds,"U, D",Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied
+UI52,POST,/retention/holds,postRetentionHolds,D,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied
+UI53,GET,/policies,getPolicies,"M, A, U",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied,Denied
+UI53,POST,/policies/{id}/publish,postPoliciesIdPublish,A,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI54,GET,/templates,getTemplates,"H, F, A",Training,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI54,POST,/templates,postTemplates,A,Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI55,GET,/imports,getImports,"O, U",Training,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied
+UI55,POST,/imports,postImports,O,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI56,GET,/imports/{id},getImportsId,"O, U",Training,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Conditional,Denied,Denied,Denied,Denied
+UI56,POST,/imports/{id}/apply,postImportsIdApply,O,Training,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied,Denied
+UI53,GET,/reviews,listReviews,"A, X, M, U, O",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Conditional,Conditional,Conditional,Denied,Denied,Denied,Conditional
+UI53,POST,/reviews/{id}/decisions,decideReview,"A, X, M, U",Training,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied,Conditional
+UI53,POST,/policies/{id}/versions,requestPolicyVersion,A,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI11,POST,/users/{id}/disable-requests,disableUserRequest,A,Independent review,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Denied,Denied,Denied,Denied,Denied
+UI52,GET,/customers/{id}/retention,retentionAssessment,"D, U",Training,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Denied,Conditional,Conditional,Denied,Denied,Denied

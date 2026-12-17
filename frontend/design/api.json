@@ -1,0 +1,5459 @@
+[
+  {
+    "method": "GET",
+    "path": "/sessions/current",
+    "operationId": "getSessionsCurrent",
+    "screen": "UI01",
+    "owner": "S03",
+    "controller": "src/modules/access/controllers/getSessionsCurrent.ts",
+    "roles": "Self",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getSessionsCurrentView",
+    "status": "200",
+    "parameters": [],
+    "services": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "tables": [
+      "users",
+      "sessions",
+      "identity_events"
+    ],
+    "requirements": [
+      "NF05"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "userId": "string",
+      "memberships": "array",
+      "expiresAt": "string",
+      "csrfToken": "string"
+    }
+  },
+  {
+    "method": "DELETE",
+    "path": "/sessions/current",
+    "operationId": "deleteSessionsCurrent",
+    "screen": "UI01",
+    "owner": "S03",
+    "controller": "src/modules/access/controllers/deleteSessionsCurrent.ts",
+    "roles": "Self",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "Receipt",
+    "status": "200",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "tables": [
+      "users",
+      "sessions",
+      "identity_events"
+    ],
+    "requirements": [
+      "NF05"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/auth/callback",
+    "operationId": "postAuthCallback",
+    "screen": "UI01",
+    "owner": "S02",
+    "controller": "src/modules/access/controllers/postAuthCallback.ts",
+    "roles": "OIDC callback",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postAuthCallbackInput",
+    "output": "Receipt",
+    "status": "200",
+    "parameters": [],
+    "services": [
+      "S01",
+      "S02",
+      "S03"
+    ],
+    "tables": [
+      "users",
+      "sessions",
+      "identity_events"
+    ],
+    "requirements": [
+      "NF05"
+    ],
+    "fields": {
+      "code": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "state": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/sessions/workspaces",
+    "operationId": "getSessionsWorkspaces",
+    "screen": "UI02",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/getSessionsWorkspaces.ts",
+    "roles": "Self",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getSessionsWorkspacesViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S03",
+      "S05",
+      "S08",
+      "S11"
+    ],
+    "tables": [
+      "tenants",
+      "branches",
+      "memberships",
+      "brand_access",
+      "sessions"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].membershipId": "string",
+      "items[].branchId": "string",
+      "items[].brandId": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/sessions/scope",
+    "operationId": "postSessionsScope",
+    "screen": "UI02",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/postSessionsScope.ts",
+    "roles": "Self",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postSessionsScopeInput",
+    "output": "Receipt",
+    "status": "200",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S03",
+      "S05",
+      "S08",
+      "S11"
+    ],
+    "tables": [
+      "tenants",
+      "branches",
+      "memberships",
+      "brand_access",
+      "sessions"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "fields": {
+      "membershipId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "branchId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "brandId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/operations/health",
+    "operationId": "getOperationsHealth",
+    "screen": "UI03",
+    "owner": "S43",
+    "controller": "src/modules/platform/controllers/getOperationsHealth.ts",
+    "roles": "X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getOperationsHealthView",
+    "status": "200",
+    "parameters": [],
+    "services": [
+      "S35",
+      "S43",
+      "S44"
+    ],
+    "tables": [
+      "alerts",
+      "alert_events",
+      "job_runs",
+      "recovery_checks"
+    ],
+    "requirements": [
+      "NF03",
+      "NF04"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "delayed": "integer",
+      "openAlerts": "integer",
+      "checkedAt": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/operations/jobs",
+    "operationId": "getOperationsJobs",
+    "screen": "UI04",
+    "owner": "S39",
+    "controller": "src/modules/platform/controllers/getOperationsJobs.ts",
+    "roles": "X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getOperationsJobsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S39",
+      "S43",
+      "S44"
+    ],
+    "tables": [
+      "outbox",
+      "inbox",
+      "message_envelopes",
+      "job_attempts",
+      "job_runs"
+    ],
+    "requirements": [
+      "NF08"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].jobId": "string",
+      "items[].attempts": "integer",
+      "items[].updatedAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/jobs/{id}",
+    "operationId": "getJobsId",
+    "screen": "UI04",
+    "owner": "S39",
+    "controller": "src/modules/platform/controllers/getJobsId.ts",
+    "roles": "Requester or X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getJobsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S39",
+      "S43",
+      "S44"
+    ],
+    "tables": [
+      "outbox",
+      "inbox",
+      "message_envelopes",
+      "job_attempts",
+      "job_runs"
+    ],
+    "requirements": [
+      "NF08"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "status": "string",
+      "resultId": "string",
+      "errorCode": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/tenants",
+    "operationId": "getTenants",
+    "screen": "UI05",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/getTenants.ts",
+    "roles": "X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getTenantsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S05"
+    ],
+    "tables": [
+      "tenants",
+      "branches"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].code": "string",
+      "items[].displayName": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/tenants/{id}",
+    "operationId": "getTenantsId",
+    "screen": "UI06",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/getTenantsId.ts",
+    "roles": "A, X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getTenantsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S05",
+      "S09",
+      "S11"
+    ],
+    "tables": [
+      "tenants",
+      "entitlements",
+      "subscriptions"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "code": "string",
+      "displayName": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/tenants/{id}/change-requests",
+    "operationId": "postTenantsIdChangeRequests",
+    "screen": "UI06",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/postTenantsIdChangeRequests.ts",
+    "roles": "X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postTenantsIdChangeRequestsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S05",
+      "S09",
+      "S11"
+    ],
+    "tables": [
+      "tenants",
+      "entitlements",
+      "subscriptions"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "fields": {
+      "status": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/subscriptions/current",
+    "operationId": "getSubscriptionsCurrent",
+    "screen": "UI07",
+    "owner": "S10",
+    "controller": "src/modules/plans/controllers/getSubscriptionsCurrent.ts",
+    "roles": "B",
+    "stage": "Paid",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getSubscriptionsCurrentView",
+    "status": "200",
+    "parameters": [],
+    "services": [
+      "S09",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "tables": [
+      "plans",
+      "subscriptions",
+      "subscription_events",
+      "entitlements",
+      "quota_buckets",
+      "usage_holds",
+      "usage_events",
+      "billing_accounts"
+    ],
+    "requirements": [
+      "NF05"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "plan": "string",
+      "consumed": "integer",
+      "reserved": "integer",
+      "allowance": "integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/subscriptions/renewal-requests",
+    "operationId": "postSubscriptionsRenewalRequests",
+    "screen": "UI07",
+    "owner": "S10",
+    "controller": "src/modules/plans/controllers/postSubscriptionsRenewalRequests.ts",
+    "roles": "B",
+    "stage": "Paid",
+    "gate": "BLOCK",
+    "input": "postSubscriptionsRenewalRequestsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S09",
+      "S10",
+      "S11",
+      "S12"
+    ],
+    "tables": [
+      "plans",
+      "subscriptions",
+      "subscription_events",
+      "entitlements",
+      "quota_buckets",
+      "usage_holds",
+      "usage_events",
+      "billing_accounts"
+    ],
+    "requirements": [
+      "NF05"
+    ],
+    "fields": {
+      "planId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/billing/reconciliations",
+    "operationId": "getBillingReconciliations",
+    "screen": "UI08",
+    "owner": "S16",
+    "controller": "src/modules/billing/controllers/getBillingReconciliations.ts",
+    "roles": "B, L",
+    "stage": "Paid",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getBillingReconciliationsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S20"
+    ],
+    "tables": [
+      "billing_runs",
+      "billing_checkpoints",
+      "invoices",
+      "invoice_lines",
+      "payment_attempts",
+      "provider_events",
+      "collections",
+      "credit_notes",
+      "refunds",
+      "reconciliation_items",
+      "journals",
+      "journal_lines",
+      "ledger_sources"
+    ],
+    "requirements": [
+      "FR18"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].invoiceId": "string",
+      "items[].billed": "string",
+      "items[].collected": "string",
+      "items[].refunded": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/billing/reconciliations/{id}/reviews",
+    "operationId": "postBillingReconciliationsIdReviews",
+    "screen": "UI08",
+    "owner": "S16",
+    "controller": "src/modules/billing/controllers/postBillingReconciliationsIdReviews.ts",
+    "roles": "L",
+    "stage": "Paid",
+    "gate": "BLOCK",
+    "input": "postBillingReconciliationsIdReviewsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S20"
+    ],
+    "tables": [
+      "billing_runs",
+      "billing_checkpoints",
+      "invoices",
+      "invoice_lines",
+      "payment_attempts",
+      "provider_events",
+      "collections",
+      "credit_notes",
+      "refunds",
+      "reconciliation_items",
+      "journals",
+      "journal_lines",
+      "ledger_sources"
+    ],
+    "requirements": [
+      "FR18"
+    ],
+    "fields": {
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "disposition": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/billing/events",
+    "operationId": "postBillingEvents",
+    "screen": "UI08",
+    "owner": "S15",
+    "controller": "src/modules/billing/controllers/postBillingEvents.ts",
+    "roles": "Provider",
+    "stage": "Paid",
+    "gate": "BLOCK",
+    "input": "postBillingEventsInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [],
+    "services": [
+      "S13",
+      "S14",
+      "S15",
+      "S16",
+      "S20"
+    ],
+    "tables": [
+      "billing_runs",
+      "billing_checkpoints",
+      "invoices",
+      "invoice_lines",
+      "payment_attempts",
+      "provider_events",
+      "collections",
+      "credit_notes",
+      "refunds",
+      "reconciliation_items",
+      "journals",
+      "journal_lines",
+      "ledger_sources"
+    ],
+    "requirements": [
+      "FR18"
+    ],
+    "fields": {
+      "eventRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "providerRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "eventType": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/branches",
+    "operationId": "getBranches",
+    "screen": "UI09",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/getBranches.ts",
+    "roles": "M, A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getBranchesViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S05"
+    ],
+    "tables": [
+      "branches",
+      "tenants",
+      "memberships"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].name": "string",
+      "items[].timeZone": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/branches",
+    "operationId": "postBranches",
+    "screen": "UI09",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/postBranches.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postBranchesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S05"
+    ],
+    "tables": [
+      "branches",
+      "tenants",
+      "memberships"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "fields": {
+      "name": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "timeZone": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/branches/{id}/brands",
+    "operationId": "getBranchesIdBrands",
+    "screen": "UI10",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/getBranchesIdBrands.ts",
+    "roles": "M, A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getBranchesIdBrandsViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S05",
+      "S08"
+    ],
+    "tables": [
+      "brands",
+      "branch_brands",
+      "brand_access",
+      "campaign_brands"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].brandId": "string",
+      "items[].name": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/branches/{id}/assignments",
+    "operationId": "postBranchesIdAssignments",
+    "screen": "UI10",
+    "owner": "S05",
+    "controller": "src/modules/access/controllers/postBranchesIdAssignments.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postBranchesIdAssignmentsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S05",
+      "S08"
+    ],
+    "tables": [
+      "brands",
+      "branch_brands",
+      "brand_access",
+      "campaign_brands"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "fields": {
+      "brandId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "membershipId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "effectiveAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/users",
+    "operationId": "getUsers",
+    "screen": "UI11",
+    "owner": "S04",
+    "controller": "src/modules/access/controllers/getUsers.ts",
+    "roles": "A, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getUsersViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S04",
+      "S05"
+    ],
+    "tables": [
+      "users",
+      "memberships",
+      "identity_events"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].displayName": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/users/invitations",
+    "operationId": "postUsersInvitations",
+    "screen": "UI11",
+    "owner": "S04",
+    "controller": "src/modules/access/controllers/postUsersInvitations.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postUsersInvitationsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S04",
+      "S05"
+    ],
+    "tables": [
+      "users",
+      "memberships",
+      "identity_events"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "fields": {
+      "identityRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "roleId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "branchId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/users/{id}/sessions",
+    "operationId": "getUsersIdSessions",
+    "screen": "UI12",
+    "owner": "S03",
+    "controller": "src/modules/access/controllers/getUsersIdSessions.ts",
+    "roles": "A, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getUsersIdSessionsViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "tables": [
+      "users",
+      "memberships",
+      "sessions",
+      "identity_events"
+    ],
+    "requirements": [
+      "NF05"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].lastSeen": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/users/{id}/revocations",
+    "operationId": "postUsersIdRevocations",
+    "screen": "UI12",
+    "owner": "S03",
+    "controller": "src/modules/access/controllers/postUsersIdRevocations.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postUsersIdRevocationsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S03",
+      "S04",
+      "S06"
+    ],
+    "tables": [
+      "users",
+      "memberships",
+      "sessions",
+      "identity_events"
+    ],
+    "requirements": [
+      "NF05"
+    ],
+    "fields": {
+      "sessionIds": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/roles/{id}",
+    "operationId": "getRolesId",
+    "screen": "UI13",
+    "owner": "S07",
+    "controller": "src/modules/access/controllers/getRolesId.ts",
+    "roles": "A, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getRolesIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S06",
+      "S07"
+    ],
+    "tables": [
+      "roles",
+      "role_permissions",
+      "role_grants"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "name": "string",
+      "actions": "array"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/roles/{id}/changes",
+    "operationId": "postRolesIdChanges",
+    "screen": "UI13",
+    "owner": "S06",
+    "controller": "src/modules/access/controllers/postRolesIdChanges.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postRolesIdChangesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S06",
+      "S07"
+    ],
+    "tables": [
+      "roles",
+      "role_permissions",
+      "role_grants"
+    ],
+    "requirements": [
+      "FR07"
+    ],
+    "fields": {
+      "actions": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/memberships/{id}/scope",
+    "operationId": "getMembershipsIdScope",
+    "screen": "UI14",
+    "owner": "S06",
+    "controller": "src/modules/access/controllers/getMembershipsIdScope.ts",
+    "roles": "M, A, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getMembershipsIdScopeView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S06",
+      "S08",
+      "S18"
+    ],
+    "tables": [
+      "scope_grants",
+      "authority_limits",
+      "brand_access",
+      "memberships",
+      "policies"
+    ],
+    "requirements": [
+      "FR07",
+      "FR10"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "branchId": "string",
+      "brandId": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/memberships/{id}/grants",
+    "operationId": "postMembershipsIdGrants",
+    "screen": "UI14",
+    "owner": "S06",
+    "controller": "src/modules/access/controllers/postMembershipsIdGrants.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postMembershipsIdGrantsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S06",
+      "S08",
+      "S18"
+    ],
+    "tables": [
+      "scope_grants",
+      "authority_limits",
+      "brand_access",
+      "memberships",
+      "policies"
+    ],
+    "requirements": [
+      "FR07",
+      "FR10"
+    ],
+    "fields": {
+      "branchId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "brandId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "ceiling": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "expiresAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reports/overview",
+    "operationId": "getReportsOverview",
+    "screen": "UI15",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/getReportsOverview.ts",
+    "roles": "S, I, M, F, O, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getReportsOverviewView",
+    "status": "200",
+    "parameters": [
+      "from",
+      "through",
+      "campaignId",
+      "ownerId"
+    ],
+    "services": [
+      "S40",
+      "S38"
+    ],
+    "tables": [
+      "cases",
+      "offers",
+      "deliveries",
+      "report_cutoffs"
+    ],
+    "requirements": [
+      "FR21",
+      "NF02"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "eligible": "integer",
+      "written": "integer",
+      "accepted": "integer",
+      "delivered": "integer",
+      "cutoff": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reports/conversion",
+    "operationId": "getReportsConversion",
+    "screen": "UI16",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/getReportsConversion.ts",
+    "roles": "M, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getReportsConversionView",
+    "status": "200",
+    "parameters": [
+      "from",
+      "through",
+      "campaignId",
+      "ownerId"
+    ],
+    "services": [
+      "S40"
+    ],
+    "tables": [
+      "cases",
+      "case_events",
+      "offers",
+      "responses",
+      "deliveries",
+      "report_exports"
+    ],
+    "requirements": [
+      "FR21"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "eligible": "integer",
+      "finalized": "integer",
+      "missingTimes": "integer",
+      "medianSeconds": "integer",
+      "cutoff": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/customers",
+    "operationId": "getCustomers",
+    "screen": "UI17",
+    "owner": "S21",
+    "controller": "src/modules/trade/controllers/getCustomers.ts",
+    "roles": "S, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCustomersViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S21",
+      "S22"
+    ],
+    "tables": [
+      "customers",
+      "ownerships",
+      "vehicles"
+    ],
+    "requirements": [
+      "FR02"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].displayName": "string",
+      "items[].maskedContact": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/customers",
+    "operationId": "postCustomers",
+    "screen": "UI18",
+    "owner": "S21",
+    "controller": "src/modules/trade/controllers/postCustomers.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCustomersInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S21",
+      "S36"
+    ],
+    "tables": [
+      "customers",
+      "customer_merges",
+      "consents",
+      "channel_preferences",
+      "ownerships"
+    ],
+    "requirements": [
+      "FR19"
+    ],
+    "fields": {
+      "displayName": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "contact": {
+        "type": "string",
+        "required": false,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/customers/{id}",
+    "operationId": "getCustomersId",
+    "screen": "UI18",
+    "owner": "S21",
+    "controller": "src/modules/trade/controllers/getCustomersId.ts",
+    "roles": "S, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCustomersIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S21",
+      "S36"
+    ],
+    "tables": [
+      "customers",
+      "customer_merges",
+      "consents",
+      "channel_preferences",
+      "ownerships"
+    ],
+    "requirements": [
+      "FR19"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "displayName": "string",
+      "maskedContact": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/customers/{id}/consents",
+    "operationId": "postCustomersIdConsents",
+    "screen": "UI18",
+    "owner": "S36",
+    "controller": "src/modules/governance/controllers/postCustomersIdConsents.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCustomersIdConsentsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S21",
+      "S36"
+    ],
+    "tables": [
+      "customers",
+      "customer_merges",
+      "consents",
+      "channel_preferences",
+      "ownerships"
+    ],
+    "requirements": [
+      "FR19"
+    ],
+    "fields": {
+      "purpose": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "channel": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "granted": {
+        "type": "boolean",
+        "required": true
+      },
+      "evidenceRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "effectiveAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/vehicles",
+    "operationId": "getVehicles",
+    "screen": "UI19",
+    "owner": "S22",
+    "controller": "src/modules/trade/controllers/getVehicles.ts",
+    "roles": "S, I, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getVehiclesViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S22"
+    ],
+    "tables": [
+      "vehicles",
+      "ownerships"
+    ],
+    "requirements": [
+      "FR02",
+      "FR03"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].maskedKey": "string",
+      "items[].model": "string",
+      "items[].modelYear": "integer",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/ownerships",
+    "operationId": "postOwnerships",
+    "screen": "UI19",
+    "owner": "S22",
+    "controller": "src/modules/trade/controllers/postOwnerships.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postOwnershipsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S22"
+    ],
+    "tables": [
+      "vehicles",
+      "ownerships"
+    ],
+    "requirements": [
+      "FR02",
+      "FR03"
+    ],
+    "fields": {
+      "customerId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "vehicleId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "proofId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/vehicles",
+    "operationId": "postVehicles",
+    "screen": "UI20",
+    "owner": "S22",
+    "controller": "src/modules/trade/controllers/postVehicles.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postVehiclesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S22",
+      "S23"
+    ],
+    "tables": [
+      "vehicles",
+      "ownerships",
+      "cases"
+    ],
+    "requirements": [
+      "FR03"
+    ],
+    "fields": {
+      "vehicleKey": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "make": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "model": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "modelYear": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      },
+      "trim": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/vehicles/{id}",
+    "operationId": "getVehiclesId",
+    "screen": "UI20",
+    "owner": "S22",
+    "controller": "src/modules/trade/controllers/getVehiclesId.ts",
+    "roles": "S, I, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getVehiclesIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S22",
+      "S23"
+    ],
+    "tables": [
+      "vehicles",
+      "ownerships",
+      "cases"
+    ],
+    "requirements": [
+      "FR03"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "maskedKey": "string",
+      "make": "string",
+      "model": "string",
+      "modelYear": "integer",
+      "trim": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/campaigns",
+    "operationId": "getCampaigns",
+    "screen": "UI21",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/getCampaigns.ts",
+    "roles": "S, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCampaignsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S23",
+      "S41"
+    ],
+    "tables": [
+      "campaigns",
+      "campaign_brands",
+      "policies"
+    ],
+    "requirements": [
+      "FR01"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].code": "string",
+      "items[].startsOn": "string",
+      "items[].endsOn": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/campaigns",
+    "operationId": "postCampaigns",
+    "screen": "UI22",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/postCampaigns.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCampaignsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S23",
+      "S41"
+    ],
+    "tables": [
+      "campaigns",
+      "policies",
+      "campaign_brands",
+      "branch_brands"
+    ],
+    "requirements": [
+      "FR01"
+    ],
+    "fields": {
+      "code": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "branchId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "brandId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "models": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "trims": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "fromYear": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      },
+      "throughYear": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      },
+      "startsOn": {
+        "type": "string",
+        "required": true,
+        "format": "date"
+      },
+      "endsOn": {
+        "type": "string",
+        "required": true,
+        "format": "date"
+      },
+      "policyId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/campaigns/{id}",
+    "operationId": "getCampaignsId",
+    "screen": "UI22",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/getCampaignsId.ts",
+    "roles": "M, A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCampaignsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S23",
+      "S41"
+    ],
+    "tables": [
+      "campaigns",
+      "policies",
+      "campaign_brands",
+      "branch_brands"
+    ],
+    "requirements": [
+      "FR01"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "code": "string",
+      "startsOn": "string",
+      "endsOn": "string",
+      "policyId": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/campaigns/{id}/publish",
+    "operationId": "postCampaignsIdPublish",
+    "screen": "UI22",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/postCampaignsIdPublish.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCampaignsIdPublishInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S23",
+      "S41"
+    ],
+    "tables": [
+      "campaigns",
+      "policies",
+      "campaign_brands",
+      "branch_brands"
+    ],
+    "requirements": [
+      "FR01"
+    ],
+    "fields": {
+      "reviewId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases",
+    "operationId": "getCases",
+    "screen": "UI23",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/getCases.ts",
+    "roles": "S, I, M, F, O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S19",
+      "S23"
+    ],
+    "tables": [
+      "cases",
+      "drafts",
+      "case_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR02",
+      "NF01",
+      "NF07"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].caseNumber": "string",
+      "items[].stage": "string",
+      "items[].ownerId": "string",
+      "items[].updatedAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/drafts",
+    "operationId": "postDrafts",
+    "screen": "UI23",
+    "owner": "S19",
+    "controller": "src/modules/workflow/controllers/postDrafts.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postDraftsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S19",
+      "S23"
+    ],
+    "tables": [
+      "cases",
+      "drafts",
+      "case_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR02",
+      "NF01",
+      "NF07"
+    ],
+    "fields": {
+      "campaignId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "vehicleId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "customerId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "PATCH",
+    "path": "/drafts/{id}",
+    "operationId": "patchDraftsId",
+    "screen": "UI23",
+    "owner": "S19",
+    "controller": "src/modules/workflow/controllers/patchDraftsId.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "patchDraftsIdInput",
+    "output": "Receipt",
+    "status": "200",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S19",
+      "S23"
+    ],
+    "tables": [
+      "cases",
+      "drafts",
+      "case_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR02",
+      "NF01",
+      "NF07"
+    ],
+    "fields": {
+      "mileageKm": {
+        "type": "integer",
+        "required": false,
+        "minimum": 0
+      },
+      "serviceHistory": {
+        "type": "string",
+        "required": false,
+        "minLength": 1
+      },
+      "accidentHistory": {
+        "type": "string",
+        "required": false,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    },
+    "minProperties": 1
+  },
+  {
+    "method": "GET",
+    "path": "/drafts/{id}",
+    "operationId": "getDraftsId",
+    "screen": "UI23",
+    "owner": "S19",
+    "controller": "src/modules/workflow/controllers/getDraftsId.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getDraftsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S19",
+      "S23"
+    ],
+    "tables": [
+      "cases",
+      "drafts",
+      "case_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR02",
+      "NF01",
+      "NF07"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "mileageKm": "integer",
+      "serviceHistory": "string",
+      "accidentHistory": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/cases",
+    "operationId": "postCases",
+    "screen": "UI24",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/postCases.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCasesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S19",
+      "S23"
+    ],
+    "tables": [
+      "cases",
+      "drafts",
+      "customers",
+      "vehicles",
+      "campaigns",
+      "case_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR01",
+      "FR02",
+      "FR03"
+    ],
+    "fields": {
+      "customerId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "vehicleKey": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "campaignId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "mileageKm": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      },
+      "serviceHistory": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "accidentHistory": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases/{id}",
+    "operationId": "getCasesId",
+    "screen": "UI24",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/getCasesId.ts",
+    "roles": "S, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S19",
+      "S23"
+    ],
+    "tables": [
+      "cases",
+      "drafts",
+      "customers",
+      "vehicles",
+      "campaigns",
+      "case_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR01",
+      "FR02",
+      "FR03"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "customerId": "string",
+      "vehicleId": "string",
+      "campaignId": "string",
+      "mileageKm": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/cases/{id}/cancel",
+    "operationId": "postCasesIdCancel",
+    "screen": "UI24",
+    "owner": "S23",
+    "controller": "src/modules/trade/controllers/postCasesIdCancel.ts",
+    "roles": "S, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCasesIdCancelInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S19",
+      "S23"
+    ],
+    "tables": [
+      "cases",
+      "drafts",
+      "customers",
+      "vehicles",
+      "campaigns",
+      "case_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR01",
+      "FR02",
+      "FR03"
+    ],
+    "fields": {
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases/{id}/inspections",
+    "operationId": "getCasesIdInspections",
+    "screen": "UI25",
+    "owner": "S25",
+    "controller": "src/modules/inspection/controllers/getCasesIdInspections.ts",
+    "roles": "I, H",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesIdInspectionsViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S25",
+      "S30"
+    ],
+    "tables": [
+      "inspections",
+      "findings",
+      "finding_files",
+      "files",
+      "policies"
+    ],
+    "requirements": [
+      "FR04",
+      "NF07"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].inspectionId": "string",
+      "items[].checklistVersion": "integer",
+      "items[].evidenceIds": "array",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/cases/{id}/findings",
+    "operationId": "postCasesIdFindings",
+    "screen": "UI25",
+    "owner": "S25",
+    "controller": "src/modules/inspection/controllers/postCasesIdFindings.ts",
+    "roles": "I",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCasesIdFindingsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S25",
+      "S30"
+    ],
+    "tables": [
+      "inspections",
+      "findings",
+      "finding_files",
+      "files",
+      "policies"
+    ],
+    "requirements": [
+      "FR04",
+      "NF07"
+    ],
+    "fields": {
+      "inspectionId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "itemCode": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "score": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      },
+      "evidenceIds": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/inspections",
+    "operationId": "postInspections",
+    "screen": "UI25",
+    "owner": "S25",
+    "controller": "src/modules/inspection/controllers/postInspections.ts",
+    "roles": "I",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postInspectionsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S25",
+      "S30"
+    ],
+    "tables": [
+      "inspections",
+      "findings",
+      "finding_files",
+      "files",
+      "policies"
+    ],
+    "requirements": [
+      "FR04",
+      "NF07"
+    ],
+    "fields": {
+      "caseId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "checklistVersion": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inspections/{id}",
+    "operationId": "getInspectionsId",
+    "screen": "UI26",
+    "owner": "S25",
+    "controller": "src/modules/inspection/controllers/getInspectionsId.ts",
+    "roles": "I, H",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getInspectionsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S25"
+    ],
+    "tables": [
+      "inspections",
+      "findings",
+      "inspection_reviews",
+      "finding_files"
+    ],
+    "requirements": [
+      "FR04",
+      "FR06"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "caseId": "string",
+      "checklistVersion": "integer",
+      "outstanding": "array"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/cases/{id}/sign",
+    "operationId": "postCasesIdSign",
+    "screen": "UI26",
+    "owner": "S25",
+    "controller": "src/modules/inspection/controllers/postCasesIdSign.ts",
+    "roles": "I",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCasesIdSignInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S25"
+    ],
+    "tables": [
+      "inspections",
+      "findings",
+      "inspection_reviews",
+      "finding_files"
+    ],
+    "requirements": [
+      "FR04",
+      "FR06"
+    ],
+    "fields": {
+      "inspectionId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "checklistVersion": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      },
+      "evidenceIds": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "waiverIds": {
+        "type": "array",
+        "required": false,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/inspections/{id}/reviews",
+    "operationId": "postInspectionsIdReviews",
+    "screen": "UI26",
+    "owner": "S25",
+    "controller": "src/modules/inspection/controllers/postInspectionsIdReviews.ts",
+    "roles": "H",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postInspectionsIdReviewsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S25"
+    ],
+    "tables": [
+      "inspections",
+      "findings",
+      "inspection_reviews",
+      "finding_files"
+    ],
+    "requirements": [
+      "FR04",
+      "FR06"
+    ],
+    "fields": {
+      "resolution": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/inspections/{id}/suggestions",
+    "operationId": "getInspectionsIdSuggestions",
+    "screen": "UI27",
+    "owner": "S26",
+    "controller": "src/modules/inspection/controllers/getInspectionsIdSuggestions.ts",
+    "roles": "I, H",
+    "stage": "Optional",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getInspectionsIdSuggestionsViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S26"
+    ],
+    "tables": [
+      "ai_reviews",
+      "files",
+      "inspections"
+    ],
+    "requirements": [
+      "FR05"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].finding": "string",
+      "items[].modelVersion": "string",
+      "items[].confidence": "number",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/inspections/{id}/analysis",
+    "operationId": "postInspectionsIdAnalysis",
+    "screen": "UI27",
+    "owner": "S26",
+    "controller": "src/modules/inspection/controllers/postInspectionsIdAnalysis.ts",
+    "roles": "I, H",
+    "stage": "Optional",
+    "gate": "BLOCK",
+    "input": "postInspectionsIdAnalysisInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S26"
+    ],
+    "tables": [
+      "ai_reviews",
+      "files",
+      "inspections"
+    ],
+    "requirements": [
+      "FR05"
+    ],
+    "fields": {
+      "fileIds": {
+        "type": "array",
+        "required": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/suggestions/{id}",
+    "operationId": "getSuggestionsId",
+    "screen": "UI28",
+    "owner": "S26",
+    "controller": "src/modules/inspection/controllers/getSuggestionsId.ts",
+    "roles": "I, H",
+    "stage": "Optional",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getSuggestionsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S25",
+      "S26"
+    ],
+    "tables": [
+      "ai_reviews",
+      "analysis_decisions",
+      "findings",
+      "inspection_reviews"
+    ],
+    "requirements": [
+      "FR05",
+      "FR06"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "finding": "string",
+      "confidence": "number"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/suggestions/{id}/decisions",
+    "operationId": "postSuggestionsIdDecisions",
+    "screen": "UI28",
+    "owner": "S25",
+    "controller": "src/modules/inspection/controllers/postSuggestionsIdDecisions.ts",
+    "roles": "I, H",
+    "stage": "Optional",
+    "gate": "BLOCK",
+    "input": "postSuggestionsIdDecisionsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S25",
+      "S26"
+    ],
+    "tables": [
+      "ai_reviews",
+      "analysis_decisions",
+      "findings",
+      "inspection_reviews"
+    ],
+    "requirements": [
+      "FR05",
+      "FR06"
+    ],
+    "fields": {
+      "decision": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "confirm",
+          "reject",
+          "defer"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/market-references",
+    "operationId": "getMarketReferences",
+    "screen": "UI29",
+    "owner": "S28",
+    "controller": "src/modules/pricing/controllers/getMarketReferences.ts",
+    "roles": "I, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getMarketReferencesViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S28"
+    ],
+    "tables": [
+      "market_refs",
+      "vehicles",
+      "valuations"
+    ],
+    "requirements": [
+      "FR08"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].source": "string",
+      "items[].trim": "string",
+      "items[].amount": "string",
+      "items[].asOf": "string",
+      "items[].permitted": "boolean",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/market-references",
+    "operationId": "postMarketReferences",
+    "screen": "UI29",
+    "owner": "S28",
+    "controller": "src/modules/pricing/controllers/postMarketReferences.ts",
+    "roles": "I",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postMarketReferencesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S28"
+    ],
+    "tables": [
+      "market_refs",
+      "vehicles",
+      "valuations"
+    ],
+    "requirements": [
+      "FR08"
+    ],
+    "fields": {
+      "vehicleId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "source": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "trim": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "amount": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "asOf": {
+        "type": "string",
+        "required": true,
+        "format": "date"
+      },
+      "rightsRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/valuations/{id}",
+    "operationId": "getValuationsId",
+    "screen": "UI30",
+    "owner": "S28",
+    "controller": "src/modules/pricing/controllers/getValuationsId.ts",
+    "roles": "I, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getValuationsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S27",
+      "S28"
+    ],
+    "tables": [
+      "valuations",
+      "adjustments",
+      "calculation_traces",
+      "findings",
+      "market_refs"
+    ],
+    "requirements": [
+      "FR09",
+      "NF02"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "base": "string",
+      "adjustments": "array",
+      "proposedCredit": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/cases/{id}/valuations",
+    "operationId": "postCasesIdValuations",
+    "screen": "UI30",
+    "owner": "S28",
+    "controller": "src/modules/pricing/controllers/postCasesIdValuations.ts",
+    "roles": "I",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postCasesIdValuationsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S27",
+      "S28"
+    ],
+    "tables": [
+      "valuations",
+      "adjustments",
+      "calculation_traces",
+      "findings",
+      "market_refs"
+    ],
+    "requirements": [
+      "FR09",
+      "NF02"
+    ],
+    "fields": {
+      "inspectionId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "referenceId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "policyId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/approvals",
+    "operationId": "getApprovals",
+    "screen": "UI31",
+    "owner": "S18",
+    "controller": "src/modules/workflow/controllers/getApprovals.ts",
+    "roles": "I, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getApprovalsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S18"
+    ],
+    "tables": [
+      "approval_tasks",
+      "authority_limits",
+      "approvals"
+    ],
+    "requirements": [
+      "FR10"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].valuationId": "string",
+      "items[].proposedCredit": "string",
+      "items[].expiresAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/valuations/{id}/submit",
+    "operationId": "postValuationsIdSubmit",
+    "screen": "UI31",
+    "owner": "S18",
+    "controller": "src/modules/workflow/controllers/postValuationsIdSubmit.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postValuationsIdSubmitInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S18"
+    ],
+    "tables": [
+      "approval_tasks",
+      "authority_limits",
+      "approvals"
+    ],
+    "requirements": [
+      "FR10"
+    ],
+    "fields": {
+      "caseId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/approvals/{id}",
+    "operationId": "getApprovalsId",
+    "screen": "UI32",
+    "owner": "S18",
+    "controller": "src/modules/workflow/controllers/getApprovalsId.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getApprovalsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S18",
+      "S37"
+    ],
+    "tables": [
+      "approvals",
+      "approval_tasks",
+      "authority_limits",
+      "valuations",
+      "audit_events"
+    ],
+    "requirements": [
+      "FR10",
+      "FR15"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "valuationId": "string",
+      "proposedCredit": "string",
+      "ceiling": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/approvals/{id}/decisions",
+    "operationId": "postApprovalsIdDecisions",
+    "screen": "UI32",
+    "owner": "S18",
+    "controller": "src/modules/workflow/controllers/postApprovalsIdDecisions.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postApprovalsIdDecisionsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S18",
+      "S37"
+    ],
+    "tables": [
+      "approvals",
+      "approval_tasks",
+      "authority_limits",
+      "valuations",
+      "audit_events"
+    ],
+    "requirements": [
+      "FR10",
+      "FR15"
+    ],
+    "fields": {
+      "decision": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "approve",
+          "reject",
+          "return"
+        ]
+      },
+      "approvedCredit": {
+        "type": "string",
+        "required": false,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/valuations/{id}/decisions",
+    "operationId": "postValuationsIdDecisions",
+    "screen": "UI32",
+    "owner": "S18",
+    "controller": "src/modules/workflow/controllers/postValuationsIdDecisions.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postValuationsIdDecisionsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S18",
+      "S37"
+    ],
+    "tables": [
+      "approvals",
+      "approval_tasks",
+      "authority_limits",
+      "valuations",
+      "audit_events"
+    ],
+    "requirements": [
+      "FR10",
+      "FR15"
+    ],
+    "fields": {
+      "decision": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "approve",
+          "reject",
+          "return"
+        ]
+      },
+      "approvedCredit": {
+        "type": "string",
+        "required": false,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/stock",
+    "operationId": "getStock",
+    "screen": "UI33",
+    "owner": "S24",
+    "controller": "src/modules/trade/controllers/getStock.ts",
+    "roles": "S, M, V",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getStockViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S24"
+    ],
+    "tables": [
+      "stock",
+      "vehicles"
+    ],
+    "requirements": [
+      "FR11"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].stockCode": "string",
+      "items[].model": "string",
+      "items[].price": "string",
+      "items[].available": "boolean",
+      "items[].verifiedAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reservations/{id}",
+    "operationId": "getReservationsId",
+    "screen": "UI34",
+    "owner": "S24",
+    "controller": "src/modules/trade/controllers/getReservationsId.ts",
+    "roles": "S, V",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getReservationsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S24"
+    ],
+    "tables": [
+      "reservations",
+      "stock",
+      "cases"
+    ],
+    "requirements": [
+      "FR11"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "stockId": "string",
+      "caseId": "string",
+      "expiresAt": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reservations",
+    "operationId": "postReservations",
+    "screen": "UI34",
+    "owner": "S24",
+    "controller": "src/modules/trade/controllers/postReservations.ts",
+    "roles": "V",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postReservationsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S24"
+    ],
+    "tables": [
+      "reservations",
+      "stock",
+      "cases"
+    ],
+    "requirements": [
+      "FR11"
+    ],
+    "fields": {
+      "stockId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "caseId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases/{id}/shortlist",
+    "operationId": "getCasesIdShortlist",
+    "screen": "UI35",
+    "owner": "S24",
+    "controller": "src/modules/trade/controllers/getCasesIdShortlist.ts",
+    "roles": "S, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesIdShortlistViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S24",
+      "S28",
+      "S29"
+    ],
+    "tables": [
+      "stock",
+      "vehicles",
+      "campaigns",
+      "valuations"
+    ],
+    "requirements": [
+      "FR11"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].stockId": "string",
+      "items[].model": "string",
+      "items[].price": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases/{id}/comparison",
+    "operationId": "getCasesIdComparison",
+    "screen": "UI36",
+    "owner": "S29",
+    "controller": "src/modules/pricing/controllers/getCasesIdComparison.ts",
+    "roles": "S, F",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesIdComparisonViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S27",
+      "S29"
+    ],
+    "tables": [
+      "stock",
+      "offers",
+      "valuations"
+    ],
+    "requirements": [
+      "FR11",
+      "FR12"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].stockId": "string",
+      "items[].price": "string",
+      "items[].credit": "string",
+      "items[].incentives": "string",
+      "items[].difference": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases/{id}/finance-review",
+    "operationId": "getCasesIdFinanceReview",
+    "screen": "UI37",
+    "owner": "S29",
+    "controller": "src/modules/pricing/controllers/getCasesIdFinanceReview.ts",
+    "roles": "S, F",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesIdFinanceReviewView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S29"
+    ],
+    "tables": [
+      "finance_reviews",
+      "approvals",
+      "offers"
+    ],
+    "requirements": [
+      "FR12"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "settlement": "string",
+      "shortfall": "string",
+      "outcome": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/cases/{id}/finance-reviews",
+    "operationId": "postCasesIdFinanceReviews",
+    "screen": "UI37",
+    "owner": "S29",
+    "controller": "src/modules/pricing/controllers/postCasesIdFinanceReviews.ts",
+    "roles": "F",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postCasesIdFinanceReviewsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S29"
+    ],
+    "tables": [
+      "finance_reviews",
+      "approvals",
+      "offers"
+    ],
+    "requirements": [
+      "FR12"
+    ],
+    "fields": {
+      "settlementRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "verifiedAmount": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "outcome": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "verified",
+          "hold",
+          "rejected"
+        ]
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/offers/{id}/schedule",
+    "operationId": "getOffersIdSchedule",
+    "screen": "UI38",
+    "owner": "S29",
+    "controller": "src/modules/pricing/controllers/getOffersIdSchedule.ts",
+    "roles": "S, F",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getOffersIdScheduleView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S27",
+      "S29"
+    ],
+    "tables": [
+      "finance_plans",
+      "installments",
+      "offers",
+      "calculation_traces"
+    ],
+    "requirements": [
+      "FR13"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "principal": "string",
+      "charges": "string",
+      "installments": "array"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/offers/{id}/schedules",
+    "operationId": "postOffersIdSchedules",
+    "screen": "UI38",
+    "owner": "S29",
+    "controller": "src/modules/pricing/controllers/postOffersIdSchedules.ts",
+    "roles": "F",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postOffersIdSchedulesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S27",
+      "S29"
+    ],
+    "tables": [
+      "finance_plans",
+      "installments",
+      "offers",
+      "calculation_traces"
+    ],
+    "requirements": [
+      "FR13"
+    ],
+    "fields": {
+      "deposit": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "charges": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "months": {
+        "type": "integer",
+        "required": true,
+        "minimum": 1
+      },
+      "termsRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/offers/{id}",
+    "operationId": "getOffersId",
+    "screen": "UI39",
+    "owner": "S29",
+    "controller": "src/modules/pricing/controllers/getOffersId.ts",
+    "roles": "S, M, F",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getOffersIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S29",
+      "S31"
+    ],
+    "tables": [
+      "offers",
+      "postings",
+      "artifacts",
+      "reservations"
+    ],
+    "requirements": [
+      "FR14",
+      "FR15"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "price": "string",
+      "bonus": "string",
+      "discount": "string",
+      "credit": "string",
+      "settlement": "string",
+      "fees": "string",
+      "balance": "string",
+      "expiresAt": "string",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/offers",
+    "operationId": "postOffers",
+    "screen": "UI39",
+    "owner": "S29",
+    "controller": "src/modules/pricing/controllers/postOffers.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postOffersInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S29",
+      "S31"
+    ],
+    "tables": [
+      "offers",
+      "postings",
+      "artifacts",
+      "reservations"
+    ],
+    "requirements": [
+      "FR14",
+      "FR15"
+    ],
+    "fields": {
+      "caseId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "approvalId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "stockId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "reservationId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "financeReviewId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "termsRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "fees": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "expiresAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/offers/{id}/responses",
+    "operationId": "getOffersIdResponses",
+    "screen": "UI40",
+    "owner": "S32",
+    "controller": "src/modules/trade/controllers/getOffersIdResponses.ts",
+    "roles": "S, M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getOffersIdResponsesViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S31",
+      "S32"
+    ],
+    "tables": [
+      "handoffs",
+      "responses",
+      "offers",
+      "case_events"
+    ],
+    "requirements": [
+      "FR16"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].outcome": "string",
+      "items[].eventAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/offers/{id}/responses",
+    "operationId": "postOffersIdResponses",
+    "screen": "UI40",
+    "owner": "S32",
+    "controller": "src/modules/trade/controllers/postOffersIdResponses.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postOffersIdResponsesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S31",
+      "S32"
+    ],
+    "tables": [
+      "handoffs",
+      "responses",
+      "offers",
+      "case_events"
+    ],
+    "requirements": [
+      "FR16"
+    ],
+    "fields": {
+      "handoffId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "outcome": {
+        "type": "string",
+        "required": true,
+        "enum": [
+          "accepted",
+          "declined",
+          "cancelled"
+        ]
+      },
+      "eventAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      },
+      "reason": {
+        "type": "string",
+        "required": false,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases/{id}/delivery",
+    "operationId": "getCasesIdDelivery",
+    "screen": "UI41",
+    "owner": "S32",
+    "controller": "src/modules/trade/controllers/getCasesIdDelivery.ts",
+    "roles": "M, V, O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesIdDeliveryView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S32",
+      "S24",
+      "S30"
+    ],
+    "tables": [
+      "deliveries",
+      "responses",
+      "files",
+      "reservations"
+    ],
+    "requirements": [
+      "FR17"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "deliveryId": "string",
+      "deliveredAt": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/cases/{id}/finalize",
+    "operationId": "postCasesIdFinalize",
+    "screen": "UI41",
+    "owner": "S32",
+    "controller": "src/modules/trade/controllers/postCasesIdFinalize.ts",
+    "roles": "O",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postCasesIdFinalizeInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S32",
+      "S24",
+      "S30"
+    ],
+    "tables": [
+      "deliveries",
+      "responses",
+      "files",
+      "reservations"
+    ],
+    "requirements": [
+      "FR17"
+    ],
+    "fields": {
+      "responseId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "transferRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "clearanceRef": {
+        "type": "string",
+        "required": false,
+        "minLength": 1
+      },
+      "proofId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "deliveredAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/deliveries/{id}/resale",
+    "operationId": "getDeliveriesIdResale",
+    "screen": "UI42",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/getDeliveriesIdResale.ts",
+    "roles": "M, F, O",
+    "stage": "Optional",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getDeliveriesIdResaleView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S40"
+    ],
+    "tables": [
+      "resales",
+      "deliveries"
+    ],
+    "requirements": [
+      "FR22"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "proceeds": "string",
+      "margin": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/deliveries/{id}/resales",
+    "operationId": "postDeliveriesIdResales",
+    "screen": "UI42",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/postDeliveriesIdResales.ts",
+    "roles": "M",
+    "stage": "Optional",
+    "gate": "REVIEW",
+    "input": "postDeliveriesIdResalesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S40"
+    ],
+    "tables": [
+      "resales",
+      "deliveries"
+    ],
+    "requirements": [
+      "FR22"
+    ],
+    "fields": {
+      "proceeds": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "repairs": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "holding": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      },
+      "selling": {
+        "type": "string",
+        "required": true,
+        "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{2}$",
+        "description": "QAR decimal with two places"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/cases/{id}/timeline",
+    "operationId": "getCasesIdTimeline",
+    "screen": "UI43",
+    "owner": "S17",
+    "controller": "src/modules/workflow/controllers/getCasesIdTimeline.ts",
+    "roles": "S, I, M, F, O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getCasesIdTimelineViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S17",
+      "S23"
+    ],
+    "tables": [
+      "sagas",
+      "saga_steps",
+      "case_events"
+    ],
+    "requirements": [
+      "FR15",
+      "FR16"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].step": "string",
+      "items[].status": "string",
+      "items[].occurredAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/workflows/{id}",
+    "operationId": "getWorkflowsId",
+    "screen": "UI44",
+    "owner": "S17",
+    "controller": "src/modules/workflow/controllers/getWorkflowsId.ts",
+    "roles": "M, O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getWorkflowsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S17",
+      "S39"
+    ],
+    "tables": [
+      "sagas",
+      "saga_steps",
+      "reservations",
+      "document_events"
+    ],
+    "requirements": [
+      "NF07"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "step": "string",
+      "ownerId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/workflows/{id}/recovery",
+    "operationId": "postWorkflowsIdRecovery",
+    "screen": "UI44",
+    "owner": "S17",
+    "controller": "src/modules/workflow/controllers/postWorkflowsIdRecovery.ts",
+    "roles": "O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postWorkflowsIdRecoveryInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S17",
+      "S39"
+    ],
+    "tables": [
+      "sagas",
+      "saga_steps",
+      "reservations",
+      "document_events"
+    ],
+    "requirements": [
+      "NF07"
+    ],
+    "fields": {
+      "step": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/offers/{id}/artifacts",
+    "operationId": "getOffersIdArtifacts",
+    "screen": "UI45",
+    "owner": "S31",
+    "controller": "src/modules/documents/controllers/getOffersIdArtifacts.ts",
+    "roles": "S, M, F, O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getOffersIdArtifactsViewPage",
+    "status": "200",
+    "parameters": [
+      "id",
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S20",
+      "S30",
+      "S31"
+    ],
+    "tables": [
+      "files",
+      "postings",
+      "artifacts",
+      "document_events"
+    ],
+    "requirements": [
+      "FR14"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].fileId": "string",
+      "items[].locale": "string",
+      "items[].digest": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/files",
+    "operationId": "postFiles",
+    "screen": "UI45",
+    "owner": "S30",
+    "controller": "src/modules/documents/controllers/postFiles.ts",
+    "roles": "S, O, I",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postFilesInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S20",
+      "S30",
+      "S31"
+    ],
+    "tables": [
+      "files",
+      "postings",
+      "artifacts",
+      "document_events"
+    ],
+    "requirements": [
+      "FR14"
+    ],
+    "fields": {
+      "purpose": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "file": {
+        "type": "string",
+        "required": true,
+        "format": "binary"
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/files/{id}/content",
+    "operationId": "getFilesIdContent",
+    "screen": "UI45",
+    "owner": "S30",
+    "controller": "src/modules/documents/controllers/getFilesIdContent.ts",
+    "roles": "Scoped owner",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getFilesIdContentView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S20",
+      "S30",
+      "S31"
+    ],
+    "tables": [
+      "files",
+      "postings",
+      "artifacts",
+      "document_events"
+    ],
+    "requirements": [
+      "FR14"
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/postings/{id}",
+    "operationId": "getPostingsId",
+    "screen": "UI46",
+    "owner": "S20",
+    "controller": "src/modules/workflow/controllers/getPostingsId.ts",
+    "roles": "S, O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getPostingsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S20",
+      "S31"
+    ],
+    "tables": [
+      "postings",
+      "artifacts",
+      "handoffs",
+      "document_events"
+    ],
+    "requirements": [
+      "FR14",
+      "FR15"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "documentNo": "string",
+      "offerId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/offers/{id}/handoff",
+    "operationId": "postOffersIdHandoff",
+    "screen": "UI46",
+    "owner": "S31",
+    "controller": "src/modules/documents/controllers/postOffersIdHandoff.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postOffersIdHandoffInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S20",
+      "S31"
+    ],
+    "tables": [
+      "postings",
+      "artifacts",
+      "handoffs",
+      "document_events"
+    ],
+    "requirements": [
+      "FR14",
+      "FR15"
+    ],
+    "fields": {
+      "postingId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "channel": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "confirmed": {
+        "type": "boolean",
+        "required": true
+      },
+      "simulated": {
+        "type": "boolean",
+        "required": true
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/offers/{id}/postings",
+    "operationId": "postOffersIdPostings",
+    "screen": "UI46",
+    "owner": "S20",
+    "controller": "src/modules/workflow/controllers/postOffersIdPostings.ts",
+    "roles": "S",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postOffersIdPostingsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S20",
+      "S31"
+    ],
+    "tables": [
+      "postings",
+      "artifacts",
+      "handoffs",
+      "document_events"
+    ],
+    "requirements": [
+      "FR14",
+      "FR15"
+    ],
+    "fields": {
+      "pairDigest": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/notifications",
+    "operationId": "getNotifications",
+    "screen": "UI47",
+    "owner": "S33",
+    "controller": "src/modules/communications/controllers/getNotifications.ts",
+    "roles": "Self",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getNotificationsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S33",
+      "S34"
+    ],
+    "tables": [
+      "notifications",
+      "mail_attempts",
+      "customer_messages",
+      "message_attempts"
+    ],
+    "requirements": [
+      "NF08"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].subject": "string",
+      "items[].read": "boolean",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/notifications/{id}/read",
+    "operationId": "postNotificationsIdRead",
+    "screen": "UI47",
+    "owner": "S33",
+    "controller": "src/modules/communications/controllers/postNotificationsIdRead.ts",
+    "roles": "Self",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postNotificationsIdReadInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S33",
+      "S34"
+    ],
+    "tables": [
+      "notifications",
+      "mail_attempts",
+      "customer_messages",
+      "message_attempts"
+    ],
+    "requirements": [
+      "NF08"
+    ],
+    "fields": {
+      "read": {
+        "type": "boolean",
+        "required": true
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/alerts",
+    "operationId": "getAlerts",
+    "screen": "UI48",
+    "owner": "S35",
+    "controller": "src/modules/communications/controllers/getAlerts.ts",
+    "roles": "M, O, X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getAlertsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S35",
+      "S43"
+    ],
+    "tables": [
+      "alerts",
+      "alert_events"
+    ],
+    "requirements": [
+      "NF03",
+      "NF08"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].severity": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/alerts/{id}/acknowledgements",
+    "operationId": "postAlertsIdAcknowledgements",
+    "screen": "UI48",
+    "owner": "S35",
+    "controller": "src/modules/communications/controllers/postAlertsIdAcknowledgements.ts",
+    "roles": "M, O, X",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postAlertsIdAcknowledgementsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S35",
+      "S43"
+    ],
+    "tables": [
+      "alerts",
+      "alert_events"
+    ],
+    "requirements": [
+      "NF03",
+      "NF08"
+    ],
+    "fields": {
+      "note": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reports/performance",
+    "operationId": "getReportsPerformance",
+    "screen": "UI49",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/getReportsPerformance.ts",
+    "roles": "M, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getReportsPerformanceView",
+    "status": "200",
+    "parameters": [
+      "from",
+      "through",
+      "campaignId",
+      "ownerId"
+    ],
+    "services": [
+      "S40"
+    ],
+    "tables": [
+      "report_exports",
+      "report_cutoffs",
+      "cases",
+      "deliveries"
+    ],
+    "requirements": [
+      "FR21",
+      "NF02"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "eligible": "integer",
+      "offers": "integer",
+      "deliveries": "integer",
+      "cutoff": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reports/exports",
+    "operationId": "postReportsExports",
+    "screen": "UI49",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/postReportsExports.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postReportsExportsInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S40"
+    ],
+    "tables": [
+      "report_exports",
+      "report_cutoffs",
+      "cases",
+      "deliveries"
+    ],
+    "requirements": [
+      "FR21",
+      "NF02"
+    ],
+    "fields": {
+      "report": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "branchId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "from": {
+        "type": "string",
+        "required": true,
+        "format": "date"
+      },
+      "through": {
+        "type": "string",
+        "required": true,
+        "format": "date"
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/reports/exports",
+    "operationId": "getReportsExports",
+    "screen": "UI50",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/getReportsExports.ts",
+    "roles": "M, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getReportsExportsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q",
+      "from",
+      "through",
+      "campaignId",
+      "ownerId"
+    ],
+    "services": [
+      "S40",
+      "S30"
+    ],
+    "tables": [
+      "report_exports",
+      "report_cutoffs",
+      "files"
+    ],
+    "requirements": [
+      "FR21"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].status": "string",
+      "items[].fileId": "string",
+      "items[].expiresAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/reports/exports/{id}/download-grants",
+    "operationId": "postReportsExportsIdDownloadGrants",
+    "screen": "UI50",
+    "owner": "S40",
+    "controller": "src/modules/reporting/controllers/postReportsExportsIdDownloadGrants.ts",
+    "roles": "M",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postReportsExportsIdDownloadGrantsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S40",
+      "S30"
+    ],
+    "tables": [
+      "report_exports",
+      "report_cutoffs",
+      "files"
+    ],
+    "requirements": [
+      "FR21"
+    ],
+    "fields": {
+      "cutoffRef": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/audit-events",
+    "operationId": "getAuditEvents",
+    "screen": "UI51",
+    "owner": "S37",
+    "controller": "src/modules/governance/controllers/getAuditEvents.ts",
+    "roles": "M, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getAuditEventsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S37",
+      "S01"
+    ],
+    "tables": [
+      "audit_events",
+      "identity_events",
+      "request_keys"
+    ],
+    "requirements": [
+      "FR18",
+      "NF08"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].action": "string",
+      "items[].actorRef": "string",
+      "items[].occurredAt": "string",
+      "items[].correlationId": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/retention/holds",
+    "operationId": "getRetentionHolds",
+    "screen": "UI52",
+    "owner": "S36",
+    "controller": "src/modules/governance/controllers/getRetentionHolds.ts",
+    "roles": "U, D",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getRetentionHoldsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S36",
+      "S37"
+    ],
+    "tables": [
+      "consents",
+      "retention_holds",
+      "disposal_events",
+      "channel_preferences"
+    ],
+    "requirements": [
+      "FR19"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].subjectRef": "string",
+      "items[].purpose": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/retention/holds",
+    "operationId": "postRetentionHolds",
+    "screen": "UI52",
+    "owner": "S36",
+    "controller": "src/modules/governance/controllers/postRetentionHolds.ts",
+    "roles": "D",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postRetentionHoldsInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S36",
+      "S37"
+    ],
+    "tables": [
+      "consents",
+      "retention_holds",
+      "disposal_events",
+      "channel_preferences"
+    ],
+    "requirements": [
+      "FR19"
+    ],
+    "fields": {
+      "customerId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "purpose": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "reason": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/policies",
+    "operationId": "getPolicies",
+    "screen": "UI53",
+    "owner": "S41",
+    "controller": "src/modules/governance/controllers/getPolicies.ts",
+    "roles": "M, A, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getPoliciesViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S41",
+      "S09",
+      "S38"
+    ],
+    "tables": [
+      "policies",
+      "plans",
+      "entitlements"
+    ],
+    "requirements": [
+      "FR01",
+      "FR10"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].family": "string",
+      "items[].version": "integer",
+      "items[].effectiveAt": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/policies/{id}/publish",
+    "operationId": "postPoliciesIdPublish",
+    "screen": "UI53",
+    "owner": "S41",
+    "controller": "src/modules/governance/controllers/postPoliciesIdPublish.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "BLOCK",
+    "input": "postPoliciesIdPublishInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S41",
+      "S09",
+      "S38"
+    ],
+    "tables": [
+      "policies",
+      "plans",
+      "entitlements"
+    ],
+    "requirements": [
+      "FR01",
+      "FR10"
+    ],
+    "fields": {
+      "reviewId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "effectiveAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/templates",
+    "operationId": "getTemplates",
+    "screen": "UI54",
+    "owner": "S41",
+    "controller": "src/modules/governance/controllers/getTemplates.ts",
+    "roles": "H, F, A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getTemplatesViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S41",
+      "S33"
+    ],
+    "tables": [
+      "message_templates",
+      "policies"
+    ],
+    "requirements": [
+      "FR14",
+      "NF06"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].purpose": "string",
+      "items[].locale": "string",
+      "items[].version": "integer",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/templates",
+    "operationId": "postTemplates",
+    "screen": "UI54",
+    "owner": "S41",
+    "controller": "src/modules/governance/controllers/postTemplates.ts",
+    "roles": "A",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postTemplatesInput",
+    "output": "Receipt",
+    "status": "201",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S41",
+      "S33"
+    ],
+    "tables": [
+      "message_templates",
+      "policies"
+    ],
+    "requirements": [
+      "FR14",
+      "NF06"
+    ],
+    "fields": {
+      "purpose": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "language": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "body": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "effectiveAt": {
+        "type": "string",
+        "required": true,
+        "format": "date-time"
+      }
+    },
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "state": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/imports",
+    "operationId": "getImports",
+    "screen": "UI55",
+    "owner": "S42",
+    "controller": "src/modules/integration/controllers/getImports.ts",
+    "roles": "O, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getImportsViewPage",
+    "status": "200",
+    "parameters": [
+      "cursor",
+      "limit",
+      "q"
+    ],
+    "services": [
+      "S42"
+    ],
+    "tables": [
+      "import_batches",
+      "import_rows",
+      "source_revisions"
+    ],
+    "requirements": [
+      "FR20"
+    ],
+    "returns": {
+      "items": "array",
+      "items[].id": "string",
+      "items[].revision": "integer",
+      "items[].source": "string",
+      "items[].status": "string",
+      "nextCursor": "string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/imports",
+    "operationId": "postImports",
+    "screen": "UI55",
+    "owner": "S42",
+    "controller": "src/modules/integration/controllers/postImports.ts",
+    "roles": "O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postImportsInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "services": [
+      "S42"
+    ],
+    "tables": [
+      "import_batches",
+      "import_rows",
+      "source_revisions"
+    ],
+    "requirements": [
+      "FR20"
+    ],
+    "fields": {
+      "fileId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      },
+      "source": {
+        "type": "string",
+        "required": true,
+        "minLength": 1
+      },
+      "mappingVersion": {
+        "type": "integer",
+        "required": true,
+        "minimum": 0
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/imports/{id}",
+    "operationId": "getImportsId",
+    "screen": "UI56",
+    "owner": "S42",
+    "controller": "src/modules/integration/controllers/getImportsId.ts",
+    "roles": "O, U",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "",
+    "output": "getImportsIdView",
+    "status": "200",
+    "parameters": [
+      "id"
+    ],
+    "services": [
+      "S42",
+      "S44"
+    ],
+    "tables": [
+      "import_batches",
+      "import_rows",
+      "source_revisions",
+      "job_runs",
+      "recovery_checks"
+    ],
+    "requirements": [
+      "FR20",
+      "NF04"
+    ],
+    "returns": {
+      "id": "string",
+      "revision": "integer",
+      "input": "integer",
+      "accepted": "integer",
+      "rejected": "integer",
+      "duplicate": "integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/imports/{id}/apply",
+    "operationId": "postImportsIdApply",
+    "screen": "UI56",
+    "owner": "S42",
+    "controller": "src/modules/integration/controllers/postImportsIdApply.ts",
+    "roles": "O",
+    "stage": "Pilot",
+    "gate": "REVIEW",
+    "input": "postImportsIdApplyInput",
+    "output": "Job",
+    "status": "202",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key",
+      "If-Match"
+    ],
+    "services": [
+      "S42",
+      "S44"
+    ],
+    "tables": [
+      "import_batches",
+      "import_rows",
+      "source_revisions",
+      "job_runs",
+      "recovery_checks"
+    ],
+    "requirements": [
+      "FR20",
+      "NF04"
+    ],
+    "fields": {
+      "reviewId": {
+        "type": "string",
+        "required": true,
+        "format": "uuid"
+      }
+    },
+    "returns": {
+      "jobId": "string",
+      "status": "string"
+    }
+  },
+  {
+    "screen": "UI53",
+    "roles": "A, X, M, U, O",
+    "method": "GET",
+    "path": "/reviews",
+    "operationId": "listReviews",
+    "parameters": [],
+    "status": "200",
+    "fields": {}
+  },
+  {
+    "screen": "UI53",
+    "roles": "A, X, M, U",
+    "method": "POST",
+    "path": "/reviews/{id}/decisions",
+    "operationId": "decideReview",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "status": "200",
+    "fields": {
+      "decision": {
+        "type": "string",
+        "enum": [
+          "approve",
+          "reject"
+        ],
+        "required": true
+      },
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "required": true
+      }
+    }
+  },
+  {
+    "screen": "UI53",
+    "roles": "A",
+    "method": "POST",
+    "path": "/policies/{id}/versions",
+    "operationId": "requestPolicyVersion",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "status": "200",
+    "fields": {
+      "margin": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 1000000,
+        "required": true
+      },
+      "deductionPerPoint": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000,
+        "required": true
+      },
+      "effectiveAt": {
+        "type": "string",
+        "format": "date-time",
+        "required": true
+      }
+    }
+  },
+  {
+    "screen": "UI11",
+    "roles": "A",
+    "method": "POST",
+    "path": "/users/{id}/disable-requests",
+    "operationId": "disableUserRequest",
+    "parameters": [
+      "id",
+      "X-CSRF-Token",
+      "Idempotency-Key"
+    ],
+    "status": "200",
+    "fields": {
+      "reason": {
+        "type": "string",
+        "minLength": 1,
+        "required": true
+      }
+    }
+  },
+  {
+    "screen": "UI52",
+    "roles": "D, U",
+    "method": "GET",
+    "path": "/customers/{id}/retention",
+    "operationId": "retentionAssessment",
+    "parameters": [
+      "id"
+    ],
+    "status": "200",
+    "fields": {}
+  }
+]

@@ -1,0 +1,149 @@
+{
+  "screen": {
+    "id": "UI34",
+    "path": "/stock-reservation",
+    "component": "ReservationFormPage",
+    "file": "src/features/inventory/ReservationFormPage.tsx",
+    "components": [
+      "HoldTimer",
+      "ReservationDialog"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getReservationsId",
+      "postReservations"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Read",
+      "I": "—",
+      "H": "—",
+      "M": "—",
+      "F": "—",
+      "V": "Act",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Use the stock version and case ID. Render absolute expiry beside the countdown. On conflict retain the case and invalidate stock rows."
+  },
+  "designExamples": {
+    "Stock reference": "SK-026",
+    "Case": "TR-1042",
+    "Verified price": "QAR 110,500",
+    "Hold until": "15:30 AST"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/reservations/{id}",
+      "operationId": "getReservationsId",
+      "screen": "UI34",
+      "owner": "S24",
+      "controller": "src/modules/trade/controllers/getReservationsId.ts",
+      "roles": "S, V",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getReservationsIdView",
+      "status": "200",
+      "parameters": [
+        "id"
+      ],
+      "services": [
+        "S24"
+      ],
+      "tables": [
+        "reservations",
+        "stock",
+        "cases"
+      ],
+      "requirements": [
+        "FR11"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/reservations",
+      "operationId": "postReservations",
+      "screen": "UI34",
+      "owner": "S24",
+      "controller": "src/modules/trade/controllers/postReservations.ts",
+      "roles": "V",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postReservationsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S24"
+      ],
+      "tables": [
+        "reservations",
+        "stock",
+        "cases"
+      ],
+      "requirements": [
+        "FR11"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

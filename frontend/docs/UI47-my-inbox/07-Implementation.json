@@ -1,0 +1,156 @@
+{
+  "screen": {
+    "id": "UI47",
+    "path": "/my-inbox",
+    "component": "PersonalInboxPage",
+    "file": "src/features/notifications/PersonalInboxPage.tsx",
+    "components": [
+      "NotificationList",
+      "TaskLink"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getNotifications",
+      "postNotificationsIdRead"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Self",
+      "I": "Self",
+      "H": "Self",
+      "M": "Self",
+      "F": "Self",
+      "V": "Self",
+      "O": "Self",
+      "A": "Self",
+      "U": "Self",
+      "D": "Self",
+      "B": "Self",
+      "L": "Self",
+      "X": "Self"
+    },
+    "note": "Mark a message read separately from completing its task. Recheck target access. Refresh the header count on success."
+  },
+  "designExamples": {
+    "Price review": "Assigned",
+    "Inspection": "Returned",
+    "Stock hold": "Expiring",
+    "Offer pair": "Ready"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/notifications",
+      "operationId": "getNotifications",
+      "screen": "UI47",
+      "owner": "S33",
+      "controller": "src/modules/communications/controllers/getNotifications.ts",
+      "roles": "Self",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getNotificationsViewPage",
+      "status": "200",
+      "parameters": [
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S33",
+        "S34"
+      ],
+      "tables": [
+        "notifications",
+        "mail_attempts",
+        "customer_messages",
+        "message_attempts"
+      ],
+      "requirements": [
+        "NF08"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/{id}/read",
+      "operationId": "postNotificationsIdRead",
+      "screen": "UI47",
+      "owner": "S33",
+      "controller": "src/modules/communications/controllers/postNotificationsIdRead.ts",
+      "roles": "Self",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postNotificationsIdReadInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S33",
+        "S34"
+      ],
+      "tables": [
+        "notifications",
+        "mail_attempts",
+        "customer_messages",
+        "message_attempts"
+      ],
+      "requirements": [
+        "NF08"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

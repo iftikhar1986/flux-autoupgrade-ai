@@ -1,0 +1,36 @@
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../../design/controller.tsx";
+@source "../../design/screens/UI01.tsx";
+[hidden] {
+  display: none !important;
+}
+body:has(.connected){margin:0;background:#f3f6fa}
+.connected{font:14px/1.55 system-ui;color:#18344a}
+.connected *{box-sizing:border-box}
+.connected header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#0067ad;color:white;padding:14px 4%}
+.connected .workspace{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1300px;margin:auto}
+.connected nav{height:calc(100dvh - 60px);overflow:auto;background:white;padding:12px 0;position:sticky;top:0}
+.connected nav a{display:block;color:inherit;text-decoration:none;padding:9px 16px}
+.connected nav a:hover,.connected nav a[aria-current]{background:#deeffd;color:#005694}
+.connected section{margin:28px;padding:24px;background:white;min-width:0;align-self:start;border:1px solid #dfe5ec}
+.connected h1{margin:0 0 16px;font-size:24px}
+.connected details{padding:12px 0;border-bottom:1px solid #dde5ed;margin-bottom:12px}
+.connected summary,.connected button{cursor:pointer}
+.connected button{border:0;border-radius:4px}
+.connected button:disabled{opacity:.6}
+.connected form{margin-top:14px}
+@media(min-width:801px){.connected select[aria-label=Screen]{display:none}}
+@media(max-width:800px){.connected nav{display:none}.connected .workspace{display:block}.connected section{margin:10px;padding:16px}}
+.fluxLive{padding:14px 22px;min-width:0;font:14px/1.5 system-ui;color:#18344a}
+.fluxLive .tools{display:flex;gap:12px;flex-wrap:wrap;height:auto;padding:6px 0;margin-bottom:12px}
+.fluxLive details{padding:8px 0}
+.fluxLive summary,.fluxLive button{cursor:pointer}
+.fluxLive form{max-width:720px;margin:10px 0}
+.fluxLive label{display:block}
+.fluxLive pre{max-height:360px;overflow:auto}
+.fluxLive button:disabled{opacity:.6}
+.fluxLive table{width:max-content;min-width:100%}
+.fluxLive td,.fluxLive th{padding:6px;max-width:340px;overflow-wrap:anywhere;white-space:normal}
+.fluxLive select,.fluxLive input{box-sizing:border-box}
+#card .fluxLive{padding:0}

@@ -1,0 +1,189 @@
+{
+  "screen": {
+    "id": "UI45",
+    "path": "/document-centre",
+    "component": "DocumentCenterPage",
+    "file": "src/features/documents/DocumentCenterPage.tsx",
+    "components": [
+      "ArtifactList",
+      "SecurePreview"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getOffersIdArtifacts",
+      "postFiles",
+      "getFilesIdContent"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "Act",
+      "I": "—",
+      "H": "—",
+      "M": "Read",
+      "F": "Read",
+      "V": "—",
+      "O": "Act",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Group artifacts by posting and revision. Download through authorized file content only. Clear blobs on scope change and refuse stale issue links."
+  },
+  "designExamples": {
+    "Offer 03 · English": "Ready",
+    "Offer 03 · Arabic": "Ready",
+    "Inspection": "Signed",
+    "Offer 02": "Superseded"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/offers/{id}/artifacts",
+      "operationId": "getOffersIdArtifacts",
+      "screen": "UI45",
+      "owner": "S31",
+      "controller": "src/modules/documents/controllers/getOffersIdArtifacts.ts",
+      "roles": "S, M, F, O",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getOffersIdArtifactsViewPage",
+      "status": "200",
+      "parameters": [
+        "id",
+        "cursor",
+        "limit",
+        "q"
+      ],
+      "services": [
+        "S20",
+        "S30",
+        "S31"
+      ],
+      "tables": [
+        "files",
+        "postings",
+        "artifacts",
+        "document_events"
+      ],
+      "requirements": [
+        "FR14"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/files",
+      "operationId": "postFiles",
+      "screen": "UI45",
+      "owner": "S30",
+      "controller": "src/modules/documents/controllers/postFiles.ts",
+      "roles": "S, O, I",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postFilesInput",
+      "output": "Job",
+      "status": "202",
+      "parameters": [
+        "X-CSRF-Token",
+        "Idempotency-Key"
+      ],
+      "services": [
+        "S20",
+        "S30",
+        "S31"
+      ],
+      "tables": [
+        "files",
+        "postings",
+        "artifacts",
+        "document_events"
+      ],
+      "requirements": [
+        "FR14"
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/files/{id}/content",
+      "operationId": "getFilesIdContent",
+      "screen": "UI45",
+      "owner": "S30",
+      "controller": "src/modules/documents/controllers/getFilesIdContent.ts",
+      "roles": "Scoped owner",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getFilesIdContentView",
+      "status": "200",
+      "parameters": [
+        "id"
+      ],
+      "services": [
+        "S20",
+        "S30",
+        "S31"
+      ],
+      "tables": [
+        "files",
+        "postings",
+        "artifacts",
+        "document_events"
+      ],
+      "requirements": [
+        "FR14"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}

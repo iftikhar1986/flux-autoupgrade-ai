@@ -1,0 +1,194 @@
+{
+  "screen": {
+    "id": "UI32",
+    "path": "/credit-decision",
+    "component": "CreditDecisionPage",
+    "file": "src/features/approvals/CreditDecisionPage.tsx",
+    "components": [
+      "OverrideForm",
+      "DecisionDialog"
+    ],
+    "stage": "Pilot",
+    "operations": [
+      "getApprovalsId",
+      "postApprovalsIdDecisions",
+      "postValuationsIdDecisions"
+    ],
+    "blocked": [],
+    "access": {
+      "S": "—",
+      "I": "—",
+      "H": "—",
+      "M": "Act",
+      "F": "—",
+      "V": "—",
+      "O": "—",
+      "A": "—",
+      "U": "—",
+      "D": "—",
+      "B": "—",
+      "L": "—",
+      "X": "—"
+    },
+    "note": "Use one canonical task for both decision routes. Exclude approvedCredit on return or rejection. Prevent dual submission through alternate routes."
+  },
+  "designExamples": {
+    "Suggested credit": "59,790",
+    "Proposed change": "+10",
+    "Reason": "Round to nearest 100",
+    "Approved credit": "59,800"
+  },
+  "controllers": [
+    {
+      "method": "GET",
+      "path": "/approvals/{id}",
+      "operationId": "getApprovalsId",
+      "screen": "UI32",
+      "owner": "S18",
+      "controller": "src/modules/workflow/controllers/getApprovalsId.ts",
+      "roles": "M",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "",
+      "output": "getApprovalsIdView",
+      "status": "200",
+      "parameters": [
+        "id"
+      ],
+      "services": [
+        "S18",
+        "S37"
+      ],
+      "tables": [
+        "approvals",
+        "approval_tasks",
+        "authority_limits",
+        "valuations",
+        "audit_events"
+      ],
+      "requirements": [
+        "FR10",
+        "FR15"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/approvals/{id}/decisions",
+      "operationId": "postApprovalsIdDecisions",
+      "screen": "UI32",
+      "owner": "S18",
+      "controller": "src/modules/workflow/controllers/postApprovalsIdDecisions.ts",
+      "roles": "M",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postApprovalsIdDecisionsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S18",
+        "S37"
+      ],
+      "tables": [
+        "approvals",
+        "approval_tasks",
+        "authority_limits",
+        "valuations",
+        "audit_events"
+      ],
+      "requirements": [
+        "FR10",
+        "FR15"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/valuations/{id}/decisions",
+      "operationId": "postValuationsIdDecisions",
+      "screen": "UI32",
+      "owner": "S18",
+      "controller": "src/modules/workflow/controllers/postValuationsIdDecisions.ts",
+      "roles": "M",
+      "stage": "Pilot",
+      "gate": "REVIEW",
+      "input": "postValuationsIdDecisionsInput",
+      "output": "Receipt",
+      "status": "201",
+      "parameters": [
+        "id",
+        "X-CSRF-Token",
+        "Idempotency-Key",
+        "If-Match"
+      ],
+      "services": [
+        "S18",
+        "S37"
+      ],
+      "tables": [
+        "approvals",
+        "approval_tasks",
+        "authority_limits",
+        "valuations",
+        "audit_events"
+      ],
+      "requirements": [
+        "FR10",
+        "FR15"
+      ]
+    }
+  ],
+  "designTokens": {
+    "foreground_background_hex": {
+      "Navigation": [
+        "FFFFFF",
+        "0969B2"
+      ],
+      "Main text": [
+        "201F1E",
+        "FFFFFF"
+      ],
+      "Primary action": [
+        "FFFFFF",
+        "0067B8"
+      ],
+      "Secondary text": [
+        "605E5C",
+        "F5F5F5"
+      ],
+      "Confirmed": [
+        "06594F",
+        "E5F4F1"
+      ],
+      "Needs review": [
+        "744000",
+        "FFF3DB"
+      ],
+      "Blocked": [
+        "902B31",
+        "FCECEE"
+      ],
+      "Focus ring": [
+        "0067B8",
+        "FFFFFF"
+      ]
+    },
+    "spacing_px": [
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "breakpoints_px": [
+      768,
+      1024
+    ],
+    "touch_px": 44
+  }
+}
