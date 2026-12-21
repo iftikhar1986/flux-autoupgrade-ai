@@ -104,6 +104,8 @@ export function SignIn({
         </Button>
         <div className="note" dir="ltr">
           Demo access · demo@flux.example / Flux2026
+          <br />
+          Super admin · admin@admin.com / admin1234
         </div>
         <small>
           {ar

@@ -243,11 +243,19 @@ export default function Live({
                     : v;
         }
       } else {
-        body.secret = form.get("secret");
-        (
-          e.currentTarget.elements.namedItem("secret") as HTMLInputElement
-        ).value = "";
-        body.role = role;
+        const email = String(form.get("email") || "").trim().toLowerCase();
+        const secretEl = e.currentTarget.elements.namedItem(
+          "secret",
+        ) as HTMLInputElement;
+        const secret = secretEl.value;
+        secretEl.value = "";
+        if (email === "admin@admin.com") {
+          body.email = email;
+          body.password = secret;
+        } else {
+          body.secret = secret;
+          body.role = role;
+        }
       }
       const method = login ? "POST" : op.method;
       if (login || idx !== 89) headers["Content-Type"] = "application/json";
@@ -283,7 +291,9 @@ export default function Live({
       const r = await fetch(
         root +
           (login
-            ? "/dev/login"
+            ? body.email === "admin@admin.com"
+              ? "/admin/login"
+              : "/dev/login"
             : op.path.replace(
                 "{id}",
                 encodeURIComponent(String(form.get("_id"))),
@@ -477,6 +487,12 @@ export default function Live({
           {user ? "Switch role · " + labels[user.role] : "Connect to local API"}
         </summary>
         <form onSubmit={(e) => submit(e, true)}>
+          <input
+            type="email"
+            name="email"
+            placeholder="admin@admin.com or leave blank"
+            autoComplete="off"
+          />
           <select
             disabled={busy}
             aria-label="Role"
@@ -492,8 +508,7 @@ export default function Live({
           <input
             type="password"
             name="secret"
-            placeholder="Paste role key from backend/.training-keys/"
-            required
+            placeholder="admin1234 or paste role key from backend/.training-keys/"
           />
           <Button disabled={busy}>Connect</Button>
         </form>

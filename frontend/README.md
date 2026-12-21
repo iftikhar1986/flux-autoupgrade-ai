@@ -1,1 +1,0 @@
-See ../README.md for the connected routes and test commands.

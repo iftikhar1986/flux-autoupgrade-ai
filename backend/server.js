@@ -94,6 +94,33 @@ function app(store, key, credentials) {
     next();
   });
   api.post(
+    "/admin/login",
+    require("express-rate-limit").rateLimit({ windowMs: 60000, limit: 10 }),
+    async (q, r) => {
+      const { email, password } = q.body || {};
+      const adminPassword = process.env.FLUX_ADMIN_PASSWORD || "admin1234";
+      check(
+        typeof email === "string" &&
+          email.trim().toLowerCase() === "admin@admin.com" &&
+          typeof password === "string" &&
+          crypto.timingSafeEqual(
+            Buffer.from(hash(password)),
+            Buffer.from(hash(adminPassword)),
+          ),
+        "Invalid credentials",
+        401,
+      );
+      const token = crypto.randomBytes(32).toString("hex");
+      const session = await store.tx((d) => login(d, "X", token));
+      r.set("Cache-Control", "no-store");
+      if (q.get("X-Flux-Session") === "cookie" || q.get("sec-fetch-site")) {
+        r.cookie(cookieName, token, { ...cookieOptions, maxAge: 3600000 });
+        delete session.token;
+      }
+      r.json(session);
+    },
+  );
+  api.post(
     "/dev/login",
     require("express-rate-limit").rateLimit({ windowMs: 60000, limit: 30 }),
     async (q, r) => {
