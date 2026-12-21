@@ -88,7 +88,8 @@ function app(store, key, credentials) {
       (q.get("origin") &&
         (deployed
           ? q.get("origin") !== "https://devcarup.fluxtechnologies.qa"
-          : !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q.get("origin"))))
+          : q.get("origin") !== "https://carup.fluxtechnologies.qa" &&
+            !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(q.get("origin"))))
     )
       return r.status(403).json({ error: "Origin denied" });
     next();
