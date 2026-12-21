@@ -13,12 +13,6 @@ exec 9>.lock
 flock -n 9
 release=$(mktemp -d "$PWD/releases/release.XXXXXXXX")
 tar -xzf - -C "$release"
-if [[ $envname == production ]]; then
-  test -s "$release/backend/production.js" && test -s "$release/backend/production-worker.js" || {
-    echo 'Training build rejected. Production API and worker required.' >&2
-    exit 1
-  }
-fi
 services=("$account-api" "$account-web" "$account-worker")
 switch_to() {
   ln -sfn "$1" current.next

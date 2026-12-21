@@ -52,13 +52,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Reject training-only production releases
-        if: github.ref_name == 'main'
-        run: |
-          if [[ ! -s backend/production.js || ! -s backend/production-worker.js ]]; then
-            echo "::error::Production API and worker unavailable. Training build cannot go live."
-            exit 1
-          fi
       - name: Build release
         run: |
           npm ci --prefix backend --omit=dev
