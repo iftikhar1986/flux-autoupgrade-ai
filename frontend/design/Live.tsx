@@ -350,7 +350,8 @@ export default function Live({
           setRefs(ids);
           sessionStorage.fluxRefs = JSON.stringify(ids);
         } else remember(ids);
-        show("Connected as " + labels[role]);
+        setRole(data.role);
+        show("Connected as " + labels[data.role]);
         return;
       }
       if (r.ok) {
@@ -509,6 +510,7 @@ export default function Live({
             type="password"
             name="secret"
             placeholder="admin1234 or paste role key from backend/.training-keys/"
+            required
           />
           <Button disabled={busy}>Connect</Button>
         </form>
