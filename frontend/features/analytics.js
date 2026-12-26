@@ -54,7 +54,7 @@ export function reports(ctx) {
     ["Offers issued", issued, "Unique cases"],
     ["Acceptance rate", rate(accepted, issued), accepted + " accepted"],
   );
-  let heads = "Application|Customer|Vehicle|Owner|Stage|Credit|Action";
+  let heads = "Application|Customer|Vehicle|Owner|Stage|Next role|Credit|Action";
   if (ctx.page === 50)
     return ctx.card(
       "Export history",
@@ -106,7 +106,7 @@ export function reports(ctx) {
             .filter((x) => x.stage === 32)
             .map((x) => [
               ctx.id(x),
-              ctx.E(x.owner),
+              ctx.E(x.proposedBy || x.owner),
               ctx.money(ctx.calc(x)),
               ctx.money(x.counter || ctx.calc(x)),
               (x.counter || ctx.calc(x)) > ctx.w.limit

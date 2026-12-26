@@ -65,7 +65,10 @@ export function setup(ctx) {
       return (
         ctx.metric(
           ["Services", "4"],
-          ["Open incidents", x.length],
+          [
+            "Open incidents",
+            ctx.to(48, String(x.length), "link"),
+          ],
           [
             "Worker failures",
             ctx.w.attempts.length && !ctx.w.recovered ? 1 : 0,
@@ -245,6 +248,7 @@ export function setup(ctx) {
         ctx.card(
           "Subscription",
           ctx.row("Branch", ctx.w.branch) +
+            ctx.row("As of", ctx.dateTime()) +
             ctx.row("Remaining units", 200 - ctx.w.usage) +
             '<div class=track><div style="width:' +
             ctx.w.usage / 2 +
@@ -311,7 +315,7 @@ export function setup(ctx) {
             "Branch|Time zone|Brand|Staff|Status|Manage",
             ctx.org().branches.map((b, i) => [
               ctx.E(b.branch),
-              "Asia/Qatar",
+              ctx.E(b.tz || "Asia/Qatar"),
               ctx.E(b.brand),
               b.staff.length,
               b.active ? "Active" : "Inactive",
@@ -340,15 +344,23 @@ export function setup(ctx) {
         ) +
         ctx.card(
           "Add branch",
-          ctx.F("branchAdd", "Branch name") +
+          ctx.fields(
+            ctx.F("branchAdd", "Branch name"),
+            ctx.S("branchTz", "Time zone", ["Asia/Qatar", "Asia/Dubai", "Asia/Riyadh"], "Asia/Qatar"),
+            ctx.S("branchBrand", "Brand", ["Škoda", "Volkswagen", "Audi"], "Škoda"),
+          ) +
             ctx.cmd(
               ctx.primary("Save branch", () => {
-                let t = ctx.req("branchAdd");
+                let t = ctx.req("branchAdd").trim(),
+                  tz = ctx.V("branchTz"),
+                  br = ctx.V("branchBrand");
                 ctx.check(
-                  !ctx.org().branches.some((b) => b.branch === t),
+                  !ctx.org().branches.some(
+                    (b) => b.branch.trim().toLowerCase() === t.toLowerCase(),
+                  ),
                   "Branch exists",
                 );
-                ctx.org().branches.push(ctx.empty(t));
+                ctx.org().branches.push(ctx.empty(t, tz, br));
                 ctx.done("Branch created");
               }),
               ctx.to(2),
@@ -373,17 +385,22 @@ export function setup(ctx) {
               " campaign versions. Existing cases keep their recorded terms.",
           ) +
           ctx.primary("Confirm assignment", () => {
+            let b = ctx.V("br");
+            ctx.check(
+              b === ctx.w.brand,
+              "Selected brand is outside this branch's allowed brand (" +
+                ctx.w.brand +
+                ")",
+            );
             ctx.check(
               ctx.req("until") >= ctx.today() && ctx.req("from") <= ctx.today(),
               "Select a window including today",
             );
-            let b = ctx.V("br");
             ctx.w.grants.push({
               member: ctx.V("recipient"),
               brand: b,
               until: ctx.V("until"),
             });
-            ctx.w.brand = b;
             ctx.done("Brand assigned");
           }) +
           ctx.table(

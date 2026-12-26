@@ -73,19 +73,21 @@ export function exchange(ctx) {
     let draft = ctx.page === 39 && ctx.c.stage === 39;
     if (!draft && !o)
       return ctx.deny("No offer has been issued for this case.", ctx.c.stage);
+    if (draft && !ctx.c.draftOffer) {
+      let now = Date.now();
+      ctx.c.draftOffer = {
+        ...ctx.quote(),
+        created: now,
+        until: now + ctx.c.valid * 86400000,
+        terms: ctx.c.plan,
+      };
+    }
     let j = draft
         ? i + 1
         : ctx.page === 45 && ctx.docIndex >= 0 && ctx.docIndex <= i
           ? ctx.docIndex
           : i,
-      doc = draft
-        ? {
-            ...ctx.quote(),
-            created: Date.now(),
-            until: Date.now() + ctx.c.valid * 86400000,
-            terms: ctx.c.plan,
-          }
-        : ctx.c.offers[j],
+      doc = draft ? ctx.c.draftOffer : ctx.c.offers[j],
       ar = ctx.language === "Arabic";
     return (
       "<div class=noPrint>" +
@@ -145,6 +147,7 @@ export function exchange(ctx) {
               ctx.c.valid = ctx.amount("valid", 1, 30, true);
               doc.until = doc.created + ctx.c.valid * 86400000;
               ctx.c.offers.push(doc);
+              delete ctx.c.draftOffer;
               ctx.docIndex = -1;
               ctx.advance(46, "Issued offer v" + (j + 1));
             }),

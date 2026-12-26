@@ -139,13 +139,16 @@ export function operations(ctx) {
           ". Only recorded changes are shown. Open a case reference to trace it.",
       ) +
         ctx.searchable(
-          "Event|Qatar time|Actor|Screen|Activity|Case",
+          "Event|Qatar time|Actor|Screen|Activity|Before|After|Reason|Case",
           ctx.w.logs.map((t) => [
             t.ref,
             t.time,
             t.actor,
             t.ui,
             ctx.E(t.event),
+            ctx.E(t.before || "—"),
+            ctx.E(t.after || "—"),
+            ctx.E(t.reason || "—"),
             t.case === "—"
               ? "—"
               : ctx.link(t.case, () =>

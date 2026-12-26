@@ -12,6 +12,8 @@ type View = {
   toolbar: { guide: string[]; newCase: () => void };
   role: number;
   roles: string[];
+  language: string;
+  setLanguage: (lang: string) => void;
   signIn: () => void;
   storage: boolean;
   nav: NavigationModel;
@@ -46,6 +48,8 @@ export default function Portal() {
             artwork={view.body}
             roles={view.roles}
             role={view.role}
+            language={view.language}
+            setLanguage={view.setLanguage}
             submit={view.signIn}
           />
         ) : (

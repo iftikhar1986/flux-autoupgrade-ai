@@ -27,6 +27,7 @@ export function createPortal(paint) {
     money = (n) =>
       "QAR " +
       Number(n).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
         maximumFractionDigits: 2,
       }),
     logo =
@@ -113,13 +114,30 @@ export function createPortal(paint) {
       "Billing operator",
       "Platform operator",
     ],
-    parts = ["Exterior", "Interior", "Mechanical", "Tyres & brakes"],
-    grades = ["Good", "Minor wear", "Repair required"],
+    parts = [
+      "A. Exterior body & paint",
+      "B. Glass, lights & mirrors",
+      "C. Interior & trim",
+      "D. Controls & infotainment",
+      "E. Engine & powertrain",
+      "F. Transmission & clutch",
+      "G. Suspension & steering",
+      "H. Tyres & wheels",
+      "I. Brakes & safety systems",
+      "J. Road test & fluids",
+    ],
+    grades = ["", "Good", "Minor wear", "Repair required", "Not applicable"],
     costs = [
-      [0, 750, 2000],
-      [0, 500, 1000],
-      [0, 1200, 2500],
-      [0, 600, 1500],
+      [0, 0, 375, 1000, 0],
+      [0, 0, 375, 1000, 0],
+      [0, 0, 250, 500, 0],
+      [0, 0, 250, 500, 0],
+      [0, 0, 300, 700, 0],
+      [0, 0, 300, 700, 0],
+      [0, 0, 300, 600, 0],
+      [0, 0, 300, 750, 0],
+      [0, 0, 300, 750, 0],
+      [0, 0, 300, 500, 0],
     ],
     stock = [
       ["Škoda Kodiaq", "2026 · Selection · 7 seats", 145000, 5000, "#8db8c1"],
@@ -269,7 +287,17 @@ export function createPortal(paint) {
     timer = setTimeout(() => ($("toast").textContent = ""), 4500);
   }
   function login() {
-    paint({ page, body: car("#84bde9"), role, roles, signIn });
+    document.documentElement.dir = language === "Arabic" ? "rtl" : "ltr";
+    document.documentElement.lang = language === "Arabic" ? "ar" : "en";
+    paint({
+      page,
+      body: car("#84bde9"),
+      role,
+      roles,
+      language,
+      setLanguage,
+      signIn,
+    });
   }
   function val(k) {
     return $(k).value.trim();
@@ -837,12 +865,14 @@ export function createPortal(paint) {
       '">' +
       option(a, v) +
       "</select></label>",
-    T = (k, l, v = "") =>
+    T = (k, l, v = "", max = 2400) =>
       "<label>" +
       l +
       '<textarea id="' +
       k +
-      '" maxlength=2400>' +
+      '" maxlength=' +
+      max +
+      ">" +
       E(v) +
       "</textarea></label>",
     C = (k, l, v = false) =>
@@ -863,7 +893,13 @@ export function createPortal(paint) {
     campaign = -1,
     unit = 0,
     docIndex = -1,
-    language = "English",
+    language = (() => {
+      try {
+        return localStorage.getItem("flux_demo_lang") || "English";
+      } catch {
+        return "English";
+      }
+    })(),
     pickPolicy = 0,
     upload = "",
     mapV = 0,
@@ -892,20 +928,37 @@ export function createPortal(paint) {
       "</button>"
     );
   }
+  function showFieldError(err) {
+    if (err.field && $(err.field)) {
+      let label = $(err.field).closest("label") || $(err.field).parentElement;
+      if (label) {
+        let el = document.createElement("small");
+        el.className = "field-error err";
+        el.setAttribute("role", "alert");
+        el.style.display = "block";
+        el.style.marginTop = "4px";
+        el.textContent = err.message;
+        label.appendChild(el);
+      }
+      $(err.field).focus?.();
+    }
+    notify(err.message);
+  }
   function run(i) {
+    document.querySelectorAll(".field-error").forEach((el) => el.remove());
     try {
       let result = actions[i]();
-      if (result && result.catch) result.catch((e) => notify(e.message));
+      if (result && result.catch) result.catch(showFieldError);
     } catch (e) {
-      notify(e.message);
+      showFieldError(e);
     }
   }
   const primary = (t, f, d = false) => act(t, f, "primary", d),
     link = (t, f) => act(t, f, "link"),
     to = (n, t, cl = "") => act(t || titles[n], () => go(n), cl),
     row = (l, r) => line(E(l), E(r)),
-    check = (v, msg) => {
-      if (!v) throw Error(msg);
+    check = (v, msg, field) => {
+      if (!v) throw Object.assign(Error(msg), field ? { field } : {});
     },
     req = (k) => {
       let v = V(k);
@@ -913,6 +966,7 @@ export function createPortal(paint) {
         v,
         "Complete " +
           ($(k).parentElement.firstChild.textContent || "this field"),
+        k,
       );
       return v;
     },
@@ -929,6 +983,7 @@ export function createPortal(paint) {
           min +
           " to " +
           max,
+        k,
       );
       return v;
     },
@@ -1273,7 +1328,7 @@ export function createPortal(paint) {
     };
     bind();
   }
-  function empty(name) {
+  function empty(name, tz = "Asia/Qatar", brandName = "Škoda") {
     let keep = db,
       old = c,
       x = initial();
@@ -1281,6 +1336,10 @@ export function createPortal(paint) {
     c = old;
     Object.assign(x, {
       branch: name,
+      tz,
+      brand: brandName,
+      staff: [],
+      grants: [],
       cases: [],
       people: [],
       vehicles: [],
@@ -1294,18 +1353,28 @@ export function createPortal(paint) {
     return x;
   }
   const org = () => root.orgs[root.oi],
-    log = (event, scope = c) => {
+    log = (event, scope = c, meta = {}) => {
       let item = {
         ref: "EV-" + (w.logs.length + 1),
         time: dateTime(),
         actor: roles[role],
         event,
+        before: meta.before ?? "—",
+        after: meta.after ?? "—",
+        reason: meta.reason ?? "—",
         case: scope ? id(scope) : "—",
         ui: code(page),
       };
       w.logs.unshift(item);
       if (scope)
-        scope.history.push(item.time + " · " + item.actor + " · " + event);
+        scope.history.push(
+          item.time +
+            " · " +
+            item.actor +
+            " · " +
+            event +
+            (meta.reason ? " · " + meta.reason : ""),
+        );
     };
   function bind() {
     w = org().branches[root.bi];
@@ -1344,15 +1413,15 @@ export function createPortal(paint) {
   } catch (e) {
     init();
   }
-  function done(event, n = page, scope = null) {
-    log(event, scope);
+  function done(event, n = page, scope = null, meta = {}) {
+    log(event, scope, meta);
     save();
     go(n);
     if (storage) notify(event);
   }
-  function advance(n, event) {
+  function advance(n, event, meta = {}) {
     c.stage = n;
-    done(event, n, c);
+    done(event, n, c, meta);
   }
   function chooseCase(i, n) {
     w.selected = i;
@@ -1376,16 +1445,40 @@ export function createPortal(paint) {
     }
   }
 
+  function setLanguage(lang) {
+    language = lang;
+    try {
+      localStorage.setItem("flux_demo_lang", lang);
+    } catch {}
+    render();
+  }
+  const ROLE_SCREENS = {
+    0: [1, 2, 15, 16, 17, 18, 19, 20, 21, 23, 24, 33, 34, 35, 36, 37, 38, 39, 40, 41, 43, 45, 46, 47],
+    1: [1, 2, 15, 16, 21, 22, 23, 31, 32, 42, 43, 44, 47, 49, 50],
+    2: [1, 2, 23, 25, 26, 27, 28, 29, 30, 43, 47],
+    3: [1, 2, 23, 25, 26, 27, 28, 43, 47],
+    4: [1, 2, 23, 37, 38, 43, 47],
+    5: [1, 2, 23, 33, 34, 35, 36, 42, 43, 47],
+    6: [1, 2, 3, 4, 44, 47, 48, 51, 53, 54, 55, 56],
+    7: [1, 2, 6, 9, 10, 11, 12, 13, 14, 47, 51],
+    8: [1, 2, 43, 47, 49, 50, 51, 52, 53],
+    9: [1, 2, 47, 52, 53, 54],
+    10: [1, 2, 7, 8, 47],
+    11: [1, 2, 3, 4, 5, 6, 48],
+  };
+  function canAccess(n) {
+    return (ROLE_SCREENS[role] || [1, 2]).includes(n);
+  }
+  function homeForRole(r) {
+    return r === 11 ? 3 : r === 10 ? 7 : r === 7 ? 9 : r === 6 ? 48 : r === 8 ? 51 : r === 9 ? 52 : r === 2 || r === 3 ? 25 : r === 4 ? 37 : r === 5 ? 33 : 15;
+  }
   function signIn() {
     const mail = V("mail"), pw = V("pw");
-    if (mail === "admin@admin.com" && pw === "admin1234") {
-      role = roles.length - 1;
-      go(2);
-      return;
-    }
     if (mail !== "demo@flux.example" || pw !== "Flux2026")
       return ($("error").textContent =
-        "Use the sample credentials shown below.");
+        language === "Arabic"
+          ? "بيانات الدخول غير صحيحة."
+          : "Invalid email or password.");
     role = +V("who");
     go(2);
   }
@@ -1461,6 +1554,8 @@ export function createPortal(paint) {
   function render() {
     actions = [];
     after = [];
+    document.documentElement.dir = language === "Arabic" ? "rtl" : "ltr";
+    document.documentElement.lang = language === "Arabic" ? "ar" : "en";
     document.body.className =
       (navFold ? "fold " : "") + ([39, 45].includes(page) ? "printing" : "");
     document.title = code(page) + " · " + titles[page] + " | FLUX";
@@ -1485,11 +1580,13 @@ export function createPortal(paint) {
         ? card(
             "Stock directory",
             searchable(
-              "Stock|Model|Price|Available",
+              "Stock|Model|Price|Verified at|Last confirmed|Available",
               w.stock.map((z, i) => [
                 E(z.code),
                 E(z.model),
                 money(z.price),
+                E(z.verifiedAt || today() + " 09:00 AST"),
+                E(z.confirmedAt || dateTime()),
                 available(i),
               ]),
             ) +
@@ -1516,6 +1613,11 @@ export function createPortal(paint) {
           go(18);
         },
       },
+      role,
+      roles,
+      language,
+      setLanguage,
+      signIn,
       storage,
       nav: {
         groups,
@@ -1525,6 +1627,9 @@ export function createPortal(paint) {
         tenant: org().name,
         role,
         roles,
+        language,
+        setLanguage,
+        canAccess,
         cases: db.map((x) => [id(x), x.name, x.model, x.plate].join(" · ")),
         chooseCase,
         navigate,
@@ -1542,6 +1647,11 @@ export function createPortal(paint) {
       });
   }
   function view() {
+    if (!canAccess(page))
+      return deny(
+        "Access denied for " + roles[role] + ". Use a permitted role.",
+        homeForRole(role),
+      );
     if (page <= 14) return setup(ctx);
     if ([15, 16, 23, 31, 49, 50].includes(page)) return reports(ctx);
     if (page <= 24) return records(ctx);
@@ -1580,11 +1690,13 @@ export function createPortal(paint) {
       ? ""
       : card(
           "Role required",
-          note("Continue as " + roles[r] + " in this demo.") +
-            primary("Switch to " + roles[r], () => {
-              role = r;
-              render();
-            }),
+          note(
+            "Access denied. Required role: " +
+              roles[r] +
+              ". Current role: " +
+              roles[role] +
+              ".",
+          ),
         );
   }
   function rowsOf(entries) {
@@ -1594,12 +1706,32 @@ export function createPortal(paint) {
     return w.people.map((p, i) => "C" + (100 + i) + " · " + p.name);
   }
   function casesTable(a) {
+    const nextRoleFor = (x) =>
+      x.completed || x.decision
+        ? "Closed"
+        : x.stage === 24
+          ? "Sales consultant (Draft)"
+          : [25, 27, 28, 29, 30].includes(x.stage)
+            ? "Inspector"
+            : x.stage === 26
+              ? x.omit && !x.cleared
+                ? "Inspection supervisor"
+                : "Inspector"
+              : x.stage === 32
+                ? "Branch manager"
+                : x.stage === 37 && x.payoff > (x.approved || 0)
+                  ? "Finance officer"
+                  : "Sales consultant";
     return a.map((x) => [
       link(id(x), () => chooseCase(db.indexOf(x))),
       E(x.name),
       E(x.model),
       E(x.owner),
-      badge(state(x), x.decision === "Accepted" ? "green" : ""),
+      badge(
+        x.stage === 24 ? "Draft" : state(x),
+        x.decision === "Accepted" ? "green" : x.stage === 24 ? "amber" : "",
+      ),
+      E(nextRoleFor(x)),
       x.approved != null ? money(x.approved) : "—",
       link("Open →", () => chooseCase(db.indexOf(x))),
     ]);
@@ -1617,10 +1749,27 @@ export function createPortal(paint) {
       (t.model === "All" || v.model === t.model)
     );
   }
+  function conditionScore(x) {
+    let cond = x.condition || [];
+    if (!cond.length) return 100;
+    let applicable = cond.filter((v) => v !== 4 && v !== 0);
+    if (!applicable.length) return 100;
+    let penalty = applicable.reduce(
+      (sum, v) => sum + (v === 2 ? 5 : v === 3 ? 12 : 0),
+      0,
+    );
+    return Math.max(0, Math.min(100, 100 - penalty));
+  }
   function costsFor(x) {
+    let cond = x.condition || [];
+    let bucket = (indices) =>
+      indices.reduce((sum, idx) => sum + (costs[idx]?.[cond[idx] ?? 1] || 0), 0);
     return [
       Math.max(0, Math.round((x.km - 50000) * 0.1)),
-      ...x.condition.map((v, i) => costs[i][v]),
+      bucket([0, 1]),
+      bucket([2, 3]),
+      bucket([4, 5, 6, 9]),
+      bucket([7, 8]),
       ({
         "Minor incident": 1000,
         "Major incident": 4500,
@@ -1737,7 +1886,7 @@ export function createPortal(paint) {
   }
   function documentView(o, i, ar) {
     let z = o.terms || {},
-      ref = "OF-" + c.id + "-" + (i + 1);
+      ref = "OF-" + c.id + "-" + String(i + 1).padStart(2, "0");
     return (
       '<section class="card doc" dir="' +
       (ar ? "rtl" : "ltr") +
@@ -1900,6 +2049,9 @@ export function createPortal(paint) {
     },
     get cmd() {
       return cmd;
+    },
+    get conditionScore() {
+      return conditionScore;
     },
     get costsFor() {
       return costsFor;

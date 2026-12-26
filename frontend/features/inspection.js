@@ -1,9 +1,13 @@
 export function appraisal(ctx) {
+  let cond = ctx.c.condition || [];
   let summary = ctx.card(
     "Condition · " + ctx.E(ctx.c.model),
-    ctx.parts
-      .map((l, i) => ctx.row(l, ctx.grades[ctx.c.condition[i]]))
-      .join("") +
+    ctx.row("Condition score", ctx.conditionScore(ctx.c) + " / 100") +
+      (ctx.c.obsKm != null ? ctx.row("Observed odometer", ctx.c.obsKm + " km") : "") +
+      ctx.parts
+        .map((l, i) => ctx.row(l, ctx.grades[cond[i] ?? 0] || "—"))
+        .join("") +
+      ctx.row("Defect severity", ctx.c.severity || "None") +
       ctx.row("Accident", ctx.c.accident) +
       ctx.row("Service", ctx.c.service) +
       ctx.row("Notes", ctx.c.inspection || "—") +
@@ -21,10 +25,15 @@ export function appraisal(ctx) {
         ctx.card(
           "Vehicle checklist",
           ctx.fields(
+            ctx.N("obsKm", "Observed odometer (km)", ctx.c.obsKm ?? ""),
+            ctx.F("kmReason", "Odometer discrepancy explanation", ctx.c.kmReason || ""),
             ...ctx.parts.map((l, i) =>
-              ctx.S("part" + i, l, ctx.grades, ctx.grades[ctx.c.condition[i]]),
+              ctx.S("part" + i, l, ctx.grades, ctx.grades[cond[i] ?? 0] || ""),
             ),
-          ) + ctx.T("notes", "Inspection notes", ctx.c.inspection),
+            ctx.S("severity", "Defect severity", ["None", "Minor", "Major", "Critical"], ctx.c.severity || "None"),
+            ctx.F("naReason", "Not applicable reason (if any)", ctx.c.naReason || ""),
+          ) +
+            ctx.T("notes", "Inspection notes (max 1,000 chars)", ctx.c.inspection, 1000),
         ) +
         ctx.card(
           "Photo evidence",
@@ -48,6 +57,34 @@ export function appraisal(ctx) {
             ctx.F("omit", "Missing evidence reason", ctx.c.omit) +
             ctx.cmd(
               ctx.primary("Submit inspection", () => {
+                let obsKm = ctx.amount("obsKm", 0, 2000000, true),
+                  kmReason = ctx.V("kmReason");
+                if (obsKm !== ctx.c.km) {
+                  ctx.check(
+                    kmReason,
+                    "Observed odometer differs from declared (" +
+                      ctx.c.km +
+                      " km); enter an explanation",
+                  );
+                }
+                let picked = ctx.parts.map((_, i) => ctx.$("part" + i).selectedIndex);
+                ctx.check(
+                  picked.every((v) => v > 0),
+                  "Complete every A–J checklist item",
+                );
+                let naReason = ctx.V("naReason");
+                if (picked.includes(4)) {
+                  ctx.check(naReason, "Provide a reason for Not applicable items");
+                }
+                let severity = ctx.V("severity");
+                if (picked.includes(3) && severity === "None") {
+                  ctx.check(false, "Select a defect severity for Repair required items");
+                }
+                let notes = ctx.V("notes");
+                ctx.check(
+                  notes.length <= 1000,
+                  "Inspection notes must be 1,000 characters or fewer",
+                );
                 let missing = [
                   "Front",
                   "Rear",
@@ -57,10 +94,15 @@ export function appraisal(ctx) {
                   "Odometer",
                 ].some((t) => !ctx.c.photos.some((p) => p.view === t));
                 let reason = missing ? ctx.req("omit") : "";
-                ctx.c.condition = ctx.parts.map(
-                  (_, i) => ctx.$("part" + i).selectedIndex,
-                );
-                ctx.c.inspection = ctx.V("notes");
+                if (severity === "Critical" && !reason) {
+                  reason = "Critical defect requires supervisor review";
+                }
+                ctx.c.obsKm = obsKm;
+                ctx.c.kmReason = kmReason;
+                ctx.c.condition = picked;
+                ctx.c.severity = severity;
+                ctx.c.naReason = naReason;
+                ctx.c.inspection = notes;
                 ctx.c.omit = reason;
                 ctx.c.cleared = false;
                 ctx.c.deds = ctx.costsFor(ctx.c);
@@ -86,6 +128,7 @@ export function appraisal(ctx) {
                           "Switch to Inspection supervisor",
                         );
                         ctx.c.review = ctx.req("why");
+                        ctx.c.waiverByRole = ctx.role;
                         ctx.c.cleared = true;
                         ctx.done("Evidence exception approved", 26, ctx.c);
                       }),
@@ -93,13 +136,18 @@ export function appraisal(ctx) {
                         ctx.req("why");
                         ctx.advance(25, "Retake requested");
                       }),
-                      ctx.act("Switch to supervisor", () => {
-                        ctx.switchDemo(3);
-                      }),
                     )
                 : ctx.C("sign", "I confirm the evidence and checklist") +
                     ctx.cmd(
                       ctx.primary("Sign inspection", () => {
+                        ctx.check(
+                          ctx.role === 2,
+                          "Only an Inspector can sign the inspection",
+                        );
+                        ctx.check(
+                          ctx.c.waiverByRole !== ctx.role,
+                          "The supervisor who granted the waiver cannot sign",
+                        );
                         ctx.check(ctx.on("sign"), "Confirm the checklist");
                         ctx.c.signed = true;
                         ctx.advance(27, "Inspection signed");
@@ -199,10 +247,19 @@ export function appraisal(ctx) {
             ctx.N("price", "Market value · QAR", ctx.c.base),
           ) +
             ctx.C("right", "I have permission to use this reference") +
+            ctx.C("trimMatch", "Documented permitted trim match (if trim differs)") +
             ctx.note(
               "Illustrative reference only. Sample freshness window: 30 days.",
             ) +
             ctx.primary("Use this comparable", () => {
+              let refTrim = ctx.req("trim");
+              ctx.check(
+                refTrim.toLowerCase() === (ctx.c.trim || "").toLowerCase() ||
+                  ctx.on("trimMatch"),
+                "Comparable trim must match vehicle trim (" +
+                  ctx.c.trim +
+                  ") unless documented",
+              );
               ctx.check(
                 ctx.on("right") &&
                   ctx.req("date") <= ctx.today() &&
@@ -212,7 +269,7 @@ export function appraisal(ctx) {
               ctx.c.vn =
                 ctx.req("source") +
                 " · " +
-                ctx.req("trim") +
+                refTrim +
                 " · " +
                 ctx.V("date");
               ctx.c.base = ctx.amount("price", 1);
@@ -269,6 +326,8 @@ export function appraisal(ctx) {
                 ctx.check(ctx.calc(a) > 0, "Net credit must be positive");
                 Object.assign(ctx.c, a, {
                   vn: ctx.req("vn"),
+                  proposedBy: ctx.roles[ctx.role],
+                  proposedByRole: ctx.role,
                 });
                 ctx.c.stage = 32;
                 ctx.done(
@@ -322,8 +381,13 @@ export function appraisal(ctx) {
               ctx.T("why", "Decision reason") +
               ctx.cmd(
                 ctx.primary("Approve", () => {
-                  let v = ctx.amount("credit", 1, ctx.w.limit),
+                  let original = ctx.calc(ctx.c),
+                    v = ctx.amount("credit", 1, ctx.w.limit),
                     reason = ctx.req("why");
+                  ctx.check(
+                    ctx.c.proposedByRole !== ctx.role,
+                    "Proposer cannot approve their own valuation",
+                  );
                   ctx.check(
                     !ctx.w.limitEnd || ctx.w.limitEnd >= ctx.today(),
                     "Authority expired",
@@ -334,8 +398,23 @@ export function appraisal(ctx) {
                   ctx.c.approved = v;
                   ctx.c.reason = reason;
                   ctx.c.counter = null;
-                  ctx.role = 0;
-                  ctx.advance(33, "Credit approved · " + ctx.money(v));
+                  let diff = v - original;
+                  ctx.advance(
+                    33,
+                    "Credit approved · " +
+                      ctx.money(v) +
+                      (diff
+                        ? " (override " +
+                          (diff > 0 ? "+" : "") +
+                          ctx.money(diff) +
+                          ")"
+                        : ""),
+                    {
+                      before: ctx.money(original),
+                      after: ctx.money(v),
+                      reason,
+                    },
+                  );
                 }),
                 ctx.act("Return", () => {
                   ctx.c.vn = (ctx.c.vn || "") + " · " + ctx.req("why");

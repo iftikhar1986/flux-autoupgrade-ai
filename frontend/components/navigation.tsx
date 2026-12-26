@@ -11,6 +11,9 @@ export type NavigationModel = {
   tenant: string;
   role: number;
   roles: string[];
+  language: string;
+  setLanguage: (lang: string) => void;
+  canAccess: (page: number) => boolean;
   cases: string[];
   chooseCase: (i: number) => void;
   navigate: (i: number) => void;
@@ -42,10 +45,11 @@ function PortalSearch({ nav }: { nav: NavigationModel }) {
     };
   }, []);
   const hits = [
-    ...nav.titles.map((v, i) => ({
-      name: i ? "UI" + String(i).padStart(2, "0") + "  " + v : "",
-      open: () => nav.navigate(i),
-    })),
+    ...nav.titles.flatMap((v, i) =>
+      i && nav.canAccess(i)
+        ? [{ name: "UI" + String(i).padStart(2, "0") + "  " + v, open: () => nav.navigate(i) }]
+        : [],
+    ),
     ...nav.cases.map((name, i) => ({ name, open: () => nav.chooseCase(i) })),
   ].filter(
     (x) =>
@@ -98,21 +102,19 @@ export function Navigation({
           <span>AutoUpgrade AI</span>
         </div>
         <PortalSearch nav={nav} />
-        <Badge className="badge">Local demo</Badge>
+        <Badge className="badge">{nav.roles[nav.role]}</Badge>
+        <Button
+          id="langToggle"
+          aria-label="Language"
+          onClick={() =>
+            nav.setLanguage(nav.language === "Arabic" ? "English" : "Arabic")
+          }
+        >
+          {nav.language === "Arabic" ? "English" : "العربية"}
+        </Button>
         <Button aria-label="Inbox" onClick={() => nav.go(47)}>
           <Bell size={17} />
         </Button>
-        <select
-          aria-label="Simulated role"
-          value={nav.role}
-          onChange={(e) => nav.switchDemo(+e.target.value)}
-        >
-          {nav.roles.map((r, i) => (
-            <option key={r} value={i}>
-              {r}
-            </option>
-          ))}
-        </select>
         <Button aria-label="Sign out" onClick={() => nav.go(1)}>
           <LogOut size={17} />
         </Button>
@@ -132,22 +134,24 @@ export function Navigation({
         />
         {nav.groups.map(([start, title], j) => {
           const end = nav.groups[j + 1]?.[0] ?? 57;
+          const visible = nav.titles
+            .map((name, i) => ({ name, i }))
+            .filter(({ i }) => i >= start && i < end && nav.canAccess(i));
+          if (!visible.length) return null;
           return (
             <details key={start} open={page >= start && page < end}>
               <summary>{title}</summary>
-              {nav.titles.map((name, i) =>
-                i >= start && i < end ? (
-                  <Button
-                    key={i}
-                    aria-current={page === i ? "page" : undefined}
-                    className={page === i ? "active" : ""}
-                    onClick={() => nav.navigate(i)}
-                  >
-                    <small>UI{String(i).padStart(2, "0")}</small>
-                    {name}
-                  </Button>
-                ) : null,
-              )}
+              {visible.map(({ name, i }) => (
+                <Button
+                  key={i}
+                  aria-current={page === i ? "page" : undefined}
+                  className={page === i ? "active" : ""}
+                  onClick={() => nav.navigate(i)}
+                >
+                  <small>UI{String(i).padStart(2, "0")}</small>
+                  {name}
+                </Button>
+              ))}
             </details>
           );
         })}

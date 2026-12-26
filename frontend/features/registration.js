@@ -12,37 +12,48 @@ export function records(ctx) {
     v = cars[ctx.curVehicle],
     camp = ctx.w.campaigns[ctx.campaign];
   switch (ctx.page) {
-    case 17:
+    case 17: {
+      const runSearch = () => {
+        let term = ctx.req("term").toLowerCase();
+        ctx.$("found").innerHTML = ctx.table(
+          "Reference|Customer|Phone|Vehicles|Status|Action",
+          people.flatMap((x, i) =>
+            [ctx.personList()[i], x.phone]
+              .join(" ")
+              .toLowerCase()
+              .includes(term)
+              ? [
+                  [
+                    "C" + (100 + i),
+                    ctx.E(x.name),
+                    "•••• " + ctx.E(x.phone.slice(-4)),
+                    cars.filter((t) => t.owner === i).length,
+                    x.duplicateCandidate ? ctx.badge("Duplicate phone", "amber") : "Verified",
+                    ctx.link("Open profile", () => {
+                      ctx.curCustomer = i;
+                      ctx.draftPerson = false;
+                      ctx.go(18);
+                    }),
+                  ],
+                ]
+              : [],
+          ),
+        );
+      };
+      ctx.after.push(() => {
+        if (ctx.$("term"))
+          ctx.$("term").onkeydown = (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              runSearch();
+            }
+          };
+      });
       return ctx.card(
         "Customer lookup",
         ctx.cmd(
           ctx.F("term", "Name, reference or phone"),
-          ctx.primary("Search", () => {
-            let term = ctx.req("term").toLowerCase();
-            ctx.$("found").innerHTML = ctx.table(
-              "Reference|Customer|Phone|Vehicles|Action",
-              people.flatMap((x, i) =>
-                [ctx.personList()[i], x.phone]
-                  .join(" ")
-                  .toLowerCase()
-                  .includes(term)
-                  ? [
-                      [
-                        "C" + (100 + i),
-                        ctx.E(x.name),
-                        "•••• " + ctx.E(x.phone.slice(-4)),
-                        cars.filter((t) => t.owner === i).length,
-                        ctx.link("Open profile", () => {
-                          ctx.curCustomer = i;
-                          ctx.draftPerson = false;
-                          ctx.go(18);
-                        }),
-                      ],
-                    ]
-                  : [],
-              ),
-            );
-          }),
+          ctx.primary("Search", runSearch),
           ctx.act("Register customer", startRegistration(ctx)),
         ) +
           "<div id=found>" +
@@ -51,12 +62,13 @@ export function records(ctx) {
           ) +
           "</div>",
       );
+    }
     case 18: {
       let a = ctx.draftPerson ? {} : p || {};
       return ctx.card(
         a.name ? "Edit customer" : "New customer",
         ctx.fields(
-          ctx.F("name", "Full name", a.name),
+          ctx.F("name", "Full name", a.name, "text", "maxlength=120"),
           ctx.F("phone", "Mobile · +974", a.phone?.replaceAll(" ", "")),
           ctx.F("email", "Email (optional)", a.email),
           ctx.F("ev", "Consent evidence reference", a.evidence),
@@ -67,15 +79,16 @@ export function records(ctx) {
           ) +
           ctx.cmd(
             ctx.primary("Save and select vehicle", () => {
-              let name = ctx.req("name"),
+              let name = ctx.req("name").trim(),
                 phone = ctx.req("phone"),
                 email = ctx.V("email");
-              ctx.check(/^\d{8}$/.test(phone), "Use 8 mobile digits");
               ctx.check(
-                !people.some(
-                  (z) => z !== a && z.phone.replaceAll(" ", "") === phone,
-                ),
-                "Existing customer. Use customer lookup.",
+                name.length <= 120,
+                "Full name must be 120 characters or fewer",
+              );
+              ctx.check(/^\d{8}$/.test(phone), "Use 8 mobile digits");
+              let dupPhone = people.some(
+                (z) => z !== a && z.phone.replaceAll(" ", "") === phone,
               );
               ctx.check(
                 (!email && !ctx.on("mailing")) || /^\S+@\S+\.\S+$/.test(email),
@@ -91,6 +104,7 @@ export function records(ctx) {
                 name,
                 phone,
                 email,
+                duplicateCandidate: dupPhone,
                 evidence: ctx.V("ev"),
                 sms: ctx.on("sms"),
                 mail: ctx.on("mailing"),
@@ -98,7 +112,12 @@ export function records(ctx) {
               });
               ctx.draftPerson = false;
               ctx.draftCar = true;
-              ctx.done("Profile and preferences saved", 19);
+              ctx.done(
+                dupPhone
+                  ? "Profile saved as candidate for duplicate-phone review"
+                  : "Profile and preferences saved",
+                19,
+              );
             }),
             ctx.to(17),
             p && !ctx.draftPerson ? ctx.to(52) : "",
@@ -142,6 +161,29 @@ export function records(ctx) {
       if (!p)
         return ctx.deny("Register a customer before adding a vehicle.", 17);
       let a = ctx.draftCar ? {} : v || {};
+      const MAKES = {
+        Volkswagen: ["Tiguan", "Touareg", "Golf"],
+        Škoda: ["Kodiaq", "Karoq", "Octavia"],
+        Audi: ["Q5", "Q7", "A4"],
+        Toyota: ["RAV4", "Camry", "Land Cruiser"],
+        Nissan: ["X-Trail", "Patrol", "Altima"],
+      };
+      const curMake =
+        a.make ||
+        Object.keys(MAKES).find((m) => (a.model || "").startsWith(m)) ||
+        "Volkswagen";
+      const curModelOnly =
+        a.modelOnly ||
+        (a.model ? a.model.replace(curMake + " ", "") : "Tiguan");
+      ctx.after.push(() => {
+        if (ctx.$("make"))
+          ctx.$("make").onchange = () => {
+            let m = ctx.V("make");
+            let list = MAKES[m] || [];
+            ctx.$("model").innerHTML = ctx.opt(list, 0);
+            ctx.$("trim").value = "";
+          };
+      });
       return ctx.card(
         "Vehicle registration",
         ctx.fields(
@@ -152,30 +194,22 @@ export function records(ctx) {
             ctx.personList()[ctx.curCustomer],
           ),
           ctx.F("plate", "Plate or VIN", a.plate),
-          ctx.F(
-            "model",
-            "Make and model",
-            a.model || "Volkswagen Tiguan",
-            "text",
-            "list=models",
-          ) +
-            "<datalist id=models>" +
-            ctx.option(ctx.models) +
-            "</datalist>",
-          ctx.F("trim", "Trim", a.trim || "Comfort"),
+          ctx.S("make", "Make", Object.keys(MAKES), curMake),
+          ctx.S("model", "Model", MAKES[curMake] || [curModelOnly], curModelOnly),
+          ctx.F("trim", "Trim", a.trim ?? (ctx.draftCar ? "" : "Comfort")),
           ctx.N("year", "Model year", a.year || 2022),
-          ctx.N("km", "Odometer (km)", a.km ?? 80000),
+          ctx.N("km", "Odometer (km)", a.km ?? ""),
           ctx.S(
             "acc",
             "Accident history",
-            ["None reported", "Minor incident", "Major incident"],
-            a.accident,
+            ["", "None reported", "Minor incident", "Major incident", "Unknown"],
+            a.accident ?? "",
           ),
           ctx.S(
             "service",
             "Service history",
-            ["Complete", "Partial", "Unavailable"],
-            a.service,
+            ["", "Complete", "Partial", "Unavailable"],
+            a.service ?? "",
           ),
           ctx.F(
             "proof",
@@ -185,25 +219,39 @@ export function records(ctx) {
         ) +
           ctx.cmd(
             ctx.primary("Verify and continue", () => {
-              let plate = ctx.req("plate").toUpperCase().replace(/\s+/g, " "),
+              let raw = ctx.req("plate").toUpperCase().replace(/\s+/g, ""),
+                norm = raw.replace(/[^A-Z0-9]/g, ""),
                 owner = ctx.$("owner").selectedIndex;
+              if (norm.length >= 13) {
+                ctx.check(
+                  norm.length === 17 && /^[A-HJ-NPR-Z0-9]{17}$/.test(norm),
+                  "VIN must be 17 characters and cannot contain I, O, or Q",
+                );
+              }
+              let plate = norm.length === 17 ? norm : ctx.req("plate").toUpperCase().replace(/\s+/g, " ");
               ctx.check(
                 !cars.some(
                   (t) =>
                     t !== a &&
-                    t.plate.replaceAll(" ", "") === plate.replaceAll(" ", ""),
+                    t.plate.replace(/[^A-Z0-9]/gi, "").toUpperCase() === norm,
                 ),
-                "Duplicate plate. Use the vehicle registry.",
+                "Duplicate plate or VIN. Use the vehicle registry.",
               );
+              let make = ctx.req("make"),
+                modelOnly = ctx.req("model"),
+                accident = ctx.req("acc"),
+                service = ctx.req("service");
               let values = {
                 owner,
                 plate,
-                model: ctx.req("model"),
+                make,
+                modelOnly,
+                model: make + " " + modelOnly,
                 trim: ctx.req("trim"),
                 year: ctx.amount("year", 1980, 2027, true),
                 km: ctx.amount("km", 0, 2000000, true),
-                accident: ctx.V("acc"),
-                service: ctx.V("service"),
+                accident,
+                service,
                 proof: ctx.req("proof"),
               };
               if (a.plate && owner !== a.owner) {
@@ -243,9 +291,11 @@ export function records(ctx) {
           ctx.to(24),
         ) +
           ctx.searchable(
-            "Campaign|Window|Credit bonus|State|Action",
+            "Campaign|Version|Policy reference|Window|Credit bonus|State|Action",
             ctx.w.campaigns.map((a, i) => [
-              ctx.E(a.name) + " v" + a.v,
+              ctx.E(a.name),
+              "v" + a.v,
+              ctx.E(a.policyRef || "POL-2026-0" + a.v),
               a.from + " – " + a.end,
               ctx.money(a.bonus),
               a.state,
@@ -335,19 +385,21 @@ export function records(ctx) {
                       return ctx.modal(
                         "Eligibility today",
                         ctx.table(
-                          "Vehicle|Result",
-                          cars.map((z) => [
-                            ctx.E(z.model),
-                            ctx.eligible(
-                              {
-                                ...b,
-                                state: "Published",
-                              },
-                              z,
-                            )
-                              ? "Match"
-                              : "Outside model, year or date range",
-                          ]),
+                          "Vehicle|Year|Result",
+                          cars.map((z) => {
+                            const reasons = [];
+                            if (b.from > ctx.today() || b.end < ctx.today())
+                              reasons.push("Outside campaign dates (" + b.from + "–" + b.end + ")");
+                            if (z.year < b.min || z.year > b.max)
+                              reasons.push("Year " + z.year + " outside " + b.min + "–" + b.max);
+                            if (b.model !== "All" && z.model !== b.model)
+                              reasons.push("Model " + z.model + " != " + b.model);
+                            return [
+                              ctx.E(z.model),
+                              z.year,
+                              reasons.length ? reasons.join("; ") : "Match",
+                            ];
+                          }),
                         ),
                       );
                     if (i === 2)

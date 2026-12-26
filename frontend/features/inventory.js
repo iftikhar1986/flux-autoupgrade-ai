@@ -28,6 +28,8 @@ export function vehicles(ctx) {
             ctx.car(z.color, i) +
             ctx.row("Stock", z.code) +
             ctx.row("Specification", z.desc) +
+            ctx.row("Verified price at", z.verifiedAt || ctx.today() + " 09:00 AST") +
+            ctx.row("Last confirmation", z.confirmedAt || ctx.dateTime()) +
             (ctx.page === 36
               ? ctx.priceLines(ctx.quote(i))
               : ctx.row("Price", ctx.money(z.price)) +
@@ -121,11 +123,25 @@ export function vehicles(ctx) {
     until = ctx.row("Hold expires · Qatar", ctx.time(ctx.c.hold.until));
   if (ctx.page === 37) {
     let update = () => {
-      let v = +ctx.V("payoff");
+      let raw = ctx.V("payoff");
+      if (raw === "") {
+        ctx.$("equity").innerHTML =
+          ctx.row("Net equity", "Pending payoff entry") +
+          ctx.row("Negative equity", "—") +
+          ctx.row("Upgrade difference", ctx.money(q.diff - q.payoff));
+        return;
+      }
+      let v = +raw,
+        shortfall = Math.max(0, v - ctx.c.approved);
       ctx.$("equity").innerHTML =
         ctx.row("Net equity", ctx.money(ctx.c.approved - v)) +
-        ctx.row("Negative equity", ctx.money(Math.max(0, v - ctx.c.approved))) +
-        ctx.row("Upgrade difference", ctx.money(q.diff - q.payoff + v));
+        ctx.row("Negative equity", ctx.money(shortfall)) +
+        ctx.row(
+          "Upgrade difference",
+          shortfall > 0
+            ? ctx.money(q.diff - q.payoff) + " (shortfall held for finance review)"
+            : ctx.money(q.diff - q.payoff + v),
+        );
     };
     ctx.after.push(() => {
       ctx.$("payoff").oninput = update;
@@ -134,7 +150,7 @@ export function vehicles(ctx) {
     return ctx.grid(
       ctx.card(
         "Loan settlement",
-        ctx.N("payoff", "Verified payoff · QAR", ctx.c.payoff || 0) +
+        ctx.N("payoff", "Verified payoff · QAR", ctx.c.payoff ?? "") +
           ctx.F(
             "proof",
             "Payoff reference (if financed)",
@@ -150,6 +166,12 @@ export function vehicles(ctx) {
           ctx.cmd(
             ctx.primary("Confirm settlement", () => {
               let v = ctx.amount("payoff");
+              if (v > ctx.c.approved) {
+                ctx.check(
+                  ctx.role === 4,
+                  "Finance officer review required for a loan shortfall",
+                );
+              }
               ctx.check(
                 ctx.holds(ctx.c) &&
                   ctx.on("clear") &&
@@ -187,7 +209,7 @@ export function vehicles(ctx) {
         ? ctx.round((((principal * rate) / 100) * months) / 12)
         : 0,
       total = ctx.round(principal + interest + fees),
-      each = months ? Math.floor((total * 100) / months) / 100 : total;
+      each = months ? Math.round((total * 100) / months) / 100 : total;
     return {
       deposit,
       fees,

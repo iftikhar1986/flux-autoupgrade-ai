@@ -491,7 +491,7 @@ export default function Live({
           <input
             type="email"
             name="email"
-            placeholder="admin@admin.com or leave blank"
+            placeholder="Email (optional for role key)"
             autoComplete="off"
           />
           <select
@@ -509,7 +509,7 @@ export default function Live({
           <input
             type="password"
             name="secret"
-            placeholder="admin1234 or paste role key from backend/.training-keys/"
+            placeholder="Password or role key"
             required
           />
           <Button disabled={busy}>Connect</Button>
